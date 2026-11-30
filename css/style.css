@@ -160,15 +160,15 @@ body.is-locked {
   visibility: hidden;
 }
 
-/* Fond intérieur de l'enveloppe (ombre chaude taupe-ivoire) */
+/* Ombre intérieure douce sous le rabat supérieur (laisse transparaître le ruban d'organza et le faire-part dès l'ouverture) */
 .env-interior {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 25%, #8a8077 0%, #665e57 58%, #4d4640 100%);
+    radial-gradient(ellipse at 50% 34%, rgba(92, 76, 68, 0.34) 0%, rgba(92, 76, 68, 0.16) 52%, transparent 82%);
   opacity: 0;
   pointer-events: none;
-  z-index: 2;
+  z-index: 14;
   will-change: opacity;
 }
 
@@ -343,7 +343,7 @@ body.is-locked {
   z-index: -1;
 }
 
-/* Rabat SUPÉRIEUR (ivoire perlé lumineux) */
+/* Rabat SUPÉRIEUR (ivoire perlé lumineux, porte le cachet de cire sur sa pointe) */
 .env-flap--top {
   z-index: 20;
   transform-origin: 50% 0%;
@@ -353,18 +353,19 @@ body.is-locked {
     linear-gradient(180deg, rgba(255,254,250,0.75) 0%, rgba(232,223,210,0.28) 100%),
     url("../assets/img/ginkgo_a.jpg");
   background-position: center 10%;
-  clip-path: polygon(0 0, 100% 0, 100% 24%, 54% 55%, 50% 56.2%, 46% 55%, 0 24%);
+  clip-path: polygon(0 0, 100% 0, 100% 24%, 53% 50%, 50% 50.8%, 47% 50%, 0 24%);
 }
-.env-flap--top::before {
-  content: "";
+/* Arête biseautée fine sous le rabat supérieur */
+.env-flap__shadow {
   position: absolute;
-  inset: 0 0 -5px 0;
-  background: rgba(145, 128, 114, 0.24);
-  clip-path: polygon(0 0, 100% 0, 100% 24.4%, 54% 55.5%, 50% 56.7%, 46% 55.5%, 0 24.4%);
+  inset: 0 0 -2px 0;
+  background: linear-gradient(180deg, rgba(135, 118, 106, 0.22), rgba(110, 95, 84, 0.12));
+  clip-path: polygon(0 0, 100% 0, 100% 24.2%, 53% 50.2%, 50% 51%, 47% 50.2%, 0 24.2%);
   z-index: -1;
+  pointer-events: none;
 }
 
-/* --- CACHET DE CIRE E & S (Vieux rose poudré / Taupe rosé — point focal de l'enveloppe) --- */
+/* --- CACHET DE CIRE E & S (Solidarisé à la pointe du rabat supérieur) --- */
 .wax-seal-btn {
   position: absolute;
   left: 50%;
@@ -378,19 +379,23 @@ body.is-locked {
   background: transparent;
   cursor: pointer;
   z-index: 24;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
-/* Ombre portée chaude sous le cachet pour le détacher nettement du papier ivoire */
+/* Ombre portée chaude sous le cachet (s'estompe quand le rabat se décolle) */
 .wax-seal-btn::before {
   content: "";
   position: absolute;
-  inset: 9% 11% 3% 11%;
+  inset: 11% 13% 6% 13%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 55%, rgba(88, 64, 58, 0.44) 0%, rgba(88, 64, 58, 0.20) 58%, transparent 78%);
-  transform: translateY(8px);
+  background: radial-gradient(ellipse at 50% 55%, rgba(74, 52, 46, 0.36) 0%, rgba(74, 52, 46, 0.14) 56%, transparent 74%);
+  transform: translateY(6px);
   z-index: -1;
   pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.wax-seal-btn.is-lifting::before {
+  opacity: 0.25;
 }
 
 .wax-seal-btn:focus-visible {
@@ -435,7 +440,6 @@ body.is-locked {
   pointer-events: none;
   white-space: nowrap;
   opacity: 0.92;
-  transition: opacity 0.3s ease;
 }
 
 /* ==========================================================================

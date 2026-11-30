@@ -336,17 +336,18 @@
       document.body.classList.add("is-locked");
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       rig.classList.remove("is-done");
+      sealBtn.classList.remove("is-lifting");
 
       if (!window.gsap) return;
       gsap.set([flapTop, flapBottom, flapLeft, flapRight], { clearProps: "all" });
-      gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, rotationX: 0, opacity: 1 });
+      gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 1 });
       gsap.set([ribLoopL, ribLoopR, ribTailL, ribTailR, ribKnot, ribBandL, ribBandR], { clearProps: "all" });
       gsap.set([silkLeft, silkRight, foldTL, foldTR, foldBL, foldBR], { clearProps: "all" });
       gsap.set(envInterior, { opacity: 0 });
       gsap.set(innerWrap, { scale: 0.98, opacity: 1 });
       gsap.set(diamondHole, { opacity: 0 });
       gsap.set(heroContent, { opacity: 0, y: 10 });
-      if (hint) gsap.set(hint, { opacity: 0.82 });
+      if (hint) gsap.set(hint, { opacity: 0.92 });
     }
 
     // Position initiale propre pour GSAP sur le cachet
@@ -382,78 +383,79 @@
         }
       });
 
-      // 1. Pression délicate sur le cachet de cire E & S
+      // 1. Pression délicate sur le cachet de cire E & S + disparition immédiate de « Toucher pour ouvrir »
       openTimeline
-        .to(hint, { opacity: 0, duration: 0.25, ease: "sine.out" }, 0)
+        .to(hint, { opacity: 0, duration: 0.2, ease: "sine.out" }, 0)
         .to(sealBtn, {
-          scale: 0.94,
-          duration: 0.18,
+          scale: 0.96,
+          duration: 0.16,
           ease: "sine.out"
         }, 0)
         .to(sealBtn, {
           scale: 1.0,
-          duration: 0.22,
-          ease: "sine.inOut"
-        }, 0.18)
+          duration: 0.2,
+          ease: "sine.inOut",
+          onStart: function () { sealBtn.classList.add("is-lifting"); }
+        }, 0.16)
 
-        // 2-3. Le rabat supérieur et son cachet se soulèvent ensemble avec fluidité vers le haut
-        //      (frames 1.5s -> 4.6s de la planche vidéo)
+        // 2-3. Le rabat supérieur (qui porte le cachet sur sa pointe) remonte vers le haut en une seule pièce,
+        //      avec une perspective douce qui garde le cachet visible jusqu'en haut de l'écran (comme à 3.1s -> 4.6s)
         .to(envInterior, {
           opacity: 1,
-          duration: 0.55,
+          duration: 0.4,
           ease: "sine.out"
-        }, 0.25)
+        }, 0.2)
         .to(flapTop, {
-          yPercent: -82,
-          scaleY: 0.76,
-          duration: 1.35,
+          yPercent: -52,
+          scaleY: 0.86,
+          duration: 1.4,
           ease: "power2.inOut"
-        }, 0.30)
+        }, 0.24)
         .to(sealBtn, {
-          y: -310,
-          scaleY: 0.62,
-          scaleX: 0.95,
-          duration: 1.35,
+          scaleY: 0.78,
+          scaleX: 0.96,
+          duration: 1.4,
           ease: "power2.inOut"
-        }, 0.30)
-        .to([flapTop, sealBtn], {
-          yPercent: -135,
+        }, 0.24)
+        .to(flapTop, {
+          yPercent: -68,
           opacity: 0,
           duration: 0.55,
           ease: "power1.in"
         }, 1.45)
 
-        // 4. L'intérieur de l'enveloppe dévoile le faire-part entouré de son ruban ;
-        //    les rabats inférieur et latéraux glissent hors champ (frames 4.6s -> 6.2s)
-        .to(innerWrap, {
-          scale: 1,
-          duration: 1.0,
-          ease: "power2.out"
-        }, 0.55)
-        .to(flapBottom, {
-          yPercent: 78,
-          opacity: 0,
-          duration: 1.15,
-          ease: "power2.inOut"
-        }, 1.15)
-        .to(flapLeft, {
-          xPercent: -82,
-          yPercent: 14,
-          opacity: 0,
-          duration: 1.15,
-          ease: "power2.inOut"
-        }, 1.22)
-        .to(flapRight, {
-          xPercent: 82,
-          yPercent: 14,
-          opacity: 0,
-          duration: 1.15,
-          ease: "power2.inOut"
-        }, 1.22)
+        // 4. Dès que la pointe du rabat supérieur dégage le centre, le ruban d'organza apparaît
+        //    et les rabats inférieur, gauche et droit s'écartent
         .to(envInterior, {
           opacity: 0,
-          duration: 0.65
-        }, 1.75)
+          duration: 0.75,
+          ease: "power1.inOut"
+        }, 0.95)
+        .to(innerWrap, {
+          scale: 1,
+          duration: 1.05,
+          ease: "power2.out"
+        }, 0.75)
+        .to(flapBottom, {
+          yPercent: 85,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power2.inOut"
+        }, 1.1)
+        .to(flapLeft, {
+          xPercent: -86,
+          yPercent: 12,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power2.inOut"
+        }, 1.16)
+        .to(flapRight, {
+          xPercent: 86,
+          yPercent: 12,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power2.inOut"
+        }, 1.16)
 
         // 5-6. Le ruban d'organza se dénoue avec fluidité (frames 6.2s -> 9.3s)
         .to(ribLoopL, {

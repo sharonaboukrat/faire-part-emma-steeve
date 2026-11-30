@@ -276,15 +276,16 @@
           </div>
           <div class="env-flap env-flap--top" id="flapTop">
             <div class="env-flap__surface"></div>
+            <!-- Ombre portée de la pointe du rabat sur l'enveloppe -->
+            <div class="env-flap__shadow" id="flapTopShadow"></div>
+            <!-- Cachet de cire interactif E & S fixé directement sur la pointe du rabat supérieur -->
+            <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Toucher le cachet de cire pour ouvrir le faire-part">
+              <img class="wax-seal-btn__img" src="assets/img/seal.png" alt="">
+              <svg class="wax-seal-btn__monogram" viewBox="0 0 120 150" aria-hidden="true">
+                <use href="#monogram-es"/>
+              </svg>
+            </button>
           </div>
-
-          <!-- Cachet de cire interactif E & S -->
-          <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Toucher le cachet de cire pour ouvrir le faire-part">
-            <img class="wax-seal-btn__img" src="assets/img/seal.png" alt="">
-            <svg class="wax-seal-btn__monogram" viewBox="0 0 120 150" aria-hidden="true">
-              <use href="#monogram-es"/>
-            </svg>
-          </button>
 
           <span class="touch-hint" id="touchHint">Toucher pour ouvrir</span>
         </div>
