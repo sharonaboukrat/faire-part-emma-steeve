@@ -13,6 +13,9 @@
   <link rel="preload" as="image" href="assets/img/ginkgo_a.jpg">
   <link rel="preload" as="image" href="assets/img/ginkgo_b.jpg">
   <link rel="preload" as="image" href="assets/img/seal.png">
+  <link rel="preload" as="image" href="assets/img/silk_wrap.jpg">
+  <link rel="preload" as="image" href="assets/img/silk_wrap_nobow.jpg">
+  <link rel="preload" as="image" href="assets/img/silk_bow_only.png">
   <link rel="preload" as="image" href="assets/img/rose_corner.png">
 
   <link rel="stylesheet" href="css/style.css">
@@ -115,10 +118,10 @@
         <!-- Fond intérieur de l'enveloppe -->
         <div class="env-interior" id="envInterior"></div>
 
-        <!-- Couche intermédiaire : papier plié en losange + voile d'organza + ruban -->
+        <!-- Couche intermédiaire : véritable matière photographique d'organza de soie et ruban noué -->
         <div class="inner-wrap" id="innerWrap">
 
-          <!-- 4 volets de papier ivoire qui s'ouvrent depuis le centre en losange (frames 8.8s -> 11.2s) -->
+          <!-- 4 volets de soie & papier gaufré photographiques qui s'ouvrent en losange depuis le centre (frames 8.8s -> 11.2s) -->
           <div class="paper-fold paper-fold--tl" id="foldTL"></div>
           <div class="paper-fold paper-fold--tr" id="foldTR"></div>
           <div class="paper-fold paper-fold--bl" id="foldBL"></div>
@@ -128,138 +131,31 @@
           <svg class="crease-diamond" id="creaseDiamond" viewBox="0 0 400 800" preserveAspectRatio="none">
             <defs>
               <linearGradient id="creaseShade" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-                <stop offset="50%" stop-color="#8b827a" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#9e9286" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
               </linearGradient>
             </defs>
             <polygon id="diamondHole" points="200,400 200,400 200,400 200,400"
-                     fill="none" stroke="url(#creaseShade)" stroke-width="2" opacity="0"/>
+                     fill="none" stroke="url(#creaseShade)" stroke-width="2.2" opacity="0"/>
           </svg>
 
-          <!-- Voile d'organza / soie blanc ivoire nacré translucide (gauche & droite) -->
+          <!-- Pans latéraux d'organza de soie (invisibles au repos, apparaissent uniquement lors de l'ouverture du losange) -->
           <div class="silk-veil" id="silkVeil">
-            <div class="silk-half silk-half--left" id="silkLeft">
-              <svg viewBox="0 0 260 900" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="silkGradL" x1="0" y1="0" x2="1" y2="0.2">
-                    <stop offset="0%" stop-color="#fbf9f6" stop-opacity="0.55"/>
-                    <stop offset="32%" stop-color="#ffffff" stop-opacity="0.78"/>
-                    <stop offset="58%" stop-color="#cdc5bc" stop-opacity="0.32"/>
-                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.72"/>
-                    <stop offset="100%" stop-color="#f3efe9" stop-opacity="0.0"/>
-                  </linearGradient>
-                  <linearGradient id="silkFold1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
-                    <stop offset="50%" stop-color="#a89f96" stop-opacity="0.24"/>
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0,0 L250,0 C225,180 245,320 218,450 C240,590 215,740 245,900 L0,900 Z" fill="url(#silkGradL)"/>
-                <path d="M0,80 C95,210 175,355 218,450 C165,390 85,260 0,165 Z" fill="url(#silkFold1)"/>
-                <path d="M0,290 C90,360 165,418 218,450 C160,445 78,405 0,365 Z" fill="url(#silkFold1)"/>
-                <path d="M0,690 C92,590 168,505 218,450 C172,535 90,655 0,775 Z" fill="url(#silkFold1)"/>
-                <path d="M214,0 C196,170 215,315 218,450 C208,585 186,735 212,900" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="silk-half silk-half--right" id="silkRight">
-              <svg viewBox="0 0 260 900" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="silkGradR" x1="1" y1="0" x2="0" y2="0.2">
-                    <stop offset="0%" stop-color="#fbf9f6" stop-opacity="0.55"/>
-                    <stop offset="32%" stop-color="#ffffff" stop-opacity="0.78"/>
-                    <stop offset="58%" stop-color="#cdc5bc" stop-opacity="0.32"/>
-                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.72"/>
-                    <stop offset="100%" stop-color="#f3efe9" stop-opacity="0.0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M260,0 L10,0 C35,180 15,320 42,450 C20,590 45,740 15,900 L260,900 Z" fill="url(#silkGradR)"/>
-                <path d="M260,95 C165,220 85,358 42,450 C95,392 175,270 260,175 Z" fill="url(#silkFold1)"/>
-                <path d="M260,310 C170,370 95,420 42,450 C100,446 182,410 260,375 Z" fill="url(#silkFold1)"/>
-                <path d="M260,700 C168,595 92,508 42,450 C88,538 170,660 260,785 Z" fill="url(#silkFold1)"/>
-                <path d="M46,0 C64,170 45,315 42,450 C52,585 74,735 48,900" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2"/>
-              </svg>
-            </div>
+            <div class="silk-half silk-half--left" id="silkLeft"></div>
+            <div class="silk-half silk-half--right" id="silkRight"></div>
           </div>
 
-          <!-- Ruban d'organza de soie blanc ivoire noué -->
+          <!-- Dénouement photographique des boucles, du nœud et des pans sur la photo silk_wrap.jpg -->
           <div class="ribbon-layer" id="ribbonLayer">
-            <svg class="ribbon-svg" id="ribbonSvg" viewBox="0 0 500 420">
-              <defs>
-                <linearGradient id="satinBand" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-                  <stop offset="22%" stop-color="#e8e2db" stop-opacity="0.82"/>
-                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
-                  <stop offset="78%" stop-color="#bfb7ae" stop-opacity="0.72"/>
-                  <stop offset="100%" stop-color="#f8f5f0" stop-opacity="0.92"/>
-                </linearGradient>
-                <linearGradient id="satinLoopL" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                  <stop offset="45%" stop-color="#e5dfd8" stop-opacity="0.82"/>
-                  <stop offset="75%" stop-color="#b5ada4" stop-opacity="0.68"/>
-                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.92"/>
-                </linearGradient>
-                <linearGradient id="satinLoopR" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                  <stop offset="45%" stop-color="#e5dfd8" stop-opacity="0.82"/>
-                  <stop offset="75%" stop-color="#b5ada4" stop-opacity="0.68"/>
-                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.92"/>
-                </linearGradient>
-                <linearGradient id="satinTail" x1="0" y1="0" x2="0.4" y2="1">
-                  <stop offset="0%" stop-color="#bdb5ac" stop-opacity="0.78"/>
-                  <stop offset="35%" stop-color="#ffffff" stop-opacity="0.95"/>
-                  <stop offset="70%" stop-color="#e2dcd4" stop-opacity="0.82"/>
-                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.7"/>
-                </linearGradient>
-              </defs>
-
-              <g id="ribBandL">
-                <path d="M-20,148 C70,158 165,172 246,184 L246,214 C162,216 68,224 -20,238 Z"
-                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.9"/>
-                <path d="M-20,174 C75,180 165,188 244,194" fill="none" stroke="#9d948b" stroke-opacity="0.32" stroke-width="1.3"/>
-                <path d="M-20,204 C75,202 165,201 244,202" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6"/>
-              </g>
-
-              <g id="ribBandR">
-                <path d="M520,154 C430,164 335,174 254,184 L254,214 C338,218 432,228 520,242 Z"
-                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.9"/>
-                <path d="M520,180 C425,184 335,190 256,195" fill="none" stroke="#9d948b" stroke-opacity="0.32" stroke-width="1.3"/>
-                <path d="M520,210 C425,206 335,203 256,203" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6"/>
-              </g>
-
-              <g id="ribTailL" style="transform-origin:244px 198px">
-                <path d="M242,196 C202,238 148,298 92,374 L148,392 C192,320 225,252 248,204 Z"
-                      fill="url(#satinTail)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.9"/>
-                <path d="M240,202 C196,252 152,312 118,380" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4"/>
-              </g>
-
-              <g id="ribTailR" style="transform-origin:256px 198px">
-                <path d="M258,196 C288,248 326,318 362,398 L414,376 C366,304 312,240 252,204 Z"
-                      fill="url(#satinTail)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.9"/>
-                <path d="M260,202 C298,256 340,318 384,386" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4"/>
-              </g>
-
-              <g id="ribLoopL" style="transform-origin:245px 194px">
-                <path d="M245,190 C196,142 122,108 98,136 C74,164 114,224 166,222 C202,220 228,204 245,198 Z"
-                      fill="url(#satinLoopL)" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.1"/>
-                <path d="M240,192 C194,162 138,146 112,164 C134,186 188,198 240,196"
-                      fill="rgba(145,136,126,0.18)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
-              </g>
-
-              <g id="ribLoopR" style="transform-origin:255px 194px">
-                <path d="M255,190 C304,144 380,114 402,142 C424,170 384,230 332,226 C296,224 270,206 255,198 Z"
-                      fill="url(#satinLoopR)" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.1"/>
-                <path d="M260,192 C306,164 362,152 388,170 C366,192 312,202 260,196"
-                      fill="rgba(145,136,126,0.18)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
-              </g>
-
-              <g id="ribKnot" style="transform-origin:250px 194px">
-                <rect x="234" y="176" width="32" height="36" rx="9"
-                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1"/>
-                <path d="M241,178 C239,190 239,200 242,210 M250,177 C248,190 248,200 250,211 M258,178 C260,190 260,200 257,210"
-                      fill="none" stroke="#9a9087" stroke-opacity="0.4" stroke-width="1.2"/>
-              </g>
-            </svg>
+            <div class="rib-piece rib-piece--full"   id="ribFull"></div>
+            <div class="rib-piece rib-piece--band-l" id="ribBandL"></div>
+            <div class="rib-piece rib-piece--band-r" id="ribBandR"></div>
+            <div class="rib-piece rib-piece--tail-l" id="ribTailL"></div>
+            <div class="rib-piece rib-piece--tail-r" id="ribTailR"></div>
+            <div class="rib-piece rib-piece--loop-l" id="ribLoopL"></div>
+            <div class="rib-piece rib-piece--loop-r" id="ribLoopR"></div>
+            <div class="rib-piece rib-piece--knot"   id="ribKnot"></div>
           </div>
         </div>
 

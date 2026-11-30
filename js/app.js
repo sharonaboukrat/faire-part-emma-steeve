@@ -298,6 +298,7 @@
     var flapRight = document.getElementById("flapRight");
     var envInterior = document.getElementById("envInterior");
     var innerWrap = document.getElementById("innerWrap");
+    var ribFull = document.getElementById("ribFull");
     var ribLoopL = document.getElementById("ribLoopL");
     var ribLoopR = document.getElementById("ribLoopR");
     var ribTailL = document.getElementById("ribTailL");
@@ -341,7 +342,7 @@
       if (!window.gsap) return;
       gsap.set([flapTop, flapBottom, flapLeft, flapRight], { clearProps: "all" });
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 1 });
-      gsap.set([ribLoopL, ribLoopR, ribTailL, ribTailR, ribKnot, ribBandL, ribBandR], { clearProps: "all" });
+      gsap.set([ribFull, ribLoopL, ribLoopR, ribTailL, ribTailR, ribKnot, ribBandL, ribBandR], { clearProps: "all" });
       gsap.set([silkLeft, silkRight, foldTL, foldTR, foldBL, foldBR], { clearProps: "all" });
       gsap.set(envInterior, { opacity: 0 });
       gsap.set(innerWrap, { scale: 0.98, opacity: 1 });
@@ -457,35 +458,52 @@
           ease: "power2.inOut"
         }, 1.16)
 
-        // 5-6. Le ruban d'organza se dénoue avec fluidité (frames 6.2s -> 9.3s)
+        // 5-6. Le ruban d'organza se dénoue avec fluidité sur le voile de soie sans nœud (frames 6.2s -> 9.3s)
+        .to(ribFull, {
+          opacity: 0,
+          duration: 0.34,
+          ease: "sine.inOut"
+        }, 2.08)
         .to(ribLoopL, {
           scaleX: 0.08,
           scaleY: 0.35,
           x: 6,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: "power2.in"
-        }, 2.15)
+        }, 2.12)
         .to(ribLoopR, {
           scaleX: 0.08,
           scaleY: 0.35,
           x: -6,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: "power2.in"
-        }, 2.15)
+        }, 2.12)
         .to(ribTailL, {
           x: -48,
           y: 32,
           rotation: 12,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.65,
           ease: "power2.in"
-        }, 2.22)
+        }, 2.18)
         .to(ribTailR, {
           x: 48,
           y: 32,
           rotation: -12,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.in"
+        }, 2.18)
+        .to(ribBandL, {
+          x: -160,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.in"
+        }, 2.22)
+        .to(ribBandR, {
+          x: 160,
           opacity: 0,
           duration: 0.68,
           ease: "power2.in"
@@ -494,85 +512,35 @@
           scaleX: 0.38,
           scaleY: 0.55,
           opacity: 0,
-          duration: 0.48,
+          duration: 0.45,
           ease: "power2.in"
-        }, 2.52)
+        }, 2.42)
 
-        // 7. Le voile de soie et le papier s'ouvrent en losange depuis le centre (frames 9.3s -> 10.8s)
-        .to(diamondHole, { opacity: 1, duration: 0.2 }, 2.62)
-        .to(diamondState, {
-          p: 1,
-          duration: 1.28,
-          ease: "power2.inOut",
-          onUpdate: function () { updateDiamondPolygon(diamondState.p); }
-        }, 2.65)
-        .to(ribBandL, {
-          x: -230,
-          opacity: 0,
-          duration: 1.1,
-          ease: "power2.inOut"
-        }, 2.65)
-        .to(ribBandR, {
-          x: 230,
-          opacity: 0,
-          duration: 1.1,
-          ease: "power2.inOut"
-        }, 2.65)
-        .to(silkLeft, {
-          xPercent: -98,
-          rotation: -5,
-          opacity: 0,
-          duration: 1.32,
-          ease: "power2.inOut"
-        }, 2.68)
-        .to(silkRight, {
-          xPercent: 98,
-          rotation: 5,
-          opacity: 0,
-          duration: 1.32,
-          ease: "power2.inOut"
-        }, 2.68)
+        // 7. Les pans d'organza de soie (silk_wrap_nobow.jpg) s'ouvrent depuis le centre pour révéler le faire-part (frames 9.3s -> 10.8s)
         .to(foldTL, {
-          xPercent: -95,
-          yPercent: -42,
-          rotation: -8,
+          xPercent: -96,
+          scaleX: 0.88,
+          rotation: -3.5,
           opacity: 0,
           duration: 1.28,
           ease: "power2.inOut"
-        }, 2.72)
+        }, 2.62)
         .to(foldTR, {
-          xPercent: 95,
-          yPercent: -42,
-          rotation: 8,
+          xPercent: 96,
+          scaleX: 0.88,
+          rotation: 3.5,
           opacity: 0,
           duration: 1.28,
           ease: "power2.inOut"
-        }, 2.72)
-        .to(foldBL, {
-          xPercent: -95,
-          yPercent: 42,
-          rotation: 8,
-          opacity: 0,
-          duration: 1.28,
-          ease: "power2.inOut"
-        }, 2.76)
-        .to(foldBR, {
-          xPercent: 95,
-          yPercent: 42,
-          rotation: -8,
-          opacity: 0,
-          duration: 1.28,
-          ease: "power2.inOut"
-        }, 2.76)
-        .to(diamondHole, { opacity: 0, duration: 0.35 }, 3.65)
+        }, 2.62)
 
-        // 8. Apparition délicate d'Emma & Steeve au cœur du cartouche (frame 12.4s)
+        // 8. Apparition délicate d'Emma & Steeve au cœur du cartouche dès que les pans de soie s'écartent
         .to(heroContent, {
           opacity: 1,
           y: 0,
-          duration: 0.95,
+          duration: 0.8,
           ease: "power2.out"
-        }, 3.48);
+        }, 2.62);
     }
 
     sealBtn.addEventListener("click", triggerOpen);

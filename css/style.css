@@ -172,7 +172,7 @@ body.is-locked {
   will-change: opacity;
 }
 
-/* --- 1. VOLETS DE PAPIER PLIÉ EN LOSANGE + VOILE DE SOIE + RUBAN --- */
+/* --- 1. VOLETS D'ORGANZA DE SOIE & RUBAN PHOTOGRAPHIQUES --- */
 .inner-wrap {
   position: absolute;
   inset: 0;
@@ -185,29 +185,27 @@ body.is-locked {
   position: absolute;
   inset: 0;
   background-color: var(--paper-light);
-  background-image:
-    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.85), transparent 62%),
-    linear-gradient(155deg, #fbf9f5 0%, #ede8df 56%, #dfd8ce 100%);
+  background-image: url("../assets/img/silk_wrap_nobow.jpg");
+  background-size: cover;
+  background-position: center;
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
 }
 
 .paper-fold--tl {
-  clip-path: polygon(0 0, 100% 0, 50% 52%, 0 100%);
-  transform-origin: 0% 0%;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48.2%, rgba(0,0,0,0.5) 50%, transparent 51.8%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 48.2%, rgba(0,0,0,0.5) 50%, transparent 51.8%);
+  transform-origin: 0% 50%;
 }
 .paper-fold--tr {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 52%);
-  transform-origin: 100% 0%;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 48.2%, rgba(0,0,0,0.5) 50%, transparent 51.8%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 48.2%, rgba(0,0,0,0.5) 50%, transparent 51.8%);
+  transform-origin: 100% 50%;
 }
-.paper-fold--bl {
-  clip-path: polygon(0 0, 50% 48%, 50% 100%, 0 100%);
-  transform-origin: 0% 100%;
-}
+.paper-fold--bl,
 .paper-fold--br {
-  clip-path: polygon(50% 48%, 100% 0, 100% 100%, 50% 100%);
-  transform-origin: 100% 100%;
+  display: none;
 }
 
 .crease-diamond {
@@ -219,7 +217,7 @@ body.is-locked {
   z-index: 7;
 }
 
-/* Voile d'organza / soie blanc ivoire nacré */
+/* Pans latéraux d'organza de soie (sans aucune ligne centrale) */
 .silk-veil {
   position: absolute;
   inset: 0;
@@ -230,46 +228,76 @@ body.is-locked {
 
 .silk-half {
   position: absolute;
-  top: -4%;
-  bottom: -4%;
-  width: 62%;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  opacity: 0;
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
 }
 
 .silk-half--left {
-  left: -6%;
+  left: 0;
   transform-origin: 0% 50%;
 }
 
 .silk-half--right {
-  right: -6%;
+  right: 0;
   transform-origin: 100% 50%;
 }
 
-.silk-half svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Nœud de ruban d'organza satiné au centre */
+/* Nœud de ruban d'organza de soie photographique (100% aligné sur silk_wrap.jpg, zéro doublon) */
 .ribbon-layer {
   position: absolute;
   inset: 0;
   z-index: 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   pointer-events: none;
 }
 
-.ribbon-svg {
-  width: 112%;
-  max-width: none;
-  height: auto;
-  overflow: visible;
+.rib-piece {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/img/silk_bow_only.png");
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Découpe anatomique exacte sur silk_bow_only.png (fond 100% transparent hors du ruban) */
+.rib-piece--full {
+  inset: 0;
+  background-image: url("../assets/img/silk_wrap.jpg");
+}
+.rib-piece--band-l {
+  clip-path: polygon(0 41%, 20% 43%, 18% 59%, 0 60%);
+  transform-origin: 0% 51%;
+}
+.rib-piece--band-r {
+  clip-path: polygon(80% 43%, 100% 41%, 100% 60%, 82% 59%);
+  transform-origin: 100% 51%;
+}
+.rib-piece--loop-l {
+  clip-path: polygon(15% 40%, 47% 47%, 47% 55%, 15% 56%);
+  transform-origin: 47% 51%;
+}
+.rib-piece--loop-r {
+  clip-path: polygon(53% 47%, 86% 40%, 86% 56%, 53% 55%);
+  transform-origin: 53% 51%;
+}
+.rib-piece--tail-l {
+  clip-path: polygon(41% 52%, 49% 53%, 28% 79%, 0% 80%, 0% 70%, 28% 55%);
+  transform-origin: 47% 52%;
+}
+.rib-piece--tail-r {
+  clip-path: polygon(51% 53%, 59% 52%, 73% 55%, 100% 70%, 100% 82%, 72% 79%);
+  transform-origin: 53% 52%;
+}
+.rib-piece--knot {
+  clip-path: polygon(44% 47%, 56% 47%, 56% 56%, 44% 56%);
+  transform-origin: 50% 51%;
 }
 
 /* ==========================================================================
