@@ -3,22 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#b5aab2">
+  <meta name="theme-color" content="#f3efe9">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
-  <title>Invitation</title>
+  <title>Emma &amp; Steeve — 20.08.2027</title>
 
   <!-- Préchargement des matières nécessaires à l'animation d'ouverture -->
   <link rel="preload" as="image" href="assets/img/ginkgo_a.jpg">
   <link rel="preload" as="image" href="assets/img/ginkgo_b.jpg">
   <link rel="preload" as="image" href="assets/img/seal.png">
   <link rel="preload" as="image" href="assets/img/rose_corner.png">
-
-  <!-- Typographies calligraphiques et serif classiques -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -29,12 +24,12 @@
     <defs>
       <!-- Filtre d'estampage 3D dans la cire (ombre creusée en haut-gauche, rebord lumineux en bas-droite) -->
       <filter id="waxEngrave" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="blur"/>
-        <feOffset in="blur" dx="-1.1" dy="-1.3" result="shOff"/>
-        <feOffset in="blur" dx="1.1" dy="1.3" result="hiOff"/>
-        <feFlood flood-color="#282128" flood-opacity="0.78" result="shCol"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.85" result="blur"/>
+        <feOffset in="blur" dx="-1.0" dy="-1.2" result="shOff"/>
+        <feOffset in="blur" dx="1.0" dy="1.2" result="hiOff"/>
+        <feFlood flood-color="#4e4641" flood-opacity="0.72" result="shCol"/>
         <feComposite in="shCol" in2="shOff" operator="in" result="sh"/>
-        <feFlood flood-color="#f7f1f6" flood-opacity="0.72" result="hiCol"/>
+        <feFlood flood-color="#ffffff" flood-opacity="0.82" result="hiCol"/>
         <feComposite in="hiCol" in2="hiOff" operator="in" result="hi"/>
         <feMerge>
           <feMergeNode in="hi"/>
@@ -43,16 +38,16 @@
         </feMerge>
       </filter>
 
-      <!-- Filtre de gaufrage papier (double filet en relief) -->
+      <!-- Filtre de gaufrage papier blanc ivoire (double filet en relief) -->
       <filter id="paperEmboss" x="-10%" y="-10%" width="120%" height="120%">
-        <feDropShadow dx="-0.9" dy="-0.9" stdDeviation="0.5" flood-color="#ffffff" flood-opacity="0.78"/>
-        <feDropShadow dx="1.1" dy="1.2" stdDeviation="0.7" flood-color="#584d57" flood-opacity="0.55"/>
+        <feDropShadow dx="-0.9" dy="-0.9" stdDeviation="0.45" flood-color="#ffffff" flood-opacity="0.95"/>
+        <feDropShadow dx="1.0" dy="1.1" stdDeviation="0.65" flood-color="#8b827b" flood-opacity="0.48"/>
       </filter>
 
-      <!-- Monogramme calligraphique entrelacé E & S (courbes vectorielles Copperplate gravées dans la cire) -->
+      <!-- Monogramme calligraphique entrelacé E & S gravé dans la cire ivoire nacrée -->
       <symbol id="monogram-es" viewBox="0 0 120 150">
-        <g filter="url(#waxEngrave)" fill="none" stroke="#6c616b" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Grande lettre E calligraphique (haut-gauche) avec volutes d'entrée et sortie -->
+        <g filter="url(#waxEngrave)" fill="none" stroke="#857c75" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Grande lettre E calligraphique (haut-gauche) -->
           <path d="M 74 34
                    C 68 24, 48 22, 36 32
                    C 24 41, 25 56, 40 60
@@ -60,12 +55,11 @@
                    C 55 59, 39 59, 31 67
                    C 20 77, 22 96, 39 101
                    C 54 105, 70 98, 76 86"
-                stroke-width="3.6"/>
+                stroke-width="3.5"/>
           <path d="M 35 33 C 27 42, 28 55, 41 59 M 30 68 C 23 78, 25 94, 39 100"
-                stroke="#f3edf2" stroke-width="1.1" opacity="0.72"/>
-          <!-- Boucle d'arabesque supérieure du E -->
+                stroke="#ffffff" stroke-width="1.0" opacity="0.78"/>
           <path d="M 38 30 C 26 26, 17 34, 21 43 C 25 50, 35 46, 35 39"
-                stroke-width="2.1"/>
+                stroke-width="2.0"/>
 
           <!-- Grande lettre S calligraphique entrelacée (bas-droite) -->
           <path d="M 93 66
@@ -75,9 +69,9 @@
                    C 72 136, 48 135, 38 122
                    C 32 114, 38 104, 47 107
                    C 53 109, 52 117, 46 118"
-                stroke-width="3.7"/>
+                stroke-width="3.6"/>
           <path d="M 68 55 C 58 61, 58 73, 71 83 C 86 95, 92 110, 82 122"
-                stroke="#f3edf2" stroke-width="1.1" opacity="0.72"/>
+                stroke="#ffffff" stroke-width="1.0" opacity="0.78"/>
 
           <!-- Esperluette fine au croisement central -->
           <path d="M 66 86
@@ -87,7 +81,7 @@
                    C 67 57, 74 62, 69 69
                    C 62 77, 50 85, 52 94
                    C 54 101, 64 101, 72 93"
-                stroke-width="2.0" opacity="0.95"/>
+                stroke-width="1.9" opacity="0.95"/>
         </g>
       </symbol>
     </defs>
@@ -97,12 +91,12 @@
 
   <!-- Commande audio discrète (masquée tant qu'aucun fichier musical n'est configuré) -->
   <button id="audioToggle" class="audio-btn" type="button" aria-label="Activer ou couper la musique" hidden>
-    <svg id="audioIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <svg id="audioIconOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
       <path d="M11 5L6 9H2v6h4l5 4V5z"/>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
     </svg>
-    <svg id="audioIconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
+    <svg id="audioIconOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
       <path d="M11 5L6 9H2v6h4l5 4V5z"/>
       <line x1="22" y1="9" x2="16" y2="15"/>
       <line x1="16" y1="9" x2="22" y2="15"/>
@@ -114,172 +108,162 @@
 
       <!-- ==================================================================
            SCÈNE D'OUVERTURE INTERACTIVE (ENVELOPPE -> RUBAN -> SOIE -> PAPIER)
-           Aucune information sur le mariage n'est visible avant l'ouverture.
+           Optimisée GPU (aucun filter animé, 60fps fluides sur iPhone/Android).
            ================================================================== -->
       <div class="opening-rig" id="openingRig" aria-label="Enveloppe du faire-part">
 
-        <!-- Fond intérieur sombre de l'enveloppe -->
+        <!-- Fond intérieur de l'enveloppe -->
         <div class="env-interior" id="envInterior"></div>
 
         <!-- Couche intermédiaire : papier plié en losange + voile d'organza + ruban -->
         <div class="inner-wrap" id="innerWrap">
 
-          <!-- 4 volets de papier qui s'ouvrent depuis le centre en losange (8.8s -> 11.2s) -->
+          <!-- 4 volets de papier ivoire qui s'ouvrent depuis le centre en losange (frames 8.8s -> 11.2s) -->
           <div class="paper-fold paper-fold--tl" id="foldTL"></div>
           <div class="paper-fold paper-fold--tr" id="foldTR"></div>
           <div class="paper-fold paper-fold--bl" id="foldBL"></div>
           <div class="paper-fold paper-fold--br" id="foldBR"></div>
 
-          <!-- Ombre et arêtes du pli en losange au centre -->
+          <!-- Arêtes lumineuses du pli en losange au centre -->
           <svg class="crease-diamond" id="creaseDiamond" viewBox="0 0 400 800" preserveAspectRatio="none">
             <defs>
               <linearGradient id="creaseShade" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f6f1f5" stop-opacity="0.7"/>
-                <stop offset="50%" stop-color="#584d58" stop-opacity="0.55"/>
-                <stop offset="100%" stop-color="#f6f1f5" stop-opacity="0.5"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#8b827a" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8"/>
               </linearGradient>
             </defs>
             <polygon id="diamondHole" points="200,400 200,400 200,400 200,400"
-                     fill="none" stroke="url(#creaseShade)" stroke-width="2.2" opacity="0"/>
+                     fill="none" stroke="url(#creaseShade)" stroke-width="2" opacity="0"/>
           </svg>
 
-          <!-- Voile d'organza / soie nacrée translucide (gauche & droite) qui recouvre le papier -->
+          <!-- Voile d'organza / soie blanc ivoire nacré translucide (gauche & droite) -->
           <div class="silk-veil" id="silkVeil">
             <div class="silk-half silk-half--left" id="silkLeft">
               <svg viewBox="0 0 260 900" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="silkGradL" x1="0" y1="0" x2="1" y2="0.2">
-                    <stop offset="0%" stop-color="#ebe4ea" stop-opacity="0.52"/>
-                    <stop offset="32%" stop-color="#fdfafc" stop-opacity="0.68"/>
-                    <stop offset="58%" stop-color="#9e929d" stop-opacity="0.34"/>
-                    <stop offset="82%" stop-color="#f8f3f7" stop-opacity="0.62"/>
-                    <stop offset="100%" stop-color="#cfc6ce" stop-opacity="0.0"/>
+                    <stop offset="0%" stop-color="#fbf9f6" stop-opacity="0.55"/>
+                    <stop offset="32%" stop-color="#ffffff" stop-opacity="0.78"/>
+                    <stop offset="58%" stop-color="#cdc5bc" stop-opacity="0.32"/>
+                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#f3efe9" stop-opacity="0.0"/>
                   </linearGradient>
                   <linearGradient id="silkFold1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
-                    <stop offset="50%" stop-color="#7c707b" stop-opacity="0.28"/>
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                    <stop offset="50%" stop-color="#a89f96" stop-opacity="0.24"/>
                     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
                 <path d="M0,0 L250,0 C225,180 245,320 218,450 C240,590 215,740 245,900 L0,900 Z" fill="url(#silkGradL)"/>
-                <!-- Plis satinés convergents vers le nœud central -->
                 <path d="M0,80 C95,210 175,355 218,450 C165,390 85,260 0,165 Z" fill="url(#silkFold1)"/>
                 <path d="M0,290 C90,360 165,418 218,450 C160,445 78,405 0,365 Z" fill="url(#silkFold1)"/>
                 <path d="M0,690 C92,590 168,505 218,450 C172,535 90,655 0,775 Z" fill="url(#silkFold1)"/>
-                <path d="M214,0 C196,170 215,315 218,450 C208,585 186,735 212,900" fill="none" stroke="#fffafd" stroke-opacity="0.65" stroke-width="2.2"/>
+                <path d="M214,0 C196,170 215,315 218,450 C208,585 186,735 212,900" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2"/>
               </svg>
             </div>
             <div class="silk-half silk-half--right" id="silkRight">
               <svg viewBox="0 0 260 900" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="silkGradR" x1="1" y1="0" x2="0" y2="0.2">
-                    <stop offset="0%" stop-color="#ebe4ea" stop-opacity="0.52"/>
-                    <stop offset="32%" stop-color="#fdfafc" stop-opacity="0.68"/>
-                    <stop offset="58%" stop-color="#9e929d" stop-opacity="0.34"/>
-                    <stop offset="82%" stop-color="#f8f3f7" stop-opacity="0.62"/>
-                    <stop offset="100%" stop-color="#cfc6ce" stop-opacity="0.0"/>
+                    <stop offset="0%" stop-color="#fbf9f6" stop-opacity="0.55"/>
+                    <stop offset="32%" stop-color="#ffffff" stop-opacity="0.78"/>
+                    <stop offset="58%" stop-color="#cdc5bc" stop-opacity="0.32"/>
+                    <stop offset="82%" stop-color="#ffffff" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#f3efe9" stop-opacity="0.0"/>
                   </linearGradient>
                 </defs>
                 <path d="M260,0 L10,0 C35,180 15,320 42,450 C20,590 45,740 15,900 L260,900 Z" fill="url(#silkGradR)"/>
                 <path d="M260,95 C165,220 85,358 42,450 C95,392 175,270 260,175 Z" fill="url(#silkFold1)"/>
                 <path d="M260,310 C170,370 95,420 42,450 C100,446 182,410 260,375 Z" fill="url(#silkFold1)"/>
                 <path d="M260,700 C168,595 92,508 42,450 C88,538 170,660 260,785 Z" fill="url(#silkFold1)"/>
-                <path d="M46,0 C64,170 45,315 42,450 C52,585 74,735 48,900" fill="none" stroke="#fffafd" stroke-opacity="0.65" stroke-width="2.2"/>
+                <path d="M46,0 C64,170 45,315 42,450 C52,585 74,735 48,900" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2"/>
               </svg>
             </div>
           </div>
 
-          <!-- Ruban d'organza de soie noué (se dénoue avec réalisme : boucles -> pans -> ouverture) -->
+          <!-- Ruban d'organza de soie blanc ivoire noué -->
           <div class="ribbon-layer" id="ribbonLayer">
             <svg class="ribbon-svg" id="ribbonSvg" viewBox="0 0 500 420">
               <defs>
-                <!-- Texture soie nacrée translucide pour le ruban -->
                 <linearGradient id="satinBand" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f7f2f6" stop-opacity="0.88"/>
-                  <stop offset="22%" stop-color="#d4cad3" stop-opacity="0.78"/>
-                  <stop offset="48%" stop-color="#ffffff" stop-opacity="0.94"/>
-                  <stop offset="76%" stop-color="#9d919c" stop-opacity="0.76"/>
-                  <stop offset="100%" stop-color="#ece5eb" stop-opacity="0.88"/>
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                  <stop offset="22%" stop-color="#e8e2db" stop-opacity="0.82"/>
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+                  <stop offset="78%" stop-color="#bfb7ae" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#f8f5f0" stop-opacity="0.92"/>
                 </linearGradient>
                 <linearGradient id="satinLoopL" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fdfafc" stop-opacity="0.92"/>
-                  <stop offset="45%" stop-color="#cfc5ce" stop-opacity="0.78"/>
-                  <stop offset="75%" stop-color="#8d818c" stop-opacity="0.72"/>
-                  <stop offset="100%" stop-color="#f7f2f6" stop-opacity="0.9"/>
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#e5dfd8" stop-opacity="0.82"/>
+                  <stop offset="75%" stop-color="#b5ada4" stop-opacity="0.68"/>
+                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.92"/>
                 </linearGradient>
                 <linearGradient id="satinLoopR" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fdfafc" stop-opacity="0.92"/>
-                  <stop offset="45%" stop-color="#cfc5ce" stop-opacity="0.78"/>
-                  <stop offset="75%" stop-color="#8d818c" stop-opacity="0.72"/>
-                  <stop offset="100%" stop-color="#f7f2f6" stop-opacity="0.9"/>
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#e5dfd8" stop-opacity="0.82"/>
+                  <stop offset="75%" stop-color="#b5ada4" stop-opacity="0.68"/>
+                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.92"/>
                 </linearGradient>
                 <linearGradient id="satinTail" x1="0" y1="0" x2="0.4" y2="1">
-                  <stop offset="0%" stop-color="#9a8e99" stop-opacity="0.82"/>
-                  <stop offset="35%" stop-color="#fbf7fa" stop-opacity="0.92"/>
-                  <stop offset="70%" stop-color="#c8bec7" stop-opacity="0.78"/>
-                  <stop offset="100%" stop-color="#f5eff4" stop-opacity="0.65"/>
+                  <stop offset="0%" stop-color="#bdb5ac" stop-opacity="0.78"/>
+                  <stop offset="35%" stop-color="#ffffff" stop-opacity="0.95"/>
+                  <stop offset="70%" stop-color="#e2dcd4" stop-opacity="0.82"/>
+                  <stop offset="100%" stop-color="#fbf9f5" stop-opacity="0.7"/>
                 </linearGradient>
               </defs>
 
-              <!-- Bande horizontale gauche (ceinture du faire-part) -->
               <g id="ribBandL">
                 <path d="M-20,148 C70,158 165,172 246,184 L246,214 C162,216 68,224 -20,238 Z"
-                      fill="url(#satinBand)" stroke="#fffafd" stroke-opacity="0.65" stroke-width="0.9"/>
-                <path d="M-20,174 C75,180 165,188 244,194" fill="none" stroke="#7d717c" stroke-opacity="0.38" stroke-width="1.4"/>
-                <path d="M-20,204 C75,202 165,201 244,202" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.6"/>
+                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.9"/>
+                <path d="M-20,174 C75,180 165,188 244,194" fill="none" stroke="#9d948b" stroke-opacity="0.32" stroke-width="1.3"/>
+                <path d="M-20,204 C75,202 165,201 244,202" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6"/>
               </g>
 
-              <!-- Bande horizontale droite -->
               <g id="ribBandR">
                 <path d="M520,154 C430,164 335,174 254,184 L254,214 C338,218 432,228 520,242 Z"
-                      fill="url(#satinBand)" stroke="#fffafd" stroke-opacity="0.65" stroke-width="0.9"/>
-                <path d="M520,180 C425,184 335,190 256,195" fill="none" stroke="#7d717c" stroke-opacity="0.38" stroke-width="1.4"/>
-                <path d="M520,210 C425,206 335,203 256,203" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.6"/>
+                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.9"/>
+                <path d="M520,180 C425,184 335,190 256,195" fill="none" stroke="#9d948b" stroke-opacity="0.32" stroke-width="1.3"/>
+                <path d="M520,210 C425,206 335,203 256,203" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6"/>
               </g>
 
-              <!-- Pan flottant gauche du ruban -->
               <g id="ribTailL" style="transform-origin:244px 198px">
                 <path d="M242,196 C202,238 148,298 92,374 L148,392 C192,320 225,252 248,204 Z"
-                      fill="url(#satinTail)" stroke="#fffafd" stroke-opacity="0.6" stroke-width="0.9"/>
-                <path d="M240,202 C196,252 152,312 118,380" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>
+                      fill="url(#satinTail)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.9"/>
+                <path d="M240,202 C196,252 152,312 118,380" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4"/>
               </g>
 
-              <!-- Pan flottant droit du ruban -->
               <g id="ribTailR" style="transform-origin:256px 198px">
                 <path d="M258,196 C288,248 326,318 362,398 L414,376 C366,304 312,240 252,204 Z"
-                      fill="url(#satinTail)" stroke="#fffafd" stroke-opacity="0.6" stroke-width="0.9"/>
-                <path d="M260,202 C298,256 340,318 384,386" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>
+                      fill="url(#satinTail)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.9"/>
+                <path d="M260,202 C298,256 340,318 384,386" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.4"/>
               </g>
 
-              <!-- Boucle gauche du nœud -->
               <g id="ribLoopL" style="transform-origin:245px 194px">
                 <path d="M245,190 C196,142 122,108 98,136 C74,164 114,224 166,222 C202,220 228,204 245,198 Z"
-                      fill="url(#satinLoopL)" stroke="#fffafd" stroke-opacity="0.8" stroke-width="1.1"/>
-                <!-- Pli interne de la boucle -->
+                      fill="url(#satinLoopL)" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.1"/>
                 <path d="M240,192 C194,162 138,146 112,164 C134,186 188,198 240,196"
-                      fill="rgba(110,98,110,0.22)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+                      fill="rgba(145,136,126,0.18)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
               </g>
 
-              <!-- Boucle droite du nœud -->
               <g id="ribLoopR" style="transform-origin:255px 194px">
                 <path d="M255,190 C304,144 380,114 402,142 C424,170 384,230 332,226 C296,224 270,206 255,198 Z"
-                      fill="url(#satinLoopR)" stroke="#fffafd" stroke-opacity="0.8" stroke-width="1.1"/>
+                      fill="url(#satinLoopR)" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.1"/>
                 <path d="M260,192 C306,164 362,152 388,170 C366,192 312,202 260,196"
-                      fill="rgba(110,98,110,0.22)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+                      fill="rgba(145,136,126,0.18)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
               </g>
 
-              <!-- Nœud central froncé -->
               <g id="ribKnot" style="transform-origin:250px 194px">
                 <rect x="234" y="176" width="32" height="36" rx="9"
-                      fill="url(#satinBand)" stroke="#fffafd" stroke-opacity="0.85" stroke-width="1"/>
+                      fill="url(#satinBand)" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1"/>
                 <path d="M241,178 C239,190 239,200 242,210 M250,177 C248,190 248,200 250,211 M258,178 C260,190 260,200 257,210"
-                      fill="none" stroke="#7a6e79" stroke-opacity="0.45" stroke-width="1.3"/>
+                      fill="none" stroke="#9a9087" stroke-opacity="0.4" stroke-width="1.2"/>
               </g>
             </svg>
           </div>
         </div>
 
-        <!-- Couche supérieure : les 4 rabats de l'enveloppe en papier gaufré ginkgo + cachet de cire -->
+        <!-- Couche supérieure : les 4 rabats de l'enveloppe en papier blanc ivoire gaufré + cachet de cire -->
         <div class="envelope-layer" id="envelopeLayer">
           <div class="env-flap env-flap--left" id="flapLeft">
             <div class="env-flap__surface"></div>
@@ -311,7 +295,7 @@
            ================================================================== -->
       <main class="stationery-flow" id="stationeryFlow">
 
-        <!-- 1. L'INVITATION PRINCIPALE -->
+        <!-- 1. L'INVITATION PRINCIPALE (Dimensions et marges aérées identiques à la vidéo 12.4s) -->
         <section class="hero-card" id="heroCard">
           <div class="emboss-rose emboss-rose--tl" aria-hidden="true"></div>
           <div class="emboss-rose emboss-rose--tr" aria-hidden="true"></div>
@@ -319,64 +303,61 @@
           <div class="emboss-rose emboss-rose--br" aria-hidden="true"></div>
 
           <div class="hero-cartouche">
-            <!-- Cartouche baroque gaufré avec double filet et chapelet de perles (cf. 11.2s / 13.2s) -->
-            <svg class="hero-cartouche__svg" viewBox="0 0 340 560" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Cartouche baroque gaufré avec double filet et chapelet de perles -->
+            <svg class="hero-cartouche__svg" viewBox="0 0 340 580" preserveAspectRatio="none" aria-hidden="true">
               <g filter="url(#paperEmboss)" fill="none">
-                <!-- Filet extérieur mouluré à accolade -->
-                <path d="M 170 18
-                         C 186 38, 224 34, 244 52
-                         C 256 64, 254 84, 270 98
-                         C 286 112, 304 114, 306 138
-                         L 306 422
-                         C 304 446, 286 448, 270 462
-                         C 254 476, 256 496, 244 508
-                         C 224 526, 186 522, 170 542
-                         C 154 522, 116 526, 96 508
-                         C 84 496, 86 476, 70 462
-                         C 54 448, 36 446, 34 422
-                         L 34 138
-                         C 36 114, 54 112, 70 98
-                         C 86 84, 84 64, 96 52
-                         C 116 34, 154 38, 170 18 Z"
-                      stroke="#dcd4dc" stroke-width="2.2"/>
-                <path d="M 170 18
-                         C 186 38, 224 34, 244 52
-                         C 256 64, 254 84, 270 98
-                         C 286 112, 304 114, 306 138
-                         L 306 422
-                         C 304 446, 286 448, 270 462
-                         C 254 476, 256 496, 244 508
-                         C 224 526, 186 522, 170 542
-                         C 154 522, 116 526, 96 508
-                         C 84 496, 86 476, 70 462
-                         C 54 448, 36 446, 34 422
-                         L 34 138
-                         C 36 114, 54 112, 70 98
-                         C 86 84, 84 64, 96 52
-                         C 116 34, 154 38, 170 18 Z"
-                      stroke="#786d78" stroke-width="0.9"/>
-                <!-- Filet intérieur perlé -->
-                <path d="M 170 30
-                         C 184 47, 218 44, 236 60
-                         C 246 70, 245 88, 260 101
-                         C 274 114, 292 116, 294 138
-                         L 294 422
-                         C 292 444, 274 446, 260 459
-                         C 245 472, 246 490, 236 500
-                         C 218 516, 184 513, 170 530
-                         C 156 513, 122 516, 104 500
-                         C 94 490, 95 472, 80 459
-                         C 66 446, 48 444, 46 422
-                         L 46 138
-                         C 48 116, 66 114, 80 101
-                         C 95 88, 94 70, 104 60
-                         C 122 44, 156 47, 170 30 Z"
-                      stroke="#7c707b" stroke-width="1.2" stroke-dasharray="1.5 5.2" stroke-linecap="round"/>
+                <path d="M 170 16
+                         C 186 38, 226 34, 248 54
+                         C 260 66, 258 88, 274 102
+                         C 290 116, 308 118, 310 142
+                         L 310 438
+                         C 308 462, 290 464, 274 478
+                         C 258 492, 260 514, 248 526
+                         C 226 546, 186 542, 170 564
+                         C 154 542, 114 546, 92 526
+                         C 80 514, 82 492, 66 478
+                         C 50 464, 32 462, 30 438
+                         L 30 142
+                         C 32 118, 50 116, 66 102
+                         C 82 88, 80 66, 92 54
+                         C 114 34, 154 38, 170 16 Z"
+                      stroke="#fbf8f4" stroke-width="2.1"/>
+                <path d="M 170 16
+                         C 186 38, 226 34, 248 54
+                         C 260 66, 258 88, 274 102
+                         C 290 116, 308 118, 310 142
+                         L 310 438
+                         C 308 462, 290 464, 274 478
+                         C 258 492, 260 514, 248 526
+                         C 226 546, 186 542, 170 564
+                         C 154 542, 114 546, 92 526
+                         C 80 514, 82 492, 66 478
+                         C 50 464, 32 462, 30 438
+                         L 30 142
+                         C 32 118, 50 116, 66 102
+                         C 82 88, 80 66, 92 54
+                         C 114 34, 154 38, 170 16 Z"
+                      stroke="#9e958d" stroke-width="0.85"/>
+                <path d="M 170 28
+                         C 184 47, 220 44, 240 62
+                         C 250 72, 249 92, 264 105
+                         C 278 118, 296 120, 298 142
+                         L 298 438
+                         C 296 460, 278 462, 264 475
+                         C 249 488, 250 508, 240 518
+                         C 220 536, 184 533, 170 552
+                         C 156 533, 120 536, 100 518
+                         C 90 508, 91 488, 76 475
+                         C 62 462, 44 460, 42 438
+                         L 42 142
+                         C 44 120, 62 118, 76 105
+                         C 91 92, 90 72, 100 62
+                         C 120 44, 156 47, 170 28 Z"
+                      stroke="#9a9088" stroke-width="1.15" stroke-dasharray="1.4 5.2" stroke-linecap="round"/>
               </g>
             </svg>
 
             <div class="hero-content" id="heroContent">
-              <p class="hero-together" id="heroTogether">Together with their loved ones</p>
               <h1 class="hero-names">
                 <span class="hero-name" id="heroBride">Emma</span>
                 <span class="hero-amp">&amp;</span>
@@ -390,32 +371,31 @@
           </div>
         </section>
 
-        <!-- 2. COMPTE À REBOURS (fidèle à 14.6s) -->
+        <!-- 2. COMPTE À REBOURS (fidèle à 13.9s - 15.5s) -->
         <section class="countdown-band" id="countdownSection">
           <div class="reveal">
-            <h2 class="countdown-title" id="cdTitle">Countdown</h2>
+            <h2 class="countdown-title" id="cdTitle">Compte à rebours</h2>
             <div class="countdown-plaque">
-              <svg class="countdown-plaque__svg" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
+              <svg class="countdown-plaque__svg" viewBox="0 0 360 92" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="plaqueFill" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ded7de"/>
-                    <stop offset="50%" stop-color="#cfc7cf"/>
-                    <stop offset="100%" stop-color="#bfb6bf"/>
+                    <stop offset="0%" stop-color="#f7f4ef"/>
+                    <stop offset="50%" stop-color="#ede8e1"/>
+                    <stop offset="100%" stop-color="#e0d9d0"/>
                   </linearGradient>
                 </defs>
-                <!-- Plaque baroque à volutes latérales et accolades centrale haut/bas -->
                 <path d="M 18 14
-                         L 152 14 C 164 14, 172 4, 180 4 C 188 4, 196 14, 208 14 L 342 14
-                         C 348 22, 354 28, 354 48 C 354 68, 348 74, 342 82
-                         L 208 82 C 196 82, 188 92, 180 92 C 172 92, 164 82, 152 82 L 18 82
-                         C 12 74, 6 68, 6 48 C 6 28, 12 22, 18 14 Z"
-                      fill="url(#plaqueFill)" stroke="#f3edf2" stroke-width="1.4"/>
+                         L 152 14 C 164 14, 172 5, 180 5 C 188 5, 196 14, 208 14 L 342 14
+                         C 348 22, 354 28, 354 46 C 354 64, 348 70, 342 78
+                         L 208 78 C 196 78, 188 87, 180 87 C 172 87, 164 78, 152 78 L 18 78
+                         C 12 70, 6 64, 6 46 C 6 28, 12 22, 18 14 Z"
+                      fill="url(#plaqueFill)" stroke="#ffffff" stroke-width="1.3"/>
                 <path d="M 23 19
                          L 154 19 C 165 19, 173 10, 180 10 C 187 10, 195 19, 206 19 L 337 19
-                         C 342 26, 347 32, 347 48 C 347 64, 342 70, 337 77
-                         L 206 77 C 195 77, 187 86, 180 86 C 173 86, 165 77, 154 77 L 23 77
-                         C 18 70, 13 64, 13 48 C 13 32, 18 26, 23 19 Z"
-                      fill="none" stroke="#6f6570" stroke-width="0.8"/>
+                         C 342 26, 347 31, 347 46 C 347 61, 342 66, 337 73
+                         L 206 73 C 195 73, 187 82, 180 82 C 173 82, 165 73, 154 73 L 23 73
+                         C 18 66, 13 61, 13 46 C 13 31, 18 26, 23 19 Z"
+                      fill="none" stroke="#968d84" stroke-width="0.75"/>
               </svg>
               <div class="countdown-grid" role="timer" aria-live="polite">
                 <div class="countdown-cell">
@@ -436,21 +416,20 @@
                 </div>
               </div>
             </div>
-            <p class="countdown-sign" id="cdSign">See you soon!</p>
+            <p class="countdown-sign" id="cdSign">À très vite !</p>
           </div>
         </section>
 
-        <!-- 3. MÉDAILLON OVALE PHOTO SUR FOND NACRÉ & PERLES (fidèle à 14.6s - 17.5s) -->
+        <!-- 3. MÉDAILLON OVALE PHOTO SUR FOND NACRÉ & PERLES (fidèle à 15.5s - 17.0s) -->
         <section class="portrait-nacre" id="portraitSection">
           <div class="pearl-frame reveal">
-            <!-- Chapelet de perles en relief autour du médaillon -->
             <svg class="pearl-frame__svg" viewBox="0 0 320 360" aria-hidden="true">
               <defs>
                 <radialGradient id="pearlBead" cx="35%" cy="32%" r="65%">
                   <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="52%" stop-color="#d7ced6"/>
-                  <stop offset="85%" stop-color="#8b7f8a"/>
-                  <stop offset="100%" stop-color="#5d525c"/>
+                  <stop offset="52%" stop-color="#eee9e2"/>
+                  <stop offset="85%" stop-color="#aca39a"/>
+                  <stop offset="100%" stop-color="#7c736b"/>
                 </radialGradient>
               </defs>
               <g id="pearlBorderGroup"></g>
@@ -462,48 +441,65 @@
                 <canvas class="medallion__scratch" id="scratchCanvas" width="380" height="500" aria-label="Gratter le médaillon pour révéler la photographie"></canvas>
               </div>
             </div>
-            <p class="medallion-hint" id="scratchHint">Grattez pour découvrir</p>
+            <p class="medallion-hint" id="scratchHint">Grattez délicatement le médaillon pour découvrir la photo</p>
           </div>
         </section>
 
-        <!-- 4. LOCATION — CHÂTEAU DE NANS (fidèle à 19.6s) -->
-        <section class="paper-section" id="locationSection">
-          <div class="reveal">
-            <h2 class="sec-title-serif" id="locTitle">Location</h2>
-            <p class="location-venue-script" id="locName">Château de Nans</p>
-            <p class="location-address" id="locAddress">83860 Nans-les-Pins, Provence, France</p>
-            <a class="location-site" id="locWebsite" href="https://chateaudenans.com" target="_blank" rel="noopener noreferrer">chateaudenans.com</a>
+        <!-- 4A. PREMIÈRE ADRESSE — MAIRIE D'ANTIBES (Gravure + adresse + bouton Adresse) -->
+        <section class="paper-section location-page" id="mairieSection">
+          <div class="section-inner reveal">
+            <h2 class="sec-title-serif" id="mairieTitle">Cérémonie Civile</h2>
+            <p class="location-venue-script" id="mairieName">Mairie d’Antibes</p>
+            <p class="location-address" id="mairieAddress">Cours Masséna, 06600 Antibes</p>
+            <p class="location-desc" id="mairieDesc">Nous nous unirons civilement à la Mairie d’Antibes avant de vous retrouver en Provence pour la suite des festivités.</p>
 
-            <div class="chateau-engraving">
+            <div class="venue-engraving">
+              <img src="assets/img/mairie.png" alt="Gravure architecturale de la Mairie d’Antibes" loading="lazy">
+            </div>
+
+            <div class="location-actions">
+              <a class="stationery-btn" id="btnDirectionsMairie" href="https://maps.apple.com/?q=H%C3%B4tel+de+Ville,+Cours+Mass%C3%A9na,+06600+Antibes,+France" target="_blank" rel="noopener noreferrer">
+                Adresse
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4B. DEUXIÈME ADRESSE — CHÂTEAU DE NANS (Gravure + adresse + bouton Adresse, sans lien de site web) -->
+        <section class="paper-section location-page" id="locationSection">
+          <div class="section-inner reveal">
+            <h2 class="sec-title-serif" id="locTitle">Lieu de Réception</h2>
+            <p class="location-venue-script" id="locName">Château de Nans</p>
+            <p class="location-address" id="locAddress">Route de Sainte-Baume, 83860 Nans-les-Pins, Provence</p>
+            <p class="location-desc" id="locDesc">Au pied du massif de la Sainte-Baume, le Château de Nans nous accueillera au cœur de son domaine pour la cérémonie, le cocktail, le dîner et la soirée.</p>
+
+            <div class="venue-engraving">
               <img src="assets/img/chateau.png" alt="Gravure architecturale du Château de Nans" loading="lazy">
             </div>
 
             <div class="location-actions">
               <a class="stationery-btn" id="btnDirectionsChateau" href="https://maps.apple.com/?q=Ch%C3%A2teau+de+Nans,+83860+Nans-les-Pins,+France" target="_blank" rel="noopener noreferrer">
-                Itinéraire — Château
-              </a>
-              <a class="mairie-link" id="btnDirectionsMairie" href="https://maps.apple.com/?q=Mairie+d%27Antibes,+06600+Antibes,+France" target="_blank" rel="noopener noreferrer">
-                Itinéraire — Mairie d’Antibes
+                Adresse
               </a>
             </div>
           </div>
         </section>
 
-        <!-- 5. THE DAY — PROGRAMME & DRAPÉS GAUFRÉS (fidèle à 21.6s) -->
+        <!-- 5. THE DAY — PROGRAMME & DRAPÉS GAUFRÉS (fidèle à 21.7s) -->
         <section class="day-section" id="daySection">
           <div class="day-drape day-drape--left" aria-hidden="true"></div>
           <div class="day-drape day-drape--right" aria-hidden="true"></div>
 
           <div class="day-inner reveal">
             <h2 class="day-title" id="dayTitle">The Day</h2>
+            <p class="day-subtitle" id="daySubtitle">Une journée inoubliable, du premier « Oui » jusqu’au bout de la nuit</p>
             <div class="timeline" id="dayTimeline"></div>
           </div>
         </section>
 
-        <!-- 6. DRESS CODE — GALA ATTIRE (fidèle à 24.0s) -->
+        <!-- 6. DRESS CODE — TENUES SUR CINTRES & ICÔNE INTERDIT (fidèle à 23.2s - 24.7s) -->
         <section class="dress-section" id="dressSection">
           <div class="dress-frame reveal">
-            <!-- Encadrement arqué double-filet à épaulements -->
             <svg class="dress-frame__svg" viewBox="0 0 340 580" preserveAspectRatio="none" aria-hidden="true">
               <path d="M 52 52
                        L 52 38 L 82 38
@@ -514,7 +510,7 @@
                        C 238 566, 102 566, 82 542
                        L 52 542 L 52 528
                        L 22 512 L 22 68 Z"
-                    fill="none" stroke="#332c35" stroke-width="1.15" opacity="0.72"/>
+                    fill="none" stroke="#3c3530" stroke-width="1.05" opacity="0.68"/>
               <path d="M 58 57
                        L 58 44 L 85 44
                        C 105 21, 235 21, 255 44
@@ -524,22 +520,30 @@
                        C 235 559, 105 559, 85 536
                        L 58 536 L 58 523
                        L 29 508 L 29 72 Z"
-                    fill="none" stroke="#332c35" stroke-width="0.65" opacity="0.52"/>
+                    fill="none" stroke="#3c3530" stroke-width="0.6" opacity="0.48"/>
             </svg>
 
             <h2 class="dress-title" id="dressTitle">Dress<br>Code</h2>
-            <p class="dress-gala" id="dressStyle">GALA ATTIRE</p>
+            <p class="dress-gala" id="dressStyle">Tenue de Gala</p>
             <p class="dress-tagline" id="dressTagline">Dress to Impress</p>
 
-            <div class="couture-pair">
-              <img src="assets/img/fashion_man.png" alt="Silhouette masculine en smoking de gala" loading="lazy">
-              <img src="assets/img/fashion_woman.png" alt="Silhouette féminine en robe longue de haute couture" loading="lazy">
+            <!-- Tenues de gala sur cintres (smoking sans nœud papillon + robe longue de haute couture) -->
+            <div class="couture-hangers">
+              <img src="assets/img/dress_hangers.png" alt="Smoking et robe longue de gala sur cintres" loading="lazy">
             </div>
 
             <div class="dress-copy">
-              <p class="dress-lead" id="dressLead">Une journée d’exception mérite une tenue d’exception.</p>
               <p id="dressText">Nous vous invitons à revêtir vos plus belles tenues de gala : robes longues de soirée, costumes élégants et raffinement seront de mise.</p>
-              <p class="dress-colors" id="dressColors">Toutes les couleurs sont les bienvenues, à l’exception du blanc, de ses nuances et du jaune.</p>
+              <p class="dress-friendly" id="dressLead">Soyez sur votre 31, nous avons tellement hâte de vous découvrir dans vos plus belles tenues !</p>
+              <p class="dress-colors">
+                <span class="forbidden-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <line x1="5.7" y1="5.7" x2="18.3" y2="18.3"/>
+                  </svg>
+                </span>
+                <span id="dressColors">Toutes les couleurs sont les bienvenues, à l’exception du blanc, de ses nuances et du jaune.</span>
+              </p>
             </div>
 
             <!-- Bouton Dress Code Inspiration : masqué automatiquement tant que le moodboard est vide -->
@@ -559,7 +563,7 @@
         <section class="nacre-card-section" id="transportSection" hidden>
           <div class="nacre-inner-card reveal">
             <img class="stamp-header" src="assets/img/stamps.png" alt="" loading="lazy">
-            <h2 class="sec-title-script" id="transTitle">Transportation</h2>
+            <h2 class="sec-title-script" id="transTitle">Transports</h2>
             <div id="transBody"></div>
             <div id="transBtnWrap" style="margin-top:18px" hidden>
               <a class="stationery-btn" id="transBtn" href="#" target="_blank" rel="noopener noreferrer"></a>
@@ -569,7 +573,7 @@
 
         <section class="stay-section" id="staySection" hidden>
           <div class="reveal">
-            <h2 class="sec-title-script" id="stayTitle">Where to Stay</h2>
+            <h2 class="sec-title-script" id="stayTitle">Hébergements</h2>
             <p class="stay-intro" id="stayIntro"></p>
             <div id="stayHotels"></div>
           </div>
@@ -578,68 +582,65 @@
         <section class="nacre-card-section" id="practicalSection" hidden>
           <div class="nacre-inner-card reveal">
             <img class="stamp-header" src="assets/img/icon_keys.png" alt="" loading="lazy">
-            <h2 class="sec-title-serif" id="pracTitle" style="font-size:28px">Informations pratiques</h2>
+            <h2 class="sec-title-serif" id="pracTitle" style="font-size:26px">Informations pratiques</h2>
             <div id="pracBody"></div>
           </div>
         </section>
 
         <section class="paper-section" id="noteSection" hidden>
-          <div class="reveal" style="max-width:320px;margin:0 auto">
+          <div class="section-inner reveal">
             <img class="stamp-header" src="assets/img/quill.png" alt="" loading="lazy">
-            <h2 class="sec-title-script" id="noteTitle" style="font-size:44px">Un mot des mariés</h2>
+            <h2 class="sec-title-script" id="noteTitle" style="font-size:42px">Un mot des mariés</h2>
             <div id="noteBody" class="dress-copy"></div>
           </div>
         </section>
 
-        <!-- 8. RSVP (fond bleu nuit contrasté + enveloppe ornée + formulaire fonctionnel) -->
+        <!-- 8. RSVP (fond bleu nuit contrasté + enveloppe ornée + formulaire avec question hébergement sur place) -->
         <section class="rsvp-section" id="rsvpSection">
           <div class="rsvp-pearl-strip" aria-hidden="true"></div>
 
           <div class="reveal">
             <h2 class="rsvp-title" id="rsvpTitle">RSVP</h2>
-            <p class="rsvp-subtitle" id="rsvpSubtitle">Will you celebrate with us?</p>
+            <p class="rsvp-subtitle" id="rsvpSubtitle">Serez-vous des nôtres ?</p>
             <p class="rsvp-lead" id="rsvpText1">Nous avons hâte de partager cette journée inoubliable à vos côtés.</p>
             <p class="rsvp-lead" id="rsvpText2">Merci de bien vouloir confirmer votre présence.</p>
             <p class="rsvp-deadline" id="rsvpDeadline"></p>
 
-            <!-- Petite enveloppe gaufrée interactive (fidèle à 33.2s) -->
+            <!-- Petite enveloppe gaufrée interactive (fidèle à 32.5s) -->
             <div class="rsvp-mini-envelope" id="rsvpMiniEnvelope" role="button" tabindex="0" aria-expanded="false" aria-controls="rsvpFormCard">
               <svg class="rsvp-mini-envelope__svg" viewBox="0 0 244 170" aria-hidden="true">
                 <defs>
                   <linearGradient id="miniEnvBody" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ded7de"/>
-                    <stop offset="100%" stop-color="#bfb6bf"/>
+                    <stop offset="0%" stop-color="#f7f4ef"/>
+                    <stop offset="100%" stop-color="#e4ddd4"/>
                   </linearGradient>
                   <linearGradient id="miniEnvFlap" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ece6ec"/>
-                    <stop offset="100%" stop-color="#c9c0c9"/>
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#ebe5dc"/>
                   </linearGradient>
                 </defs>
-                <!-- Corps et plis inférieurs -->
                 <rect width="244" height="170" rx="3" fill="url(#miniEnvBody)"/>
-                <path d="M0,170 L122,88 L244,170 Z" fill="#c4bbc4" stroke="#e8e1e7" stroke-width="0.8"/>
-                <path d="M0,0 L114,92 L0,170 Z" fill="#cbc2cb" stroke="#e5dee4" stroke-width="0.6"/>
-                <path d="M244,0 L130,92 L244,170 Z" fill="#c1b8c1" stroke="#e5dee4" stroke-width="0.6"/>
-                <!-- Rabat supérieur à ornement baroque gaufré (comme à 33.2s) -->
+                <path d="M0,170 L122,88 L244,170 Z" fill="#e9e2d9" stroke="#fbf9f5" stroke-width="0.8"/>
+                <path d="M0,0 L114,92 L0,170 Z" fill="#efe9e0" stroke="#fbf9f5" stroke-width="0.6"/>
+                <path d="M244,0 L130,92 L244,170 Z" fill="#e6dfd6" stroke="#fbf9f5" stroke-width="0.6"/>
                 <g filter="url(#paperEmboss)">
-                  <path d="M0,0 L244,0 L122,112 Z" fill="url(#miniEnvFlap)" stroke="#f5eff4" stroke-width="1"/>
-                  <!-- Arabesques baroques en relief sur le rabat -->
+                  <path d="M0,0 L244,0 L122,112 Z" fill="url(#miniEnvFlap)" stroke="#ffffff" stroke-width="1"/>
                   <path d="M122,96 C112,82 96,78 86,62 C76,46 58,42 44,24
                            M122,96 C132,82 148,78 158,62 C168,46 186,42 200,24
                            M122,82 C115,66 115,48 122,34 C129,48 129,66 122,82 Z
                            M96,54 C104,48 112,52 112,62 C104,64 96,60 96,54 Z
                            M148,54 C140,48 132,52 132,62 C140,64 148,60 148,54 Z"
-                        fill="none" stroke="#f7f2f6" stroke-width="2" stroke-linecap="round"/>
+                        fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
                   <path d="M122,96 C112,82 96,78 86,62 C76,46 58,42 44,24
                            M122,96 C132,82 148,78 158,62 C168,46 186,42 200,24
                            M122,82 C115,66 115,48 122,34 C129,48 129,66 122,82 Z"
-                        fill="none" stroke="#857a85" stroke-width="0.8" stroke-linecap="round"/>
+                        fill="none" stroke="#9e958c" stroke-width="0.8" stroke-linecap="round"/>
                 </g>
               </svg>
             </div>
             <p class="rsvp-tap-label" id="rsvpTapLabel">Toucher pour répondre</p>
 
-            <!-- Formulaire RSVP (compatible Netlify Forms nativement + endpoint personnalisé) -->
+            <!-- Formulaire RSVP -->
             <div class="rsvp-form-card" id="rsvpFormCard" hidden>
               <form id="rsvpForm" name="rsvp-emma-steeve" method="POST" data-netlify="true" netlify-honeypot="bot-field">
                 <input type="hidden" name="form-name" value="rsvp-emma-steeve">
@@ -696,8 +697,17 @@
                   </div>
 
                   <div class="rsvp-field">
-                    <label class="rsvp-label" for="rsvpAllergies">Allergies ou restrictions alimentaires</label>
-                    <input class="rsvp-input" type="text" id="rsvpAllergies" name="allergies" placeholder="Précisez si nécessaire">
+                    <span class="rsvp-label">Hébergement — Avez-vous besoin de dormir sur place ?</span>
+                    <div class="rsvp-choices">
+                      <label class="rsvp-choice">
+                        <input type="radio" name="dormir_sur_place" value="Oui">
+                        <span>Oui</span>
+                      </label>
+                      <label class="rsvp-choice">
+                        <input type="radio" name="dormir_sur_place" value="Non" checked>
+                        <span>Non</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
 
@@ -730,7 +740,7 @@
 
             <p class="closing-monogram" id="closingMonogram">E &amp; S</p>
             <p class="closing-date" id="closingDate">20.08.2027</p>
-            <p class="closing-love" id="closingLove">With love,</p>
+            <p class="closing-love" id="closingLove">Avec tout notre amour,</p>
             <p class="closing-names" id="closingNames">Emma &amp; Steeve</p>
 
             <button type="button" class="replay-btn" id="replayBtn">Refermer l’invitation</button>
@@ -744,13 +754,12 @@
   <!-- Modale Moodboard Dress Code (uniquement si moodboard renseigné dans config.js) -->
   <div class="moodboard-modal" id="moodboardModal" role="dialog" aria-modal="true" aria-labelledby="moodboardTitle" hidden>
     <div class="moodboard-dialog">
-      <h3 class="sec-title-serif" id="moodboardTitle" style="font-size:26px">Gala Attire — Inspiration</h3>
+      <h3 class="sec-title-serif" id="moodboardTitle" style="font-size:24px">Dress Code — Inspiration</h3>
       <div class="moodboard-grid" id="moodboardGrid"></div>
       <button type="button" class="stationery-btn" id="moodboardClose">Fermer</button>
     </div>
   </div>
 
-  <!-- GSAP local pour l'orchestration cinématographique de l'ouverture -->
   <script src="js/gsap.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>

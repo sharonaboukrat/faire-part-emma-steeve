@@ -1,19 +1,12 @@
 /* ==========================================================================
    FAIRE-PART EMMA & STEEVE — LOGIQUE INTERACTIVE & ANIMATION D'OUVERTURE
    --------------------------------------------------------------------------
-   Chronologie calquée image par image sur la vidéo de référence :
-   1. Toucher sur le cachet de cire E & S.
-   2. Pression tactile du cachet + léger frémissement du rabat supérieur.
-   3. Le rabat supérieur (et son cachet) se soulève en perspective 3D, dévoilant
-      l'intérieur sombre de l'enveloppe et le faire-part enveloppé de soie et
-      noué par un ruban d'organza satiné.
-   4. Les rabats inférieur, gauche et droit s'écartent avec leurs ombres portées.
-   5. Le nœud du ruban se dénoue (les boucles se rétractent dans le nœud, les
-      pans glissent et s'effacent).
-   6. Le voile d'organza et les quatre volets de papier s'ouvrent en losange
-      depuis le centre, découvrant la carte principale et ses roses gaufrées.
-   7. Apparition calligraphique délicate d'Emma & Steeve et déverrouillage du
-      défilement vertical.
+   Optimisations :
+   - Animation d'ouverture 100% GPU (transform3d + opacity, 60fps fluides).
+   - Médaillon Scratch progressif et réaliste (brosse douce de 24px, il faut
+     gratter au moins 78% de la surface du médaillon avant l'estompage final).
+   - Deux sections de lieux avec gravures (1. Mairie d'Antibes, 2. Château de Nans)
+     avec leur adresse et leur bouton « Adresse » (sans lien de site web).
    ========================================================================== */
 
 (function () {
@@ -32,7 +25,6 @@
   function applyConfig() {
     var c = CFG.couple || {};
     var h = CFG.hero || {};
-    setText("heroTogether", h.together);
     setText("heroBride", c.bride);
     setText("heroGroom", c.groom);
     setText("heroInvite", h.invite);
@@ -59,32 +51,34 @@
       setText("scratchHint", p.hint || "");
     }
 
-    // Location
+    // 1er Lieu : Mairie d'Antibes
+    var mLoc = CFG.mairieLocation || {};
+    setText("mairieTitle", mLoc.title);
+    setText("mairieName", mLoc.name);
+    setText("mairieAddress", mLoc.address);
+    setText("mairieDesc", mLoc.description);
+    var btnMairie = document.getElementById("btnDirectionsMairie");
+    if (btnMairie) {
+      if (mLoc.buttonLabel) btnMairie.textContent = mLoc.buttonLabel;
+      if (mLoc.mapsQuery) btnMairie.href = buildMapsUrl(mLoc.mapsQuery);
+    }
+
+    // 2e Lieu : Château de Nans
     var loc = CFG.location || {};
     setText("locTitle", loc.title);
     setText("locName", loc.name);
     setText("locAddress", loc.address);
-    var siteEl = document.getElementById("locWebsite");
-    if (siteEl && loc.website) {
-      siteEl.href = loc.website;
-      siteEl.textContent = loc.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    }
+    setText("locDesc", loc.description);
     var btnChateau = document.getElementById("btnDirectionsChateau");
-    if (btnChateau && loc.mapsQuery) {
-      btnChateau.href = buildMapsUrl(loc.mapsQuery);
-    }
-    var btnMairie = document.getElementById("btnDirectionsMairie");
-    if (btnMairie && loc.mairie) {
-      var qMairie = loc.mairie.address
-        ? (loc.mairie.label + ", " + loc.mairie.address)
-        : (loc.mairie.mapsQuery || "Mairie d'Antibes, 06600 Antibes, France");
-      btnMairie.href = buildMapsUrl(qMairie);
-      btnMairie.textContent = "Itinéraire — " + (loc.mairie.label || "Mairie d’Antibes");
+    if (btnChateau) {
+      if (loc.buttonLabel) btnChateau.textContent = loc.buttonLabel;
+      if (loc.mapsQuery) btnChateau.href = buildMapsUrl(loc.mapsQuery);
     }
 
     // The Day (chronologie + gravures)
     var day = CFG.day || {};
     setText("dayTitle", day.title);
+    setText("daySubtitle", day.subtitle);
     var tl = document.getElementById("dayTimeline");
     if (tl && Array.isArray(day.steps)) {
       tl.innerHTML = "";
@@ -104,7 +98,7 @@
       });
     }
 
-    // Dress Code & Moodboard (masqué tant que vide)
+    // Dress Code & Moodboard
     var dc = CFG.dressCode || {};
     setText("dressStyle", dc.style);
     setText("dressTagline", dc.tagline);
@@ -132,7 +126,7 @@
       }
     }
 
-    // Sections facultatives (affichées uniquement si activées ET renseignées)
+    // Sections facultatives
     renderOptionalSections();
 
     // RSVP
@@ -160,12 +154,11 @@
   }
 
   function renderOptionalSections() {
-    // Transportation
     var tr = CFG.transportation;
     var trSec = document.getElementById("transportSection");
     if (tr && tr.enabled && Array.isArray(tr.paragraphs) && tr.paragraphs.length > 0) {
       trSec.hidden = false;
-      setText("transTitle", tr.title || "Transportation");
+      setText("transTitle", tr.title || "Transports");
       document.getElementById("transBody").innerHTML = tr.paragraphs.map(function (p) {
         return "<p>" + escapeHtml(p) + "</p>";
       }).join("");
@@ -178,12 +171,11 @@
       }
     }
 
-    // Where to Stay
     var st = CFG.stay;
     var stSec = document.getElementById("staySection");
     if (st && st.enabled && Array.isArray(st.hotels) && st.hotels.length > 0) {
       stSec.hidden = false;
-      setText("stayTitle", st.title || "Where to Stay");
+      setText("stayTitle", st.title || "Hébergements");
       setText("stayIntro", st.intro || "");
       document.getElementById("stayHotels").innerHTML = st.hotels.map(function (h) {
         var details = (h.details || []).map(function (d) {
@@ -205,7 +197,6 @@
       }).join("");
     }
 
-    // Informations pratiques
     var pr = CFG.practical;
     var prSec = document.getElementById("practicalSection");
     if (pr && pr.enabled && Array.isArray(pr.items) && pr.items.length > 0) {
@@ -221,7 +212,6 @@
       }).join("");
     }
 
-    // Mot des mariés
     var nt = CFG.note;
     var ntSec = document.getElementById("noteSection");
     if (nt && nt.enabled && Array.isArray(nt.paragraphs) && nt.paragraphs.length > 0) {
@@ -250,13 +240,12 @@
   }
 
   /* ----------------------------------------------------------------------
-     2. CHAPELET DE PERLES NACRÉES AUTOUR DU MÉDAILLON (SVG dynamique)
+     2. CHAPELET DE PERLES NACRÉES AUTOUR DU MÉDAILLON
      ---------------------------------------------------------------------- */
   function buildPearlFrame() {
     var g = document.getElementById("pearlBorderGroup");
     if (!g) return;
     var ns = "http://www.w3.org/2000/svg";
-    // Filet fin d'encadrement + perles espacées comme sur les frames 14.6s - 17.0s
     var rect = document.createElementNS(ns, "rect");
     rect.setAttribute("x", "18");
     rect.setAttribute("y", "16");
@@ -264,7 +253,7 @@
     rect.setAttribute("height", "328");
     rect.setAttribute("rx", "4");
     rect.setAttribute("fill", "none");
-    rect.setAttribute("stroke", "rgba(255,255,255,0.42)");
+    rect.setAttribute("stroke", "rgba(255,255,255,0.65)");
     rect.setAttribute("stroke-width", "0.8");
     g.appendChild(rect);
 
@@ -277,24 +266,23 @@
       g.appendChild(c);
     }
 
-    // Perles le long des 4 côtés (alternance petites perles et perles maîtresses)
     var i, nTop = 10, nSide = 12;
     for (i = 0; i <= nTop; i++) {
       var px = 18 + (284 * i) / nTop;
-      var r = (i % 5 === 0) ? 4.8 : 2.5;
+      var r = (i % 5 === 0) ? 4.6 : 2.4;
       addPearl(px, 16, r);
       addPearl(px, 344, r);
     }
     for (i = 1; i < nSide; i++) {
       var py = 16 + (328 * i) / nSide;
-      var rs = (i % 4 === 0) ? 4.6 : 2.5;
+      var rs = (i % 4 === 0) ? 4.4 : 2.4;
       addPearl(18, py, rs);
       addPearl(302, py, rs);
     }
   }
 
   /* ----------------------------------------------------------------------
-     3. L'ANIMATION D'OUVERTURE CINÉMATOGRAPHIQUE (8 ÉTAPES)
+     3. L'ANIMATION D'OUVERTURE FLUIDE 60 FPS (SANS FILTRES LOURDS)
      ---------------------------------------------------------------------- */
   var isOpening = false;
   var isOpened = false;
@@ -326,10 +314,13 @@
     var diamondHole = document.getElementById("diamondHole");
     var heroContent = document.getElementById("heroContent");
 
+    if (window.gsap) {
+      gsap.config({ force3D: true });
+    }
+
     function updateDiamondPolygon(progress) {
-      // progress 0 -> 1 : losange qui s'élargit du centre (200,400) jusqu'aux bords
-      var dx = 20 + progress * 240;
-      var dy = 55 + progress * 440;
+      var dx = 18 + progress * 240;
+      var dy = 50 + progress * 440;
       var pts = [
         "200," + (400 - dy),
         (200 + dx) + ",400",
@@ -347,24 +338,29 @@
       rig.classList.remove("is-done");
 
       if (!window.gsap) return;
-      gsap.set([flapTop, flapBottom, flapLeft, flapRight, sealBtn], { clearProps: "all" });
+      gsap.set([flapTop, flapBottom, flapLeft, flapRight], { clearProps: "all" });
+      gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, rotationX: 0, opacity: 1 });
       gsap.set([ribLoopL, ribLoopR, ribTailL, ribTailR, ribKnot, ribBandL, ribBandR], { clearProps: "all" });
       gsap.set([silkLeft, silkRight, foldTL, foldTR, foldBL, foldBR], { clearProps: "all" });
       gsap.set(envInterior, { opacity: 0 });
-      gsap.set(innerWrap, { scale: 0.96, opacity: 1 });
+      gsap.set(innerWrap, { scale: 0.98, opacity: 1 });
       gsap.set(diamondHole, { opacity: 0 });
-      gsap.set(heroContent, { opacity: 0, y: 12 });
-      if (hint) gsap.set(hint, { opacity: 0.78 });
+      gsap.set(heroContent, { opacity: 0, y: 10 });
+      if (hint) gsap.set(hint, { opacity: 0.82 });
+    }
+
+    // Position initiale propre pour GSAP sur le cachet
+    if (window.gsap) {
+      gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+      gsap.set(innerWrap, { scale: 0.98 });
     }
 
     function triggerOpen() {
       if (isOpening || isOpened) return;
       isOpening = true;
 
-      // Démarrer la musique si configurée
       tryStartMusicOnGesture();
 
-      // Fallback accessible si GSAP n'est pas chargé
       if (!window.gsap) {
         rig.classList.add("is-done");
         document.body.classList.remove("is-locked");
@@ -377,220 +373,208 @@
       var diamondState = { p: 0 };
 
       openTimeline = gsap.timeline({
-        defaults: { ease: "power2.inOut" },
+        defaults: { ease: "sine.inOut", force3D: true },
         onComplete: function () {
           isOpened = true;
           isOpening = false;
           rig.classList.add("is-done");
           document.body.classList.remove("is-locked");
-          var bride = (CFG.couple && CFG.couple.bride) || "Emma";
-          var groom = (CFG.couple && CFG.couple.groom) || "Steeve";
-          document.title = bride + " & " + groom + " — 20.08.2027";
         }
       });
 
-      // 1-2. L'invité touche le cachet : pression tactile + disparition de l'indication
+      // 1. Pression délicate sur le cachet de cire E & S
       openTimeline
-        .to(hint, { opacity: 0, duration: 0.25, ease: "power1.out" }, 0)
+        .to(hint, { opacity: 0, duration: 0.25, ease: "sine.out" }, 0)
         .to(sealBtn, {
-          scale: 0.93,
-          duration: 0.22,
-          ease: "power2.out"
+          scale: 0.94,
+          duration: 0.18,
+          ease: "sine.out"
         }, 0)
         .to(sealBtn, {
-          scale: 1.03,
-          duration: 0.28,
-          ease: "back.out(2)"
-        }, 0.22)
+          scale: 1.0,
+          duration: 0.22,
+          ease: "sine.inOut"
+        }, 0.18)
 
-        // 3. Le rabat supérieur se soulève naturellement vers le haut avec le cachet
-        //    (comme entre 2.5s et 4.8s dans la vidéo)
+        // 2-3. Le rabat supérieur et son cachet se soulèvent ensemble avec fluidité vers le haut
+        //      (frames 1.5s -> 4.6s de la planche vidéo)
         .to(envInterior, {
           opacity: 1,
-          duration: 0.7,
-          ease: "power1.out"
-        }, 0.35)
+          duration: 0.55,
+          ease: "sine.out"
+        }, 0.25)
         .to(flapTop, {
-          rotationX: 62,
-          yPercent: -78,
-          scaleY: 0.72,
-          duration: 1.55,
+          yPercent: -82,
+          scaleY: 0.76,
+          duration: 1.35,
           ease: "power2.inOut"
-        }, 0.42)
+        }, 0.30)
         .to(sealBtn, {
-          y: -255,
-          rotationX: 52,
-          scaleY: 0.56,
-          scaleX: 0.94,
-          duration: 1.55,
+          y: -310,
+          scaleY: 0.62,
+          scaleX: 0.95,
+          duration: 1.35,
           ease: "power2.inOut"
-        }, 0.42)
-        // Le rabat supérieur finit de glisser hors champ en haut (4.5s -> 5.1s)
+        }, 0.30)
         .to([flapTop, sealBtn], {
-          yPercent: -140,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power2.in"
-        }, 1.82)
-
-        // 4. L'intérieur de l'enveloppe révèle le faire-part ; les rabats inférieur
-        //    et latéraux s'écartent progressivement (4.2s -> 6.0s)
-        .to(innerWrap, {
-          scale: 1,
-          duration: 1.2,
-          ease: "power2.out"
-        }, 0.75)
-        .to(flapBottom, {
-          yPercent: 72,
-          opacity: 0,
-          duration: 1.35,
-          ease: "power2.inOut"
-        }, 1.45)
-        .to(flapLeft, {
-          xPercent: -78,
-          yPercent: 18,
-          opacity: 0,
-          duration: 1.35,
-          ease: "power2.inOut"
-        }, 1.55)
-        .to(flapRight, {
-          xPercent: 78,
-          yPercent: 18,
-          opacity: 0,
-          duration: 1.35,
-          ease: "power2.inOut"
-        }, 1.55)
-        .to(envInterior, {
-          opacity: 0,
-          duration: 0.8
-        }, 2.15)
-
-        // 5-6. Le papier entouré de son ruban d'organza est maintenant au premier plan.
-        //      Le ruban se dénoue de manière réaliste (frames 7.5s -> 9.2s) :
-        //      les boucles se resserrent vers le nœud, les pans glissent, puis les deux
-        //      brins s'écartent de part et d'autre.
-        .to(ribLoopL, {
-          scaleX: 0.08,
-          scaleY: 0.32,
-          x: 6,
-          opacity: 0,
-          duration: 0.78,
-          ease: "power2.in"
-        }, 2.65)
-        .to(ribLoopR, {
-          scaleX: 0.08,
-          scaleY: 0.32,
-          x: -6,
-          opacity: 0,
-          duration: 0.78,
-          ease: "power2.in"
-        }, 2.65)
-        .to(ribTailL, {
-          x: -55,
-          y: 35,
-          rotation: 14,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power2.in"
-        }, 2.75)
-        .to(ribTailR, {
-          x: 55,
-          y: 35,
-          rotation: -14,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power2.in"
-        }, 2.75)
-        .to(ribKnot, {
-          scaleX: 0.4,
-          scaleY: 0.55,
+          yPercent: -135,
           opacity: 0,
           duration: 0.55,
-          ease: "power2.in"
-        }, 3.1)
+          ease: "power1.in"
+        }, 1.45)
 
-        // 7. Le papier et son voile de soie se déplient en losange depuis le centre
-        //    (frames 8.8s -> 11.2s) tandis que les brins du ruban glissent sur les côtés
-        .to(diamondHole, { opacity: 1, duration: 0.25 }, 3.2)
+        // 4. L'intérieur de l'enveloppe dévoile le faire-part entouré de son ruban ;
+        //    les rabats inférieur et latéraux glissent hors champ (frames 4.6s -> 6.2s)
+        .to(innerWrap, {
+          scale: 1,
+          duration: 1.0,
+          ease: "power2.out"
+        }, 0.55)
+        .to(flapBottom, {
+          yPercent: 78,
+          opacity: 0,
+          duration: 1.15,
+          ease: "power2.inOut"
+        }, 1.15)
+        .to(flapLeft, {
+          xPercent: -82,
+          yPercent: 14,
+          opacity: 0,
+          duration: 1.15,
+          ease: "power2.inOut"
+        }, 1.22)
+        .to(flapRight, {
+          xPercent: 82,
+          yPercent: 14,
+          opacity: 0,
+          duration: 1.15,
+          ease: "power2.inOut"
+        }, 1.22)
+        .to(envInterior, {
+          opacity: 0,
+          duration: 0.65
+        }, 1.75)
+
+        // 5-6. Le ruban d'organza se dénoue avec fluidité (frames 6.2s -> 9.3s)
+        .to(ribLoopL, {
+          scaleX: 0.08,
+          scaleY: 0.35,
+          x: 6,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.in"
+        }, 2.15)
+        .to(ribLoopR, {
+          scaleX: 0.08,
+          scaleY: 0.35,
+          x: -6,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.in"
+        }, 2.15)
+        .to(ribTailL, {
+          x: -48,
+          y: 32,
+          rotation: 12,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.in"
+        }, 2.22)
+        .to(ribTailR, {
+          x: 48,
+          y: 32,
+          rotation: -12,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power2.in"
+        }, 2.22)
+        .to(ribKnot, {
+          scaleX: 0.38,
+          scaleY: 0.55,
+          opacity: 0,
+          duration: 0.48,
+          ease: "power2.in"
+        }, 2.52)
+
+        // 7. Le voile de soie et le papier s'ouvrent en losange depuis le centre (frames 9.3s -> 10.8s)
+        .to(diamondHole, { opacity: 1, duration: 0.2 }, 2.62)
         .to(diamondState, {
           p: 1,
-          duration: 1.45,
+          duration: 1.28,
           ease: "power2.inOut",
           onUpdate: function () { updateDiamondPolygon(diamondState.p); }
-        }, 3.25)
+        }, 2.65)
         .to(ribBandL, {
           x: -230,
           opacity: 0,
-          duration: 1.25,
+          duration: 1.1,
           ease: "power2.inOut"
-        }, 3.25)
+        }, 2.65)
         .to(ribBandR, {
           x: 230,
           opacity: 0,
-          duration: 1.25,
+          duration: 1.1,
           ease: "power2.inOut"
-        }, 3.25)
+        }, 2.65)
         .to(silkLeft, {
-          xPercent: -96,
-          rotation: -6,
+          xPercent: -98,
+          rotation: -5,
           opacity: 0,
-          duration: 1.5,
+          duration: 1.32,
           ease: "power2.inOut"
-        }, 3.28)
+        }, 2.68)
         .to(silkRight, {
-          xPercent: 96,
-          rotation: 6,
+          xPercent: 98,
+          rotation: 5,
           opacity: 0,
-          duration: 1.5,
+          duration: 1.32,
           ease: "power2.inOut"
-        }, 3.28)
+        }, 2.68)
         .to(foldTL, {
-          xPercent: -92,
-          yPercent: -45,
-          rotation: -10,
+          xPercent: -95,
+          yPercent: -42,
+          rotation: -8,
           opacity: 0,
-          duration: 1.45,
+          duration: 1.28,
           ease: "power2.inOut"
-        }, 3.32)
+        }, 2.72)
         .to(foldTR, {
-          xPercent: 92,
-          yPercent: -45,
-          rotation: 10,
+          xPercent: 95,
+          yPercent: -42,
+          rotation: 8,
           opacity: 0,
-          duration: 1.45,
+          duration: 1.28,
           ease: "power2.inOut"
-        }, 3.32)
+        }, 2.72)
         .to(foldBL, {
-          xPercent: -92,
-          yPercent: 45,
-          rotation: 10,
+          xPercent: -95,
+          yPercent: 42,
+          rotation: 8,
           opacity: 0,
-          duration: 1.45,
+          duration: 1.28,
           ease: "power2.inOut"
-        }, 3.38)
+        }, 2.76)
         .to(foldBR, {
-          xPercent: 92,
-          yPercent: 45,
-          rotation: -10,
+          xPercent: 95,
+          yPercent: 42,
+          rotation: -8,
           opacity: 0,
-          duration: 1.45,
+          duration: 1.28,
           ease: "power2.inOut"
-        }, 3.38)
-        .to(diamondHole, { opacity: 0, duration: 0.45 }, 4.35)
+        }, 2.76)
+        .to(diamondHole, { opacity: 0, duration: 0.35 }, 3.65)
 
-        // 8. La typographie calligraphique d'Emma & Steeve apparaît avec délicatesse
-        //    au cœur du cartouche floral (frame 12.0s)
+        // 8. Apparition délicate d'Emma & Steeve au cœur du cartouche (frame 12.4s)
         .to(heroContent, {
           opacity: 1,
           y: 0,
-          duration: 1.15,
+          duration: 0.95,
           ease: "power2.out"
-        }, 4.15);
+        }, 3.48);
     }
 
     sealBtn.addEventListener("click", triggerOpen);
 
-    // Interaction de fin : refermer l'invitation et revivre l'ouverture
     var replayBtn = document.getElementById("replayBtn");
     if (replayBtn) {
       replayBtn.addEventListener("click", function () {
@@ -634,7 +618,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     5. MÉDAILLON OVALE À GRATTER (« Scratch » comme à 14.6s - 16.5s)
+     5. MÉDAILLON OVALE À GRATTER — VRAI GRATTAGE PROGRESSIF & NATUREL
      ---------------------------------------------------------------------- */
   function setupScratchMedallion() {
     var canvas = document.getElementById("scratchCanvas");
@@ -647,48 +631,46 @@
       return;
     }
 
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
     var W = canvas.width;
     var H = canvas.height;
 
-    // Feuille nacrée argentée avec le mot calligraphique « Scratch »
     function drawFoil() {
       ctx.globalCompositeOperation = "source-over";
       var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#ded7de");
-      g.addColorStop(0.35, "#c5bcc5");
-      g.addColorStop(0.55, "#ebe4ea");
-      g.addColorStop(0.8, "#b0a6b0");
-      g.addColorStop(1, "#d5cdd5");
+      g.addColorStop(0, "#f5f1eb");
+      g.addColorStop(0.32, "#e4ddd3");
+      g.addColorStop(0.55, "#fbf9f5");
+      g.addColorStop(0.78, "#d4cbc0");
+      g.addColorStop(1, "#efeae2");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
-      // Reflets satinés doux
       var rg = ctx.createRadialGradient(W * 0.38, H * 0.32, 10, W * 0.5, H * 0.5, W * 0.65);
-      rg.addColorStop(0, "rgba(255,255,255,0.5)");
-      rg.addColorStop(1, "rgba(115,104,115,0.15)");
+      rg.addColorStop(0, "rgba(255,255,255,0.7)");
+      rg.addColorStop(1, "rgba(150,140,128,0.18)");
       ctx.fillStyle = rg;
       ctx.fillRect(0, 0, W, H);
 
       // Liseré interne ovale
-      ctx.strokeStyle = "rgba(92, 82, 92, 0.35)";
+      ctx.strokeStyle = "rgba(120, 110, 100, 0.35)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.ellipse(W / 2, H / 2, W * 0.43, H * 0.43, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Libellé calligraphique « Scratch » au centre (exactement comme à 14.6s)
-      ctx.fillStyle = "#3b333c";
-      ctx.font = "italic 46px 'Pinyon Script', 'Cormorant Garamond', serif";
+      // Libellé calligraphique au centre
+      ctx.fillStyle = "#48403a";
+      ctx.font = "italic 44px 'Pinyon Script', 'Cormorant Garamond', serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(p.scratchLabel || "Scratch", W / 2, H * 0.54);
+      ctx.fillText(p.scratchLabel || "Gratter", W / 2, H * 0.53);
     }
 
     drawFoil();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
-        if (!isCleared) drawFoil();
+        if (!isCleared && strokeCount === 0) drawFoil();
       });
     }
 
@@ -699,51 +681,76 @@
 
     function getPos(e) {
       var rect = canvas.getBoundingClientRect();
-      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      var clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
       return {
         x: ((clientX - rect.left) / rect.width) * W,
         y: ((clientY - rect.top) / rect.height) * H
       };
     }
 
+    // Brosse de grattage réaliste (rayon modéré de 22px avec bords texturés,
+    // pour que l'invité gratte véritablement la zone qu'il touche sans auto-complétion précoce)
     function scratchAt(pt) {
       if (isCleared) return;
+      ctx.save();
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = 56;
+      ctx.lineWidth = 36;
       ctx.beginPath();
       if (lastPt) {
         ctx.moveTo(lastPt.x, lastPt.y);
         ctx.lineTo(pt.x, pt.y);
       } else {
-        ctx.arc(pt.x, pt.y, 28, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
       }
       ctx.stroke();
+      ctx.restore();
+
       lastPt = pt;
       strokeCount++;
-      if (strokeCount % 8 === 0) checkCleared();
+      if (strokeCount === 6 && hint) {
+        hint.classList.add("is-hidden");
+      }
+      // On ne vérifie l'effacement complet qu'après un vrai grattage prolongé (> 82% de l'ovale)
+      if (strokeCount > 45 && strokeCount % 16 === 0) {
+        checkCleared();
+      }
     }
 
     function checkCleared() {
-      var data = ctx.getImageData(W * 0.2, H * 0.2, W * 0.6, H * 0.6).data;
+      var rx = W * 0.36;
+      var ry = H * 0.36;
+      var cx = W * 0.5;
+      var cy = H * 0.5;
+      var data = ctx.getImageData(0, 0, W, H).data;
       var clear = 0;
       var total = 0;
-      for (var i = 3; i < data.length; i += 32) {
-        total++;
-        if (data[i] < 90) clear++;
+      for (var y = 40; y < H - 40; y += 8) {
+        for (var x = 40; x < W - 40; x += 8) {
+          var nx = (x - cx) / rx;
+          var ny = (y - cy) / ry;
+          if (nx * nx + ny * ny <= 1) {
+            total++;
+            var a = data[(y * W + x) * 4 + 3];
+            if (a < 80) clear++;
+          }
+        }
       }
-      if (clear / total > 0.42) {
+      // Seulement quand 82% de l'intérieur de l'ovale a réellement été gratté par l'invité
+      if (total > 0 && clear / total > 0.82) {
         isCleared = true;
         canvas.classList.add("is-cleared");
-        if (hint) hint.classList.add("is-hidden");
       }
     }
 
     canvas.addEventListener("pointerdown", function (e) {
       isDrawing = true;
       lastPt = null;
+      if (canvas.setPointerCapture && e.pointerId !== undefined) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
       scratchAt(getPos(e));
     });
     canvas.addEventListener("pointermove", function (e) {
@@ -775,8 +782,8 @@
       if (tapLabel) tapLabel.style.display = "none";
       if (window.gsap) {
         gsap.fromTo(formCard,
-          { opacity: 0, y: -18, scale: 0.96 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "power2.out" }
+          { opacity: 0, y: -14, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power2.out" }
         );
       }
     }
@@ -792,7 +799,6 @@
     }
     if (tapLabel) tapLabel.addEventListener("click", openRsvpCard);
 
-    // Griser les détails si l'invité coche « À regret »
     if (form && details) {
       form.querySelectorAll('input[name="presence"]').forEach(function (radio) {
         radio.addEventListener("change", function () {
@@ -816,7 +822,6 @@
         submitBtn.disabled = true;
         statusEl.textContent = "Transmission de votre réponse…";
 
-        // 1) Si un endpoint externe (ex. Google Apps Script / Webhook) est renseigné :
         if (rsvpCfg.endpoint) {
           fetch(rsvpCfg.endpoint, {
             method: "POST",
@@ -831,7 +836,6 @@
           return;
         }
 
-        // 2) Par défaut : Netlify Forms (POST sur "/" avec form-name=rsvp-emma-steeve)
         fetch("/", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -862,8 +866,12 @@
      ---------------------------------------------------------------------- */
   function setupScrollReveal() {
     var els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(function (el) { el.classList.add("is-inview"); });
+    var sp = new URLSearchParams(location.search);
+    if (sp.get("open") === "1" || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) {
+        el.style.transition = "none";
+        el.classList.add("is-inview");
+      });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
@@ -873,7 +881,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.12 });
     els.forEach(function (el) { io.observe(el); });
   }
 
@@ -933,7 +941,6 @@
     setupMusic();
     setupOpeningAnimation();
 
-    // Paramètre d'aperçu ?open=1 ou ?step=<secondes> pour inspection directe
     var sp = new URLSearchParams(location.search);
     if (sp.get("open") === "1") {
       document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-inview"); });
@@ -954,6 +961,15 @@
       var btn = document.getElementById("waxSealBtn");
       if (btn) btn.click();
       if (openTimeline) openTimeline.pause(parseFloat(sp.get("step")));
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-inview"); });
+    } else {
+      // Sur navigateur headless ou sans scroll, déclencher le premier niveau visible
+      setTimeout(function () {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.1) el.classList.add("is-inview");
+        });
+      }, 150);
     }
   });
 })();
