@@ -297,14 +297,14 @@ body.is-locked {
   background-position: center;
 }
 
-/* Rabat GAUCHE */
+/* Rabat GAUCHE — papier coton ivoire/crème perlé avec biseau fin */
 .env-flap--left {
   z-index: 16;
 }
 .env-flap--left .env-flap__surface {
   background-image:
-    linear-gradient(62deg, transparent 52%, rgba(95, 86, 78, 0.22) 55.8%, transparent 56.5%),
-    linear-gradient(105deg, rgba(255,255,255,0.4) 0%, rgba(130,120,110,0.14) 100%),
+    linear-gradient(62deg, transparent 53.6%, rgba(165, 148, 134, 0.22) 55.5%, rgba(255, 255, 255, 0.9) 55.9%, transparent 56.3%),
+    linear-gradient(108deg, rgba(255,253,249,0.6) 0%, rgba(226,216,204,0.22) 100%),
     url("../assets/img/ginkgo_b.jpg");
   clip-path: polygon(0 0, 56% 50%, 0 100%);
 }
@@ -315,62 +315,62 @@ body.is-locked {
 }
 .env-flap--right .env-flap__surface {
   background-image:
-    linear-gradient(-62deg, transparent 52%, rgba(95, 86, 78, 0.22) 55.8%, transparent 56.5%),
-    linear-gradient(255deg, rgba(130,120,110,0.15) 0%, rgba(255,255,255,0.4) 100%),
+    linear-gradient(-62deg, transparent 53.6%, rgba(165, 148, 134, 0.22) 55.5%, rgba(255, 255, 255, 0.9) 55.9%, transparent 56.3%),
+    linear-gradient(252deg, rgba(226,216,204,0.24) 0%, rgba(255,253,249,0.6) 100%),
     url("../assets/img/ginkgo_b.jpg");
   background-position: 80% 30%;
   clip-path: polygon(100% 0, 44% 50%, 100% 100%);
 }
 
-/* Rabat INFÉRIEUR (poche avant) */
+/* Rabat INFÉRIEUR (poche avant en papier ivoire satiné) */
 .env-flap--bottom {
   z-index: 18;
 }
 .env-flap--bottom .env-flap__surface {
   background-image:
-    linear-gradient(0deg, rgba(125,115,105,0.12) 0%, rgba(255,255,255,0.45) 95%),
+    linear-gradient(0deg, rgba(224,214,200,0.16) 0%, rgba(255,253,249,0.72) 96%),
     url("../assets/img/ginkgo_a.jpg");
-  background-position: center 85%;
+  background-position: center 88%;
   clip-path: polygon(0 100%, 0 74%, 46% 47.5%, 50% 46.8%, 54% 47.5%, 100% 74%, 100% 100%);
 }
-/* Filet d'ombre douce sous le bord du rabat inférieur */
+/* Filet d'ombre poudrée très délicat sous le bord du rabat inférieur */
 .env-flap--bottom::before {
   content: "";
   position: absolute;
-  inset: -6px 0 0 0;
-  background: rgba(88, 79, 71, 0.26);
-  clip-path: polygon(0 100%, 0 73.5%, 46% 47%, 50% 46.2%, 54% 47%, 100% 73.5%, 100% 100%);
+  inset: -4px 0 0 0;
+  background: rgba(152, 136, 122, 0.22);
+  clip-path: polygon(0 100%, 0 73.7%, 46% 47.2%, 50% 46.4%, 54% 47.2%, 100% 73.7%, 100% 100%);
   z-index: -1;
 }
 
-/* Rabat SUPÉRIEUR */
+/* Rabat SUPÉRIEUR (ivoire perlé lumineux) */
 .env-flap--top {
   z-index: 20;
   transform-origin: 50% 0%;
 }
 .env-flap--top .env-flap__surface {
   background-image:
-    linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(130,120,110,0.16) 100%),
+    linear-gradient(180deg, rgba(255,254,250,0.75) 0%, rgba(232,223,210,0.28) 100%),
     url("../assets/img/ginkgo_a.jpg");
-  background-position: center 12%;
+  background-position: center 10%;
   clip-path: polygon(0 0, 100% 0, 100% 24%, 54% 55%, 50% 56.2%, 46% 55%, 0 24%);
 }
 .env-flap--top::before {
   content: "";
   position: absolute;
-  inset: 0 0 -8px 0;
-  background: rgba(78, 70, 62, 0.28);
-  clip-path: polygon(0 0, 100% 0, 100% 24.6%, 54% 55.8%, 50% 57%, 46% 55.8%, 0 24.6%);
+  inset: 0 0 -5px 0;
+  background: rgba(145, 128, 114, 0.24);
+  clip-path: polygon(0 0, 100% 0, 100% 24.4%, 54% 55.5%, 50% 56.7%, 46% 55.5%, 0 24.4%);
   z-index: -1;
 }
 
-/* --- CACHET DE CIRE E & S --- */
+/* --- CACHET DE CIRE E & S (Vieux rose poudré / Taupe rosé — point focal de l'enveloppe) --- */
 .wax-seal-btn {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 138px;
-  height: 166px;
+  width: 142px;
+  height: 170px;
   transform: translate3d(-50%, -50%, 0);
   transform-origin: 50% 50%;
   border: 0;
@@ -381,20 +381,20 @@ body.is-locked {
   will-change: transform, opacity;
 }
 
-/* Ombre portée matérielle sous le cachet (sans filter CSS coûteux) */
+/* Ombre portée chaude sous le cachet pour le détacher nettement du papier ivoire */
 .wax-seal-btn::before {
   content: "";
   position: absolute;
-  inset: 10% 12% 4% 12%;
+  inset: 9% 11% 3% 11%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 55%, rgba(58, 50, 44, 0.48) 0%, rgba(58, 50, 44, 0.22) 58%, transparent 78%);
+  background: radial-gradient(ellipse at 50% 55%, rgba(88, 64, 58, 0.44) 0%, rgba(88, 64, 58, 0.20) 58%, transparent 78%);
   transform: translateY(8px);
   z-index: -1;
   pointer-events: none;
 }
 
 .wax-seal-btn:focus-visible {
-  outline: 1px solid rgba(90, 80, 72, 0.6);
+  outline: 1px solid rgba(148, 114, 108, 0.65);
   outline-offset: 6px;
   border-radius: 50%;
 }
@@ -417,27 +417,25 @@ body.is-locked {
   overflow: visible;
 }
 
-/* Indication discrète « Toucher pour ouvrir » */
+/* Indication « Toucher pour ouvrir » — raffinée et nettement lisible sur papier ivoire */
 .touch-hint {
   position: absolute;
   left: 50%;
-  top: calc(50% + 106px);
+  top: calc(50% + 112px);
   transform: translateX(-50%);
   z-index: 23;
+  padding: 5px 14px;
   font-family: var(--font-display);
-  font-size: 10.5px;
-  letter-spacing: 0.26em;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(68, 60, 54, 0.78);
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+  color: #55423d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
   pointer-events: none;
   white-space: nowrap;
-  opacity: 0;
-  animation: hintFadeIn 1.4s ease 0.8s forwards;
-}
-
-@keyframes hintFadeIn {
-  to { opacity: 0.82; }
+  opacity: 0.92;
+  transition: opacity 0.3s ease;
 }
 
 /* ==========================================================================
@@ -494,18 +492,18 @@ body.is-locked {
   transform: translateY(0) !important;
 }
 
-/* Coins fleuris gaufrés en relief blanc ivoire */
+/* Coins fleuris gaufrés en relief blanc ivoire — très subtils et délicats */
 .emboss-rose {
   position: absolute;
-  width: 54%;
-  max-width: 225px;
+  width: 48%;
+  max-width: 195px;
   aspect-ratio: 1 / 1;
   background-image: url("../assets/img/rose_corner.png");
   background-size: contain;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.75;
+  opacity: 0.42;
 }
 .emboss-rose--tl { top: 0; left: 0; }
 .emboss-rose--tr { top: 0; right: 0; transform: scaleX(-1); }
@@ -949,14 +947,14 @@ body.is-locked {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 31%;
-  max-width: 132px;
+  width: 30%;
+  max-width: 126px;
   background-image: url("../assets/img/drapery.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.74;
+  opacity: 0.48;
 }
 .day-drape--left {
   left: -4px;
