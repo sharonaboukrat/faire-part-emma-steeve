@@ -1,0 +1,1698 @@
+/* ==========================================================================
+   FAIRE-PART EMMA & STEEVE — FEUILLE DE STYLE
+   --------------------------------------------------------------------------
+   Palette extraite de la vidéo de référence :
+   - Papier perle / ginkgo : #b5aab2 / #c8bfc7 / #d9d1d7 / #f4eff3
+   - Ombre prune-ardoise   : #493f48 / #6c616c
+   - Encre typographique   : #221e24 / #433c46
+   - Ardoise Countdown/Gift: #676c7a / #595e6c
+   - Bleu nuit RSVP        : #23334c / #1a273c
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Monsieur La Doulaise';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/monsieur.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/pinyon.woff2") format("woff2");
+}
+
+:root {
+  --paper-light: #cfc7ce;
+  --paper-mid:   #beb5bd;
+  --paper-soft:  #c6bec6;
+  --paper-pale:  #dad3d9;
+  --paper-edge:  #efe9ee;
+  --paper-shadow:#6f646e;
+  --pocket-dark: #433a42;
+  --slate-mid:   #666b79;
+  --slate-dark:  #565b69;
+  --navy-rsvp:   #23334c;
+  --navy-deep:   #19263b;
+  --ink:         #221e24;
+  --ink-soft:    #443d46;
+  --ink-muted:   #5e5660;
+  --ivory:       #f5f0f4;
+
+  --font-script:  'Monsieur La Doulaise', 'Pinyon Script', cursive;
+  --font-pinyon:  'Pinyon Script', cursive;
+  --font-display: 'Cormorant Garamond', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-serif:   'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #2b252b;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100dvh;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   CADRE MOBILE-FIRST (plein écran sur mobile, écrin centré sur ordinateur)
+   ========================================================================== */
+.desk-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 50% 20%, #4b414a 0%, #262126 70%, #191519 100%);
+}
+
+.invitation-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  background: var(--paper-mid);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .desk-stage {
+    padding: 24px 0;
+  }
+  .invitation-viewport {
+    border-radius: 18px;
+    min-height: calc(100dvh - 48px);
+  }
+  body.is-locked .invitation-viewport {
+    height: calc(100dvh - 48px);
+    min-height: 680px;
+    max-height: 920px;
+  }
+}
+
+/* Grain papier subtil global */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   SCÈNE D'OUVERTURE (ENVELOPPE + SOIE + RUBAN + VOLETS)
+   Fixée au-dessus du haut de la carte principale pendant l'ouverture,
+   puis désactivée pour laisser le défilement libre.
+   ========================================================================== */
+.opening-rig {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 40;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+}
+
+@media (min-width: 600px) {
+  .opening-rig {
+    height: 100%;
+  }
+}
+
+.opening-rig.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* --- Fond sombre intérieur de l'enveloppe --- */
+.env-interior {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, #5b5059 0%, #3e353d 55%, #2b242a 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* --- 1. VOLETS DE PAPIER PLIÉ EN LOSANGE + VOILE DE SOIE + RUBAN ---
+   Placés sous les rabats de l'enveloppe, au-dessus de la carte principale */
+.inner-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Quatre volets triangulaires qui se referment en losange au centre
+   pour masquer le texte avant le dépliage (cf. frames 8.6s -> 10.5s) */
+.paper-fold {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper-mid);
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(248, 243, 247, 0.55), transparent 60%),
+    linear-gradient(155deg, #cfc6ce 0%, #b8aeb7 55%, #a399a3 100%);
+  will-change: transform, opacity;
+}
+
+/* Bord biseauté lumineux de chaque volet */
+.paper-fold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paper-fold--tl {
+  clip-path: polygon(0 0, 100% 0, 50% 52%, 0 100%);
+  transform-origin: 0% 0%;
+  filter: drop-shadow(5px 6px 12px rgba(45, 36, 44, 0.35));
+}
+.paper-fold--tr {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 52%);
+  transform-origin: 100% 0%;
+  filter: drop-shadow(-5px 6px 12px rgba(45, 36, 44, 0.32));
+}
+.paper-fold--bl {
+  clip-path: polygon(0 0, 50% 48%, 50% 100%, 0 100%);
+  transform-origin: 0% 100%;
+  filter: drop-shadow(4px -4px 10px rgba(45, 36, 44, 0.28));
+}
+.paper-fold--br {
+  clip-path: polygon(50% 48%, 100% 0, 100% 100%, 50% 100%);
+  transform-origin: 100% 100%;
+  filter: drop-shadow(-4px -4px 10px rgba(45, 36, 44, 0.3));
+}
+
+/* Lignes de pli au centre du papier (s'écartent en losange) */
+.crease-diamond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* Voile d'organza / soie nacrée qui enveloppe la carte (gauche et droite) */
+.silk-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.silk-half {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: 62%;
+  will-change: transform, opacity;
+}
+
+.silk-half--left {
+  left: -6%;
+  transform-origin: 0% 50%;
+}
+
+.silk-half--right {
+  right: -6%;
+  transform-origin: 100% 50%;
+}
+
+.silk-half svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Nœud de ruban d'organza satiné au centre (frames 4.2s -> 9.6s) */
+.ribbon-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ribbon-svg {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px rgba(44, 35, 44, 0.34));
+}
+
+/* ==========================================================================
+   2. LES 4 RABATS DE L'ENVELOPPE GAUFRÉE GINKGO + CACHET DE CIRE E & S
+   ========================================================================== */
+.envelope-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  transform-style: preserve-3d;
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0;
+  will-change: transform, filter, opacity;
+  backface-visibility: visible;
+}
+
+.env-flap__surface {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Rabat GAUCHE */
+.env-flap--left {
+  z-index: 16;
+  filter: drop-shadow(8px 0 16px rgba(34, 26, 34, 0.42));
+}
+.env-flap--left .env-flap__surface {
+  background-image:
+    linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(55,45,54,0.22) 100%),
+    url("../assets/img/ginkgo_b.jpg");
+  clip-path: polygon(0 0, 56% 50%, 0 100%);
+}
+/* Liseré lumineux nacré sur l'arête du pli */
+.env-flap--left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(57deg, transparent 49.4%, rgba(248, 242, 247, 0.55) 49.9%, transparent 50.5%);
+  clip-path: polygon(0 0, 56.5% 50%, 0 100%);
+}
+
+/* Rabat DROIT */
+.env-flap--right {
+  z-index: 17;
+  filter: drop-shadow(-8px 0 16px rgba(34, 26, 34, 0.42));
+}
+.env-flap--right .env-flap__surface {
+  background-image:
+    linear-gradient(255deg, rgba(50,40,50,0.24) 0%, rgba(255,255,255,0.14) 100%),
+    url("../assets/img/ginkgo_b.jpg");
+  background-position: 80% 30%;
+  clip-path: polygon(100% 0, 44% 50%, 100% 100%);
+}
+
+/* Rabat INFÉRIEUR (poche avant, par-dessus gauche/droite, sous le rabat supérieur) */
+.env-flap--bottom {
+  z-index: 18;
+  filter: drop-shadow(0 -10px 20px rgba(32, 24, 32, 0.46));
+}
+.env-flap--bottom .env-flap__surface {
+  background-image:
+    linear-gradient(0deg, rgba(50,42,50,0.18) 0%, rgba(255,255,255,0.16) 92%),
+    url("../assets/img/ginkgo_a.jpg");
+  background-position: center 85%;
+  /* Sommet arrondi au centre à ~48% de la hauteur, fidèle à ref-envelope.png */
+  clip-path: polygon(0 100%, 0 74%, 46% 47.5%, 50% 46.8%, 54% 47.5%, 100% 74%, 100% 100%);
+}
+
+/* Rabat SUPÉRIEUR (celui qui porte le cachet et se soulève en 3D vers le haut) */
+.env-flap--top {
+  z-index: 20;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 22px rgba(28, 20, 28, 0.5));
+}
+.env-flap--top .env-flap__surface {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(64,54,64,0.22) 100%),
+    url("../assets/img/ginkgo_a.jpg");
+  background-position: center 12%;
+  /* Pointe qui descend jusqu'à ~56% (sous le cachet) */
+  clip-path: polygon(0 0, 100% 0, 100% 24%, 54% 55%, 50% 56.2%, 46% 55%, 0 24%);
+}
+
+/* --- CACHET DE CIRE E & S (attaché à la pointe du rabat supérieur) --- */
+.wax-seal-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 146px;
+  height: 176px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 24;
+  filter:
+    drop-shadow(0 14px 20px rgba(24, 17, 24, 0.55))
+    drop-shadow(0 3px 6px rgba(24, 17, 24, 0.45));
+  transition: filter 0.35s ease;
+}
+
+.wax-seal-btn:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.wax-seal-btn__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Monogramme calligraphique E & S gravé en relief dans la cire */
+.wax-seal-btn__monogram {
+  position: absolute;
+  inset: 19% 21% 20% 21%;
+  width: 58%;
+  height: 61%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Reflet nacré animé très discret sur le cachet pour inviter au toucher */
+.wax-seal-btn::after {
+  content: "";
+  position: absolute;
+  inset: 8% 12%;
+  border-radius: 50%;
+  background: linear-gradient(125deg,
+    transparent 30%,
+    rgba(255, 250, 255, 0.28) 48%,
+    transparent 66%);
+  background-size: 240% 240%;
+  animation: sealSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes sealSheen {
+  0%, 100% { background-position: 120% 120%; opacity: 0.35; }
+  50%      { background-position: -20% -20%; opacity: 0.85; }
+}
+
+/* Indication ultra-discrète « Toucher pour ouvrir » (aucune info sur le mariage) */
+.touch-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 114px);
+  transform: translateX(-50%);
+  z-index: 23;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(247, 241, 246, 0.78);
+  text-shadow: 0 1px 6px rgba(25, 18, 25, 0.65);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  animation: hintFadeIn 1.8s ease 1.1s forwards;
+}
+
+@keyframes hintFadeIn {
+  to { opacity: 0.78; }
+}
+
+/* ==========================================================================
+   COMMANDE AUDIO DISCRÈTE (en bas comme dans la vidéo à 13.2s)
+   ========================================================================== */
+.audio-btn {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(55, 46, 56, 0.32);
+  background: rgba(215, 206, 214, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.3s ease;
+}
+
+.audio-btn.is-visible {
+  opacity: 0.82;
+  pointer-events: auto;
+}
+.audio-btn:hover {
+  opacity: 1;
+}
+.audio-btn[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   FLUX VERTICAL DES PIÈCES DE PAPETERIE
+   ========================================================================== */
+.stationery-flow {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+/* Révélation progressive au scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Coins fleuris gaufrés en relief (4 coins de la carte principale) */
+.emboss-rose {
+  position: absolute;
+  width: 58%;
+  max-width: 245px;
+  aspect-ratio: 1 / 1;
+  background-image: url("../assets/img/rose_corner.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.96;
+}
+.emboss-rose--tl { top: 0; left: 0; }
+.emboss-rose--tr { top: 0; right: 0; transform: scaleX(-1); }
+.emboss-rose--bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.emboss-rose--br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* ==========================================================================
+   SECTION 1 — L'INVITATION PRINCIPALE (Cartouche baroque + roses gaufrées)
+   ========================================================================== */
+.hero-card {
+  position: relative;
+  min-height: 760px;
+  height: 100dvh;
+  max-height: 920px;
+  padding: 58px 26px 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #cec5cd 0%, #bfb5be 60%, #b1a7b0 100%);
+  overflow: hidden;
+}
+
+/* Cartouche baroque en relief (double filet + pointillés) */
+.hero-cartouche {
+  position: relative;
+  width: 100%;
+  max-width: 348px;
+  min-height: 550px;
+  padding: 96px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.hero-cartouche__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero-together {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.hero-names {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.hero-name {
+  font-family: var(--font-script);
+  font-size: 56px;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: #1f1b21;
+}
+
+.hero-amp {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 4px 0 2px;
+  color: var(--ink-soft);
+}
+
+.hero-invite {
+  margin: 18px auto 16px;
+  max-width: 235px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.hero-date {
+  margin: 4px 0 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-venue {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.hero-place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SECTION 2 — COMPTE À REBOURS (Bandeau bleu ardoise + plaque moulurée)
+   ========================================================================== */
+.countdown-band {
+  position: relative;
+  padding: 36px 22px 34px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.1), transparent 65%),
+    linear-gradient(180deg, #696e7c 0%, #5e6371 55%, #555a68 100%);
+  color: var(--ivory);
+  box-shadow:
+    inset 0 2px 5px rgba(25, 22, 30, 0.35),
+    inset 0 -2px 5px rgba(25, 22, 30, 0.35);
+}
+
+.countdown-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: 0.06em;
+  color: #ede7ec;
+}
+
+.countdown-plaque {
+  position: relative;
+  max-width: 356px;
+  margin: 0 auto;
+  padding: 20px 16px 18px;
+  color: var(--ink);
+}
+
+.countdown-plaque__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(20, 18, 26, 0.38));
+}
+
+.countdown-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  align-items: baseline;
+}
+
+.countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #231f26;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-lbl {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: 8.8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4b434d;
+}
+
+.countdown-sign {
+  margin: 18px 0 0;
+  font-family: var(--font-script);
+  font-size: 32px;
+  line-height: 1;
+  color: #e9e2e8;
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   SECTION 3 — MÉDAILLON PHOTO SUR FOND NACRE & PERLES (avec Scratch)
+   ========================================================================== */
+.portrait-nacre {
+  position: relative;
+  padding: 54px 28px 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.18), rgba(65,55,66,0.22)),
+    url("../assets/img/nacre.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 4px 12px rgba(35, 28, 36, 0.25);
+}
+
+/* Encadrement de perles nacrées (comme à 14.6s - 17.0s) */
+.pearl-frame {
+  position: relative;
+  width: 100%;
+  max-width: 332px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pearl-frame__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.medallion {
+  position: relative;
+  width: 196px;
+  height: 256px;
+  border-radius: 50%;
+  padding: 9px;
+  background: linear-gradient(145deg, #ebe4ea 0%, #a99ea8 50%, #dfd7de 100%);
+  box-shadow:
+    0 14px 28px rgba(35, 27, 36, 0.38),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 5px rgba(58, 48, 58, 0.45);
+}
+
+.medallion__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(72, 62, 72, 0.42);
+  box-shadow: inset 0 4px 12px rgba(25, 20, 26, 0.35);
+  background: #c8bfc7;
+}
+
+.medallion__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  filter: contrast(1.02) saturate(0.92);
+}
+
+.medallion__scratch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.7s ease;
+}
+
+.medallion__scratch.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.medallion-hint {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #3a323b;
+  opacity: 0.82;
+  transition: opacity 0.5s ease;
+}
+.medallion-hint.is-hidden {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   SECTION 4 — LOCATION (Château de Nans + gravure ancienne + itinéraires)
+   ========================================================================== */
+.paper-section {
+  position: relative;
+  padding: 62px 30px 64px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #dad3d9 0%, #cbc3cb 70%, #bfb7bf 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sec-title-serif {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.sec-title-script {
+  margin: 0 0 10px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.location-venue-script {
+  margin: 2px 0 8px;
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  font-size: 37px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.location-address {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.location-site {
+  display: inline-block;
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(68, 61, 70, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.location-site:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.chateau-engraving {
+  width: 100%;
+  max-width: 345px;
+  margin: 6px auto 24px;
+}
+
+.chateau-engraving img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+}
+
+/* Bouton double-filet style papeterie (exactement comme GET DIRECTIONS à 19.6s) */
+.stationery-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 196px;
+  padding: 11px 26px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(45, 39, 47, 0.55);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.25s ease;
+}
+
+.stationery-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 0.75px solid rgba(45, 39, 47, 0.35);
+  pointer-events: none;
+}
+
+.stationery-btn:hover,
+.stationery-btn:active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.location-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mairie-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(68, 61, 70, 0.35);
+  padding-bottom: 2px;
+}
+
+/* ==========================================================================
+   SECTION 5 — THE DAY (Drapés gaufrés à pompons + chronologie verticale)
+   ========================================================================== */
+.day-section {
+  position: relative;
+  padding: 74px 48px 82px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 50%, #cfc8cf 0%, #c0b7c0 70%, #b4abb4 100%);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Drapés de théâtre gaufrés à gauche et à droite (cf. 21.6s - 22.3s) */
+.day-drape {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  max-width: 145px;
+  background-image: url("../assets/img/drapery.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+}
+.day-drape--left {
+  left: -4px;
+}
+.day-drape--right {
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+.day-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 265px;
+  margin: 0 auto;
+}
+
+.day-title {
+  margin: 0 0 28px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+/* Chronologie verticale avec filet fin et nœuds, accompagnée des gravures */
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  top: 18px;
+  bottom: 24px;
+  width: 1px;
+  background: rgba(42, 36, 44, 0.45);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 24px 1fr;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.timeline-icon {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  justify-self: center;
+}
+
+.timeline-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  justify-self: center;
+  box-shadow: 0 0 0 3px rgba(205, 196, 205, 0.9);
+}
+
+.timeline-body {
+  padding-left: 8px;
+}
+
+.timeline-time {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.timeline-name {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.timeline-place {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.timeline-note {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SECTION 6 — DRESS CODE (Cadre double-filet arqué + croquis haute couture)
+   ========================================================================== */
+.dress-section {
+  position: relative;
+  padding: 58px 24px 64px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #dbd4da 0%, #ccc4cc 75%, #c1b9c1 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.dress-frame {
+  position: relative;
+  max-width: 344px;
+  margin: 0 auto;
+  padding: 56px 28px 62px;
+}
+
+.dress-frame__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Petit cachet de cire décoratif en bas à droite du cadre (comme à 24.0s) */
+.dress-wax-mini {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  width: 64px;
+  height: 76px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(35, 28, 36, 0.32));
+  opacity: 0.92;
+}
+.dress-wax-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dress-wax-mini svg {
+  position: absolute;
+  inset: 20% 21%;
+  width: 58%;
+  height: 60%;
+}
+
+.dress-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.06;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.dress-gala {
+  margin: 12px 0 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.dress-tagline {
+  margin: 0 0 18px;
+  font-family: var(--font-pinyon);
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+
+.couture-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 10px auto 20px;
+  height: 230px;
+}
+
+.couture-pair img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.dress-copy {
+  max-width: 268px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.dress-copy p {
+  margin: 0 0 10px;
+}
+
+.dress-copy p.dress-lead {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.dress-copy p.dress-colors {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.dress-moodboard-wrap {
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   SECTION 7 — SECTIONS FACULTATIVES (Transportation, Where to Stay, Infos, Mot)
+   ========================================================================== */
+/* Carte posée sur fond de nacre (comme Transportation à 26.3s) */
+.nacre-card-section {
+  position: relative;
+  padding: 54px 26px;
+  background-image: url("../assets/img/nacre.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.nacre-inner-card {
+  max-width: 332px;
+  margin: 0 auto;
+  padding: 40px 26px 42px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 35%, #dad2d9 0%, #c8bfc7 100%);
+  box-shadow: 0 16px 36px rgba(34, 27, 35, 0.32);
+}
+
+.stamp-header {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 10px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.nacre-inner-card p {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Where to Stay : encadrements à feuilles d'acanthe gaufrées (cf. 28.8s) */
+.stay-section {
+  position: relative;
+  padding: 58px 24px 62px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #d8d0d7 0%, #c7bfc7 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.stay-intro {
+  max-width: 280px;
+  margin: 0 auto 24px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.acanthus-card {
+  position: relative;
+  max-width: 336px;
+  margin: 0 auto 28px;
+  padding: 56px 34px 54px;
+}
+
+.acanthus-corner {
+  position: absolute;
+  width: 44%;
+  max-width: 145px;
+  aspect-ratio: 1 / 1;
+  background-image: url("../assets/img/acanthus_corner.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.acanthus-corner--tl { top: 0; left: 0; }
+.acanthus-corner--tr { top: 0; right: 0; transform: scaleX(-1); }
+.acanthus-corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.acanthus-corner--br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+.hotel-name {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.hotel-detail {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SECTION 8 — RSVP (Fond bleu nuit ardoise profond + petite enveloppe ornée)
+   ========================================================================== */
+.rsvp-section {
+  position: relative;
+  padding: 64px 26px 70px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, #2b3e5b 0%, #213049 55%, #182438 100%);
+  color: var(--ivory);
+  box-shadow: inset 0 6px 18px rgba(8, 12, 20, 0.55);
+}
+
+/* Frise de perles nacrées en haut de la section RSVP (comme à 33.2s) */
+.rsvp-pearl-strip {
+  width: calc(100% + 52px);
+  margin: -64px -26px 46px;
+  height: 28px;
+  background-image: url("../assets/img/nacre.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(8, 12, 20, 0.45);
+}
+
+.rsvp-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3eef2;
+}
+
+.rsvp-subtitle {
+  margin: 0 0 18px;
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #e3dbe2;
+}
+
+.rsvp-lead {
+  max-width: 288px;
+  margin: 0 auto 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(240, 234, 239, 0.86);
+}
+
+.rsvp-deadline {
+  margin: 6px auto 28px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: rgba(240, 234, 239, 0.78);
+}
+
+/* Petite enveloppe blanche à rabat baroque gaufré (comme à 33.2s « TAP TO OPEN ») */
+.rsvp-mini-envelope {
+  position: relative;
+  width: 244px;
+  height: 170px;
+  margin: 8px auto 14px;
+  background: linear-gradient(165deg, #dfd8df 0%, #c7bfc7 60%, #b5acb5 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 18px 36px rgba(7, 11, 20, 0.6),
+    0 2px 6px rgba(7, 11, 20, 0.45);
+  cursor: pointer;
+  perspective: 900px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.rsvp-mini-envelope:hover {
+  transform: translateY(-2px);
+}
+
+.rsvp-mini-envelope__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rsvp-tap-label {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(240, 234, 239, 0.72);
+  cursor: pointer;
+}
+
+/* Formulaire RSVP sur papier clair qui se déploie depuis la petite enveloppe */
+.rsvp-form-card {
+  max-width: 344px;
+  margin: 22px auto 0;
+  padding: 34px 24px 32px;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 50% 25%, #e5dfe4 0%, #d3cbd3 100%);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow:
+    0 22px 48px rgba(6, 10, 18, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  position: relative;
+}
+
+.rsvp-form-card[hidden] {
+  display: none !important;
+}
+
+.rsvp-form-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 0.75px solid rgba(45, 39, 47, 0.3);
+  pointer-events: none;
+}
+
+.rsvp-field {
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.rsvp-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.rsvp-input,
+.rsvp-textarea {
+  width: 100%;
+  padding: 9px 2px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(55, 48, 57, 0.45);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.rsvp-input:focus,
+.rsvp-textarea:focus {
+  border-bottom-color: var(--ink);
+}
+
+.rsvp-textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.rsvp-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rsvp-choice {
+  position: relative;
+}
+
+.rsvp-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-choice span {
+  display: block;
+  padding: 9px 10px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid rgba(55, 48, 57, 0.38);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.rsvp-choice input:checked + span {
+  background: var(--navy-rsvp);
+  color: var(--ivory);
+  border-color: var(--navy-rsvp);
+}
+
+.rsvp-attendance-details {
+  transition: opacity 0.3s ease;
+}
+.rsvp-attendance-details.is-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.rsvp-submit-wrap {
+  margin-top: 22px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.rsvp-status {
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SECTION 9 — FIN DU FAIRE-PART (Monogramme E & S + refermer l'invitation)
+   ========================================================================== */
+.closing-section {
+  position: relative;
+  padding: 68px 26px 86px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #d6ced5 0%, #c2b9c2 75%, #b4abb4 100%);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.closing-inner {
+  position: relative;
+  z-index: 3;
+}
+
+.closing-seal {
+  position: relative;
+  width: 96px;
+  height: 116px;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 8px 14px rgba(34, 27, 35, 0.35));
+}
+.closing-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.closing-seal svg {
+  position: absolute;
+  inset: 19% 21%;
+  width: 58%;
+  height: 61%;
+}
+
+.closing-monogram {
+  margin: 0 0 6px;
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.closing-date {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.26em;
+  color: var(--ink-soft);
+}
+
+.closing-love {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.closing-names {
+  margin: 0 0 32px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.replay-btn {
+  background: transparent;
+  border: 0;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid rgba(68, 61, 70, 0.38);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.replay-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   MODALE MOODBOARD (activée uniquement si moodboard renseigné)
+   ========================================================================== */
+.moodboard-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(22, 18, 24, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.moodboard-modal[hidden] {
+  display: none !important;
+}
+.moodboard-dialog {
+  max-width: 400px;
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--paper-light);
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+}
+.moodboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.moodboard-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accessibilité : réduction des mouvements */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
