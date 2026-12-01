@@ -385,156 +385,197 @@
       });
 
       // 1. Pression délicate sur le cachet de cire E & S :
-      //    il se détache proprement au centre (sans rester collé à un rabat ni s'envoler en haut)
+      //    il se détache proprement au centre sans partir vers le haut ni rester collé
       openTimeline
-        .to(hint, { opacity: 0, duration: 0.22, ease: "sine.out" }, 0)
+        .to(hint, { opacity: 0, duration: 0.28, ease: "sine.out" }, 0)
         .to(sealBtn, {
           scale: 0.94,
-          duration: 0.14,
+          duration: 0.16,
           ease: "sine.out"
         }, 0)
         .to(sealBtn, {
-          scale: 1.09,
+          scale: 1.07,
           opacity: 0,
-          duration: 0.44,
+          duration: 0.55,
           ease: "power2.out",
           onStart: function () { sealBtn.classList.add("is-lifting"); }
-        }, 0.14)
+        }, 0.16)
 
-        // 2. Les 4 rabats ginkgo ivoire perlé s'ouvrent de manière symétrique, fluide et naturelle
+        // 2. Ouverture naturelle et humaine des 4 rabats (rythme posé, légèrement asymétrique, un geste après l'autre)
         .to(envInterior, {
           opacity: 1,
-          duration: 0.38,
+          duration: 0.45,
           ease: "sine.out"
-        }, 0.22)
+        }, 0.32)
+        // D'abord le rabat supérieur se soulève doucement avec une légère inclinaison naturelle de la main
         .to(flapTop, {
-          yPercent: -64,
-          scaleY: 0.72,
+          yPercent: -66,
+          scaleY: 0.70,
+          rotation: -1.4,
           opacity: 0,
-          duration: 1.25,
+          duration: 1.45,
           ease: "power2.inOut"
-        }, 0.28)
-        .to(flapBottom, {
-          yPercent: 66,
-          scaleY: 0.74,
-          opacity: 0,
-          duration: 1.25,
-          ease: "power2.inOut"
-        }, 0.28)
-        .to(flapLeft, {
-          xPercent: -78,
-          scaleX: 0.78,
-          opacity: 0,
-          duration: 1.22,
-          ease: "power2.inOut"
-        }, 0.34)
+        }, 0.42)
+        // Puis le rabat droit puis le rabat gauche s'ouvrent l'un après l'autre
         .to(flapRight, {
-          xPercent: 78,
-          scaleX: 0.78,
+          xPercent: 80,
+          scaleX: 0.76,
+          rotation: 2.2,
           opacity: 0,
-          duration: 1.22,
+          duration: 1.38,
           ease: "power2.inOut"
-        }, 0.34)
+        }, 0.88)
+        .to(flapLeft, {
+          xPercent: -80,
+          scaleX: 0.76,
+          rotation: -2.4,
+          opacity: 0,
+          duration: 1.38,
+          ease: "power2.inOut"
+        }, 1.06)
+        // Enfin le rabat inférieur s'abaisse en douceur pour laisser admirer le nœud sur la soie
+        .to(flapBottom, {
+          yPercent: 68,
+          scaleY: 0.74,
+          rotation: 0.9,
+          opacity: 0,
+          duration: 1.32,
+          ease: "power2.inOut"
+        }, 1.22)
         .to(envInterior, {
           opacity: 0,
-          duration: 0.65,
+          duration: 0.75,
           ease: "power1.inOut"
-        }, 0.92)
+        }, 1.55)
         .to(innerWrap, {
           scale: 1,
-          duration: 1.0,
+          duration: 1.2,
           ease: "power2.out"
-        }, 0.65)
+        }, 1.15)
 
-        // 3. Dénouement naturel et délicat du nœud de ruban d'organza (d'abord les pans tirés, puis les boucles qui se relâchent, puis le nœud)
+        // 3. Dénouement réaliste du nœud : on tire sur les fils du nœud, les boucles glissent dans le nœud puis se défont
         .to(ribFull, {
           opacity: 0,
-          duration: 0.24,
+          duration: 0.22,
           ease: "sine.inOut"
-        }, 1.46)
-        .to(ribTailL, {
-          x: -64,
-          y: 54,
-          rotation: 15,
-          scale: 1.04,
-          opacity: 0,
-          duration: 0.74,
-          ease: "power1.inOut"
-        }, 1.60)
+        }, 2.48)
+        // Pan droit tiré vers le bas/droite (ancré au nœud, s'allonge et pivote) + boucle droite qui rentre dans le nœud
         .to(ribTailR, {
-          x: 64,
-          y: 54,
-          rotation: -15,
-          scale: 1.04,
-          opacity: 0,
-          duration: 0.74,
+          scaleX: 1.08,
+          scaleY: 1.24,
+          rotation: -10,
+          duration: 0.62,
           ease: "power1.inOut"
-        }, 1.60)
-        .to(ribLoopL, {
-          scaleX: 0.34,
-          scaleY: 0.65,
-          y: 10,
-          rotation: -7,
+        }, 2.62)
+        .to(ribTailR, {
+          x: 28,
+          y: 26,
+          scaleY: 1.32,
+          rotation: -14,
           opacity: 0,
-          duration: 0.72,
-          ease: "sine.inOut"
-        }, 1.68)
+          duration: 0.44,
+          ease: "power1.in"
+        }, 3.24)
         .to(ribLoopR, {
-          scaleX: 0.34,
-          scaleY: 0.65,
-          y: 10,
-          rotation: 7,
+          scaleX: 0.42,
+          scaleY: 0.72,
+          rotation: 8,
+          duration: 0.60,
+          ease: "power1.inOut"
+        }, 2.65)
+        .to(ribLoopR, {
+          scaleX: 0.12,
+          scaleY: 0.42,
           opacity: 0,
-          duration: 0.72,
-          ease: "sine.inOut"
-        }, 1.68)
+          duration: 0.34,
+          ease: "power1.in"
+        }, 3.22)
+
+        // Pan gauche tiré dans la foulée + boucle gauche qui rentre dans le nœud
+        .to(ribTailL, {
+          scaleX: 1.08,
+          scaleY: 1.24,
+          rotation: 10,
+          duration: 0.62,
+          ease: "power1.inOut"
+        }, 2.80)
+        .to(ribTailL, {
+          x: -28,
+          y: 26,
+          scaleY: 1.32,
+          rotation: 14,
+          opacity: 0,
+          duration: 0.44,
+          ease: "power1.in"
+        }, 3.42)
+        .to(ribLoopL, {
+          scaleX: 0.42,
+          scaleY: 0.72,
+          rotation: -8,
+          duration: 0.60,
+          ease: "power1.inOut"
+        }, 2.83)
+        .to(ribLoopL, {
+          scaleX: 0.12,
+          scaleY: 0.42,
+          opacity: 0,
+          duration: 0.34,
+          ease: "power1.in"
+        }, 3.40)
+
+        // Le nœud central se relâche et s'aplatit au moment où les deux boucles achèvent de glisser
         .to(ribKnot, {
-          scale: 0.72,
-          y: 4,
+          scaleX: 1.18,
+          scaleY: 0.48,
+          y: 6,
           opacity: 0,
-          duration: 0.52,
+          duration: 0.48,
           ease: "sine.inOut"
-        }, 1.84)
+        }, 3.36)
+
+        // Puis les deux rubans latéraux glissent doucement hors du voile de soie
         .to(ribBandL, {
-          x: -185,
-          y: 6,
+          x: -210,
+          y: 16,
+          rotation: -4,
           opacity: 0,
-          duration: 0.76,
+          duration: 0.85,
           ease: "sine.inOut"
-        }, 1.80)
+        }, 3.55)
         .to(ribBandR, {
-          x: 185,
-          y: 6,
+          x: 210,
+          y: 16,
+          rotation: 4,
           opacity: 0,
-          duration: 0.76,
+          duration: 0.85,
           ease: "sine.inOut"
-        }, 1.80)
+        }, 3.55)
 
         // 4. Les deux pans du voile d'organza de soie s'écartent avec souplesse pour dévoiler le faire-part
         .to(foldTL, {
-          xPercent: -94,
-          rotateY: 18,
+          xPercent: -95,
+          rotateY: 16,
           scaleX: 0.86,
           opacity: 0,
-          duration: 1.22,
+          duration: 1.35,
           ease: "sine.inOut"
-        }, 2.34)
+        }, 4.05)
         .to(foldTR, {
-          xPercent: 94,
-          rotateY: -18,
+          xPercent: 95,
+          rotateY: -16,
           scaleX: 0.86,
           opacity: 0,
-          duration: 1.22,
+          duration: 1.35,
           ease: "sine.inOut"
-        }, 2.34)
+        }, 4.05)
 
         // 5. Apparition délicate d'Emma & Steeve au cœur du cartouche
         .to(heroContent, {
           opacity: 1,
           y: 0,
-          duration: 0.85,
+          duration: 0.95,
           ease: "power2.out"
-        }, 2.48);
+        }, 4.25);
     }
 
     sealBtn.addEventListener("click", triggerOpen);
