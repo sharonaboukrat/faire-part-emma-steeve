@@ -300,7 +300,6 @@
     var flapRight = document.getElementById("flapRight");
     var envInterior = document.getElementById("envInterior");
     var innerWrap = document.getElementById("innerWrap");
-    var ribFull = document.getElementById("ribFull");
     var ribCanvas = document.getElementById("ribbonCanvas");
     var ribCtx = ribCanvas ? ribCanvas.getContext("2d") : null;
     var silkLeft = document.getElementById("silkLeft");
@@ -322,31 +321,139 @@
       alpha: 1
     };
 
-    // Préchargement de la vraie photo du nœud (silk_bow_only.png) pour la déformer par maillage sur Canvas
-    var bowImg = new Image();
-    var bowImgReady = false;
-    bowImg.onload = function () {
-      bowImgReady = true;
-      renderRibbonFrame();
-    };
-    bowImg.src = "assets/img/silk_bow_only.png";
+    function bezierPt(p0, p1, p2, p3, t) {
+      var u = 1 - t;
+      var tt = t * t, uu = u * u;
+      var uuu = uu * u, ttt = tt * t;
+      return {
+        x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+        y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+      };
+    }
+
+    // Ruban de satin champagne réaliste sur courbe de Bézier cubique (ombres portées douces, reflets soyeux, grain tissé)
+    function drawSatinRibbon(ctx, p0, p1, p2, p3, wStart, wEnd, opts) {
+      opts = opts || {};
+      var steps = opts.steps || 40;
+      var pts = [];
+      var leftPts = [];
+      var rightPts = [];
+      var i, t;
+      for (i = 0; i <= steps; i++) {
+        pts.push(bezierPt(p0, p1, p2, p3, i / steps));
+      }
+      for (i = 0; i <= steps; i++) {
+        t = i / steps;
+        var prev = pts[Math.max(0, i - 1)];
+        var next = pts[Math.min(steps, i + 1)];
+        var dx = next.x - prev.x;
+        var dy = next.y - prev.y;
+        var len = Math.hypot(dx, dy) || 1;
+        var nx = -dy / len;
+        var ny = dx / len;
+        var w = (wStart + (wEnd - wStart) * t) * 0.5;
+        if (opts.pinchStart) {
+          w *= (0.58 + 0.42 * Math.min(1, t * 3.5));
+        }
+        leftPts.push({ x: pts[i].x + nx * w, y: pts[i].y + ny * w });
+        rightPts.push({ x: pts[i].x - nx * w, y: pts[i].y - ny * w });
+      }
+
+      function tracePath() {
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0].x, leftPts[0].y);
+        for (i = 1; i <= steps; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+        if (opts.notchedTip) {
+          var tipMid = pts[steps];
+          var prevMid = pts[steps - 2];
+          var tdx = tipMid.x - prevMid.x;
+          var tdy = tipMid.y - prevMid.y;
+          var tlen = Math.hypot(tdx, tdy) || 1;
+          ctx.lineTo(tipMid.x - (tdx / tlen) * 11, tipMid.y - (tdy / tlen) * 11);
+        }
+        for (i = steps; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+        ctx.closePath();
+      }
+
+      // 1. Ombre portée réaliste douce sur l'organza
+      ctx.save();
+      tracePath();
+      ctx.shadowColor = "rgba(92, 70, 52, " + (opts.shadowOpacity !== undefined ? opts.shadowOpacity : 0.24) + ")";
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetX = opts.shadowX || 2;
+      ctx.shadowOffsetY = opts.shadowY || 8;
+      ctx.fillStyle = "#efe5d5";
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Dégradé satin champagne-ivoire lumineux (plis & volume)
+      ctx.save();
+      tracePath();
+      var grad = ctx.createLinearGradient(
+        opts.gradPerp ? leftPts[Math.floor(steps / 2)].x : p0.x,
+        opts.gradPerp ? leftPts[Math.floor(steps / 2)].y : p0.y,
+        opts.gradPerp ? rightPts[Math.floor(steps / 2)].x : p3.x,
+        opts.gradPerp ? rightPts[Math.floor(steps / 2)].y : p3.y
+      );
+      var dark = opts.dark || "#d2c2aa";
+      var mid = opts.mid || "#efe5d4";
+      var light = opts.light || "#fcf8f0";
+      grad.addColorStop(0, opts.startDark ? dark : mid);
+      grad.addColorStop(0.25, light);
+      grad.addColorStop(0.52, mid);
+      grad.addColorStop(0.78, light);
+      grad.addColorStop(1, opts.endDark ? dark : mid);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // 3. Reflets soyeux diffus le long du ruban (sans trait dur)
+      ctx.clip();
+      var bandPos = [0.35, 0.58];
+      var bandAlpha = [0.22, 0.16];
+      for (var b = 0; b < bandPos.length; b++) {
+        ctx.beginPath();
+        for (i = 0; i <= steps; i++) {
+          var f = bandPos[b];
+          var rx = leftPts[i].x * f + rightPts[i].x * (1 - f);
+          var ry = leftPts[i].y * f + rightPts[i].y * (1 - f);
+          if (i === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.strokeStyle = "rgba(255, 253, 248, " + bandAlpha[b] + ")";
+        ctx.lineWidth = Math.max(4, wStart * 0.24);
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+
+      // 4. Lisières fines du satin
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x, leftPts[0].y);
+      for (i = 1; i <= steps; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+      ctx.strokeStyle = "rgba(255, 253, 249, 0.72)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(rightPts[0].x, rightPts[0].y);
+      for (i = 1; i <= steps; i++) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      ctx.strokeStyle = "rgba(176, 152, 124, 0.42)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     function renderRibbonFrame() {
-      if (!ribCtx || !ribCanvas || !bowImgReady) return;
-      var W = ribCanvas.width;   // 720
-      var H = ribCanvas.height;  // 1280
+      if (!ribCtx || !ribCanvas) return;
+      var W = ribCanvas.width;
+      var H = ribCanvas.height;
       ribCtx.clearRect(0, 0, W, H);
       if (ribState.alpha <= 0.01) return;
 
       ribCtx.save();
       ribCtx.globalAlpha = ribState.alpha;
 
-      // Facteurs d'alignement exacts avec CSS background-size: 108% 110%; background-position: center top;
-      var sxOff = -W * 0.04;
-      var swScale = 1.08;
-      var shScale = 1.10;
-      function mapX(nx) { return sxOff + nx * W * swScale; }
-      function mapY(ny) { return ny * H * shScale; }
+      var cx = W * 0.5;
+      var cy = H * 0.50;
 
       var pullR = ribState.pullR;
       var loopR = ribState.loopR;
@@ -355,109 +462,144 @@
       var unrollL = ribState.unrollL;
       var slide = ribState.slideOut;
 
-      var slideL = -slide * W * 0.45;
-      var slideR = slide * W * 0.45;
-      var droop = kLoose * 14 + slide * 32;
+      var slideL = -slide * W * 0.68;
+      var slideR = slide * W * 0.68;
+      var droop = kLoose * 16 + slide * 36;
+      var wave = Math.sin(slide * Math.PI * 1.4) * 16;
 
-      // 1. BANDES LATÉRALES ENTOURANT LE FAIRE-PART (x: 0..0.17 et 0.83..1.0)
-      var bandFade = Math.max(0, 1 - kLoose * 0.25 - slide * 0.85);
-      if (bandFade > 0.02) {
-        ribCtx.save();
-        ribCtx.globalAlpha *= bandFade;
-        // Bande gauche
-        ribCtx.drawImage(
-          bowImg,
-          0, 0.45 * H, 0.17 * W, 0.12 * H,
-          mapX(0) + slideL, mapY(0.45) + droop * 0.55,
-          0.17 * W * swScale, 0.12 * H * shScale
-        );
-        // Bande droite
-        ribCtx.drawImage(
-          bowImg,
-          0.83 * W, 0.45 * H, 0.17 * W, 0.12 * H,
-          mapX(0.83) + slideR, mapY(0.45) + droop * 0.55,
-          0.17 * W * swScale, 0.12 * H * shScale
-        );
-        ribCtx.restore();
-      }
+      // 1. CONTINUITÉ BANDE + EXTRÉMITÉ GAUCHE & DROITE (sans jamais créer d'angle vif ni de coupure)
+      var gap = kLoose * 14 + slide * 28;
+      var rootLX = cx - 8 - gap + slideL;
+      var rootRX = cx + 8 + gap + slideR;
+      var rootY = cy + droop;
 
-      // 2. EXTRÉMITÉ GAUCHE (tailL: x 0.06..0.485, y 0.515..0.815) — ancrée au nœud, glisse à gauche
-      ribCtx.save();
-      var tlPivotX = mapX(0.472) + slideL;
-      var tlPivotY = mapY(0.525) + droop;
-      ribCtx.translate(tlPivotX, tlPivotY);
-      ribCtx.rotate(unrollL * 0.08 + slide * 0.12);
-      ribCtx.scale(1 + unrollL * 0.06, 1 + unrollL * 0.16);
-      ribCtx.drawImage(
-        bowImg,
-        0.06 * W, 0.515 * H, 0.425 * W, 0.30 * H,
-        mapX(0.06) - mapX(0.472), mapY(0.515) - mapY(0.525),
-        0.425 * W * swScale, 0.30 * H * shScale
+      // Bande horizontale gauche (du bord gauche jusqu'au centre)
+      drawSatinRibbon(ribCtx,
+        { x: -20 + slideL, y: cy + droop * 0.5 + wave },
+        { x: W * 0.16 + slideL * 0.75, y: cy + droop * 0.7 - wave * 0.5 },
+        { x: rootLX - 55, y: rootY },
+        { x: rootLX, y: rootY },
+        64, 56, { gradPerp: true, shadowY: 6 }
       );
-      ribCtx.restore();
 
-      // 3. EXTRÉMITÉ DROITE (tailR: x 0.515..0.94, y 0.515..0.815) — tirée délicatement dès l'étape 1
-      ribCtx.save();
-      var trPivotX = mapX(0.528) + slideR;
-      var trPivotY = mapY(0.525) + droop;
-      ribCtx.translate(trPivotX, trPivotY);
-      ribCtx.rotate(-pullR * 0.10 - slide * 0.12);
-      ribCtx.scale(1 + pullR * 0.08, 1 + pullR * 0.34);
-      ribCtx.drawImage(
-        bowImg,
-        0.515 * W, 0.515 * H, 0.425 * W, 0.30 * H,
-        mapX(0.515) - mapX(0.528), mapY(0.515) - mapY(0.525),
-        0.425 * W * swScale, 0.30 * H * shScale
+      // Bande horizontale droite (du centre jusqu'au bord droit)
+      drawSatinRibbon(ribCtx,
+        { x: rootRX, y: rootY },
+        { x: rootRX + 55, y: rootY },
+        { x: W * 0.84 + slideR * 0.75, y: cy + droop * 0.7 + wave * 0.5 },
+        { x: W + 20 + slideR, y: cy + droop * 0.5 - wave },
+        56, 64, { gradPerp: true, shadowY: 6 }
       );
-      ribCtx.restore();
 
-      // 4. BOUCLE DROITE (loopR: x 0.532..0.85, y 0.42..0.57) — rétrécit progressivement en glissant dans le nœud
+      // Extrémité gauche (tailL) — souple, part de l'intérieur du nœud
+      var lExt = unrollL * 26;
+      drawSatinRibbon(ribCtx,
+        { x: rootLX + 8, y: rootY + 4 },
+        { x: rootLX - 65, y: rootY + 62 + unrollL * 14 },
+        { x: rootLX - 150 - lExt * 0.4, y: rootY + 135 + unrollL * 22 },
+        { x: rootLX - 240 - lExt, y: rootY + 215 + unrollL * 28 + slide * 34 },
+        46, 76, { pinchStart: true, notchedTip: true, startDark: true }
+      );
+
+      // Extrémité droite (tailR) — tirée délicatement dès l'étape 1, s'allonge en glissant hors du nœud
+      var rPull = pullR * 96;
+      drawSatinRibbon(ribCtx,
+        { x: rootRX - 8, y: rootY + 4 },
+        { x: rootRX + 68 + pullR * 14, y: rootY + 64 + pullR * 26 },
+        { x: rootRX + 155 + rPull * 0.45, y: rootY + 138 + rPull * 0.52 },
+        { x: rootRX + 245 + rPull, y: rootY + 218 + rPull * 0.78 + slide * 34 },
+        46, 76, { pinchStart: true, notchedTip: true, startDark: true }
+      );
+
+      // 2. BOUCLE DROITE (loopR) — rétrécit progressivement en glissant à travers le nœud (étape 2)
       if (loopR > 0.03) {
-        ribCtx.save();
-        var lrPivotX = mapX(0.532) + slideR;
-        var lrPivotY = mapY(0.50) + droop * 0.5;
-        ribCtx.translate(lrPivotX, lrPivotY);
-        ribCtx.rotate((1 - loopR) * 0.10);
-        ribCtx.scale(loopR, 0.60 + 0.40 * loopR);
-        ribCtx.globalAlpha *= Math.min(1, loopR * 1.4);
-        ribCtx.drawImage(
-          bowImg,
-          0.532 * W, 0.42 * H, 0.318 * W, 0.15 * H,
-          0, mapY(0.42) - mapY(0.50),
-          0.318 * W * swScale, 0.15 * H * shScale
+        var rSpan = 225 * loopR;
+        var rArch = 48 * (0.42 + 0.58 * loopR);
+        var rTipY = cy + 4 + (1 - loopR) * 14 + droop * 0.5;
+        drawSatinRibbon(ribCtx,
+          { x: cx + 10, y: cy - 4 + droop * 0.4 },
+          { x: cx + rSpan * 0.44, y: cy - rArch },
+          { x: cx + rSpan * 0.92, y: cy - rArch * 0.76 },
+          { x: cx + rSpan, y: rTipY },
+          36, 70 * (0.55 + 0.45 * loopR),
+          { dark: "#c6b398", mid: "#e4d7c3", light: "#f2eadb", startDark: true, endDark: true, shadowY: 5 }
         );
-        ribCtx.restore();
+        drawSatinRibbon(ribCtx,
+          { x: cx + rSpan, y: rTipY },
+          { x: cx + rSpan * 0.88, y: rTipY + 20 * loopR },
+          { x: cx + rSpan * 0.42, y: cy + 16 + droop * 0.4 },
+          { x: cx + 8, y: cy + 6 + droop * 0.4 },
+          70 * (0.55 + 0.45 * loopR), 34,
+          { startDark: false, endDark: true, shadowY: 7 }
+        );
       }
 
-      // 5. BOUCLE GAUCHE (loopL: x 0.15..0.468, y 0.42..0.57) — s'aplatit et se déroule en bande de satin
+      // 3. BOUCLE GAUCHE (loopL) — s'aplatit progressivement pour redevenir une bande de satin (étape 4)
       if (loopL > 0.02) {
-        ribCtx.save();
-        var llPivotX = mapX(0.468) + slideL;
-        var llPivotY = mapY(0.50) + droop * 0.5;
-        ribCtx.translate(llPivotX, llPivotY);
-        ribCtx.rotate(-unrollL * 0.08);
-        ribCtx.scale(0.32 + 0.68 * loopL, 1 - unrollL * 0.58);
-        ribCtx.globalAlpha *= Math.min(1, loopL * 1.3);
-        ribCtx.drawImage(
-          bowImg,
-          0.15 * W, 0.42 * H, 0.318 * W, 0.15 * H,
-          mapX(0.15) - mapX(0.468), mapY(0.42) - mapY(0.50),
-          0.318 * W * swScale, 0.15 * H * shScale
+        var lSpan = 225 * (0.35 + 0.65 * loopL) + unrollL * 32;
+        var lArch = 48 * Math.pow(1 - unrollL, 1.35);
+        var lStart = rootLX + 4;
+        var lTipX = lStart - lSpan;
+        var lTipY = cy + 4 + unrollL * 14 + droop * 0.5;
+        if (lArch > 3) {
+          drawSatinRibbon(ribCtx,
+            { x: lStart, y: cy - 4 + droop * 0.4 },
+            { x: lStart - lSpan * 0.44, y: cy - lArch },
+            { x: lStart - lSpan * 0.92, y: cy - lArch * 0.76 },
+            { x: lTipX, y: lTipY },
+            36, 70 * (0.65 + 0.35 * loopL),
+            { dark: "#c6b398", mid: "#e4d7c3", light: "#f2eadb", startDark: true, endDark: true, shadowY: 5 }
+          );
+        }
+        drawSatinRibbon(ribCtx,
+          { x: lTipX, y: lTipY },
+          { x: lStart - lSpan * 0.65, y: lTipY + 12 * (1 - unrollL) },
+          { x: lStart - lSpan * 0.30, y: cy + 14 * (1 - unrollL) + droop * 0.65 },
+          { x: lStart, y: rootY },
+          64 * (0.72 + 0.28 * loopL), 48,
+          { startDark: false, endDark: true, shadowY: 7 }
         );
-        ribCtx.restore();
       }
 
-      // 6. CENTRE DU NŒUD (knot: x 0.445..0.555, y 0.465..0.558) — se desserre naturellement
+      // 4. CENTRE DU NŒUD (knot) — se desserre naturellement (s'élargit et s'aplatit) à l'étape 3
       var knotAlpha = Math.max(0, 1 - kLoose * 1.12);
       if (knotAlpha > 0.02) {
         ribCtx.save();
         ribCtx.globalAlpha *= knotAlpha;
-        var sxk = 0.445 * W, syk = 0.465 * H, swk = 0.11 * W, shk = 0.093 * H;
-        var kw = swk * swScale * (1 + kLoose * 0.42);
-        var kh = shk * shScale * (1 - kLoose * 0.52);
-        var dxk = mapX(0.50) - kw * 0.5;
-        var dyk = mapY(0.5115) - kh * 0.5 + droop * 0.45;
-        ribCtx.drawImage(bowImg, sxk, syk, swk, shk, dxk, dyk, kw, kh);
+        var kw = 30 + kLoose * 22;
+        var kh = 28 - kLoose * 11;
+        var ky = cy + droop * 0.45;
+        ribCtx.shadowColor = "rgba(92, 70, 52, 0.28)";
+        ribCtx.shadowBlur = 14;
+        ribCtx.shadowOffsetX = 2;
+        ribCtx.shadowOffsetY = 7;
+
+        var kGrad = ribCtx.createLinearGradient(cx - kw, ky - kh, cx + kw, ky + kh);
+        kGrad.addColorStop(0, "#d4c4ac");
+        kGrad.addColorStop(0.32, "#fcf8f0");
+        kGrad.addColorStop(0.55, "#ebe0cf");
+        kGrad.addColorStop(0.78, "#f9f3e8");
+        kGrad.addColorStop(1, "#cab79d");
+        ribCtx.beginPath();
+        ribCtx.roundRect(cx - kw, ky - kh, kw * 2, kh * 2, 18);
+        ribCtx.fillStyle = kGrad;
+        ribCtx.fill();
+
+        ribCtx.shadowColor = "transparent";
+        ribCtx.strokeStyle = "rgba(164, 140, 112, 0.38)";
+        ribCtx.lineWidth = 1.6;
+        ribCtx.beginPath();
+        ribCtx.moveTo(cx - kw * 0.30, ky - kh * 0.85);
+        ribCtx.quadraticCurveTo(cx - kw * 0.16, ky, cx - kw * 0.26, ky + kh * 0.85);
+        ribCtx.moveTo(cx + kw * 0.26, ky - kh * 0.85);
+        ribCtx.quadraticCurveTo(cx + kw * 0.14, ky, cx + kw * 0.24, ky + kh * 0.85);
+        ribCtx.stroke();
+
+        ribCtx.strokeStyle = "rgba(255, 253, 249, 0.72)";
+        ribCtx.lineWidth = 1.4;
+        ribCtx.beginPath();
+        ribCtx.roundRect(cx - kw, ky - kh, kw * 2, kh * 2, 18);
+        ribCtx.stroke();
         ribCtx.restore();
       }
 
@@ -491,8 +633,7 @@
       if (!window.gsap) return;
       gsap.set([flapTop, flapBottom, flapLeft, flapRight], { clearProps: "all" });
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 1 });
-      gsap.set(ribFull, { clearProps: "all" });
-      if (ribCanvas) gsap.set(ribCanvas, { opacity: 0 });
+      if (ribCanvas) gsap.set(ribCanvas, { opacity: 1 });
       ribState.pullR = 0;
       ribState.loopR = 1;
       ribState.knotLoose = 0;
@@ -513,7 +654,7 @@
     if (window.gsap) {
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
       gsap.set(innerWrap, { yPercent: 0, scale: 1 });
-      if (ribCanvas) gsap.set(ribCanvas, { opacity: 0 });
+      if (ribCanvas) gsap.set(ribCanvas, { opacity: 1 });
     }
     renderRibbonFrame();
 
@@ -598,26 +739,14 @@
           ease: "sine.out"
         }, 4.46)
 
-        // 3. Dénouement physique complet du ruban de satin (6 étapes continues à 60fps sur Canvas)
-        // Transition fluide de la photo vers le ruban de satin déformable
-        .to(ribCanvas, {
-          opacity: 1,
-          duration: 0.24,
-          ease: "sine.inOut"
-        }, 2.38)
-        .to(ribFull, {
-          opacity: 0,
-          duration: 0.24,
-          ease: "sine.inOut"
-        }, 2.40)
-
+        // 3. Dénouement physique continu du nœud de satin (un seul nœud dès le départ, zéro coupure ni substitution)
         // Étape 1 : l'extrémité droite du ruban est délicatement tirée vers le bas
         .to(ribState, {
           pullR: 1,
           duration: 0.72,
           ease: "power1.inOut",
           onUpdate: renderRibbonFrame
-        }, 2.58)
+        }, 2.46)
 
         // Étape 2 : la boucle droite rétrécit progressivement tandis que le ruban glisse à travers le nœud
         .to(ribState, {

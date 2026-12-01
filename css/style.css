@@ -269,18 +269,13 @@ body.is-locked {
 }
 
 /* Découpe anatomique exacte sur silk_bow_only.png (fond 100% transparent hors du ruban) */
-.rib-piece--full {
-  inset: 0;
-  background-image: url("../assets/img/silk_wrap.jpg");
-}
-
 .ribbon-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0;
+  opacity: 1;
   will-change: opacity;
 }
 
