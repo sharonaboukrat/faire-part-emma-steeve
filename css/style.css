@@ -160,12 +160,14 @@ body.is-locked {
   visibility: hidden;
 }
 
-/* Fond intérieur de l'enveloppe (masque le faire-part tant que la carte sort de la pochette) */
+/* Fond intérieur de l'enveloppe (papier ginkgo ivoire perlé cohérent, jamais de fond plat vide) */
 .env-interior {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 35%, #ede4d8 0%, #e4d9ca 58%, #d8cbb9 100%);
+  background-color: #f6f1ea;
+  background-image: url("../assets/img/ginkgo_hero_bg.jpg");
+  background-size: 108% 110%;
+  background-position: center top;
   opacity: 1;
   pointer-events: none;
   z-index: 4;
