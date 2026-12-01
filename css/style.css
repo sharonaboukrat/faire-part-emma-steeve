@@ -989,14 +989,14 @@ body.is-locked {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 30%;
-  max-width: 126px;
+  width: 19%;
+  max-width: 82px;
   background-image: url("../assets/img/drapery.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.48;
+  opacity: 0.78;
 }
 .day-drape--left {
   left: -4px;
