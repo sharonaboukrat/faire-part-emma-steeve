@@ -160,15 +160,15 @@ body.is-locked {
   visibility: hidden;
 }
 
-/* Ombre intérieure douce sous le rabat supérieur (laisse transparaître le ruban d'organza et le faire-part dès l'ouverture) */
+/* Fond intérieur de l'enveloppe (masque le faire-part tant que la carte sort de la pochette) */
 .env-interior {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 34%, rgba(92, 76, 68, 0.34) 0%, rgba(92, 76, 68, 0.16) 52%, transparent 82%);
-  opacity: 0;
+    radial-gradient(ellipse at 50% 35%, #ede4d8 0%, #e4d9ca 58%, #d8cbb9 100%);
+  opacity: 1;
   pointer-events: none;
-  z-index: 14;
+  z-index: 4;
   will-change: opacity;
 }
 

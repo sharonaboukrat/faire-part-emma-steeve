@@ -653,17 +653,17 @@
       ribState.alpha = 1;
       renderRibbonFrame();
       gsap.set([silkLeft, silkRight, foldTL, foldTR, foldBL, foldBR], { clearProps: "all" });
-      gsap.set(envInterior, { opacity: 0 });
-      gsap.set(innerWrap, { scale: 0.98, opacity: 1 });
+      gsap.set(envInterior, { opacity: 1 });
+      gsap.set(innerWrap, { yPercent: 4, scale: 0.93, opacity: 1 });
       gsap.set(diamondHole, { opacity: 0 });
       gsap.set(heroContent, { opacity: 0, y: 10 });
       if (hint) gsap.set(hint, { opacity: 0.92 });
     }
 
-    // Position initiale propre pour GSAP sur le cachet et pré-rendu du ruban
+    // Position initiale propre pour GSAP sur le cachet et carte glissée dans l'enveloppe
     if (window.gsap) {
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
-      gsap.set(innerWrap, { scale: 0.98 });
+      gsap.set(innerWrap, { yPercent: 4, scale: 0.93 });
       if (ribCanvas) gsap.set(ribCanvas, { opacity: 0 });
     }
     renderRibbonFrame();
@@ -697,9 +697,9 @@
       });
 
       // 1. Pression délicate sur le cachet de cire E & S :
-      //    il se détache proprement au centre sans partir vers le haut ni rester collé
+      //    il se détache proprement au centre sans partir vers le haut
       openTimeline
-        .to(hint, { opacity: 0, duration: 0.28, ease: "sine.out" }, 0)
+        .to(hint, { opacity: 0, duration: 0.25, ease: "sine.out" }, 0)
         .to(sealBtn, {
           scale: 0.94,
           duration: 0.16,
@@ -708,62 +708,46 @@
         .to(sealBtn, {
           scale: 1.07,
           opacity: 0,
-          duration: 0.55,
+          duration: 0.45,
           ease: "power2.out",
           onStart: function () { sealBtn.classList.add("is-lifting"); }
         }, 0.16)
 
-        // 2. Ouverture naturelle et humaine des 4 rabats (rythme posé, légèrement asymétrique, un geste après l'autre)
-        .to(envInterior, {
-          opacity: 1,
-          duration: 0.45,
-          ease: "sine.out"
-        }, 0.32)
-        // D'abord le rabat supérieur se soulève doucement avec une légère inclinaison naturelle de la main
+        // 2. Ouverture réaliste d'une vraie enveloppe :
+        //    SEUL le rabat supérieur s'ouvre vers le haut ; les 3 autres parties restent fixes et ensemble
         .to(flapTop, {
-          yPercent: -66,
-          scaleY: 0.70,
-          rotation: -1.4,
+          rotateX: 112,
+          yPercent: -14,
           opacity: 0,
-          duration: 1.45,
+          duration: 1.35,
           ease: "power2.inOut"
-        }, 0.42)
-        // Puis le rabat droit puis le rabat gauche s'ouvrent l'un après l'autre
-        .to(flapRight, {
-          xPercent: 80,
-          scaleX: 0.76,
-          rotation: 2.2,
+        }, 0.36)
+
+        // L'invitation glisse ensuite vers le haut comme si elle sortait réellement de l'intérieur de l'enveloppe,
+        // pendant que la pochette fixe (bas + gauche + droite) descend doucement hors du cadre
+        .to(innerWrap, {
+          yPercent: -6,
+          scale: 0.96,
+          duration: 1.0,
+          ease: "power2.out"
+        }, 0.95)
+        .to([flapBottom, flapLeft, flapRight], {
+          yPercent: 105,
           opacity: 0,
-          duration: 1.38,
+          duration: 1.05,
           ease: "power2.inOut"
-        }, 0.88)
-        .to(flapLeft, {
-          xPercent: -80,
-          scaleX: 0.76,
-          rotation: -2.4,
-          opacity: 0,
-          duration: 1.38,
+        }, 1.52)
+        .to(innerWrap, {
+          yPercent: 0,
+          scale: 1,
+          duration: 0.85,
           ease: "power2.inOut"
-        }, 1.06)
-        // Enfin le rabat inférieur s'abaisse en douceur pour laisser admirer le nœud sur la soie
-        .to(flapBottom, {
-          yPercent: 68,
-          scaleY: 0.74,
-          rotation: 0.9,
-          opacity: 0,
-          duration: 1.32,
-          ease: "power2.inOut"
-        }, 1.22)
+        }, 1.65)
         .to(envInterior, {
           opacity: 0,
-          duration: 0.75,
-          ease: "power1.inOut"
-        }, 1.55)
-        .to(innerWrap, {
-          scale: 1,
-          duration: 1.2,
-          ease: "power2.out"
-        }, 1.15)
+          duration: 0.35,
+          ease: "sine.out"
+        }, 4.46)
 
         // 3. Dénouement physique complet du ruban de satin (6 étapes continues à 60fps sur Canvas)
         // Transition fluide de la photo vers le ruban de satin déformable
