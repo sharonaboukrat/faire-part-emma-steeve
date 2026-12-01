@@ -55,6 +55,7 @@
     var mLoc = CFG.mairieLocation || {};
     setText("mairieTitle", mLoc.title);
     setText("mairieName", mLoc.name);
+    setText("mairieTime", mLoc.time || "");
     setText("mairieAddress", mLoc.address);
     setText("mairieDesc", mLoc.description);
     var btnMairie = document.getElementById("btnDirectionsMairie");
@@ -67,6 +68,7 @@
     var loc = CFG.location || {};
     setText("locTitle", loc.title);
     setText("locName", loc.name);
+    setText("locTime", loc.time || "");
     setText("locAddress", loc.address);
     setText("locDesc", loc.description);
     var btnChateau = document.getElementById("btnDirectionsChateau");
@@ -453,129 +455,121 @@
           ease: "power2.out"
         }, 1.15)
 
-        // 3. Dénouement réaliste du nœud : on tire sur les fils du nœud, les boucles glissent dans le nœud puis se défont
+        // 3. Dénouement réaliste : on tire sur les fils du nœud, chaque boucle rentre dans le nœud puis le nœud se défait
         .to(ribFull, {
           opacity: 0,
-          duration: 0.22,
+          duration: 0.18,
           ease: "sine.inOut"
-        }, 2.48)
-        // Pan droit tiré vers le bas/droite (ancré au nœud, s'allonge et pivote) + boucle droite qui rentre dans le nœud
+        }, 2.46)
+        // Pan droit tiré vers le bas/droite (ancré au nœud, s'allonge nettement) pendant que la boucle droite rentre dans le nœud
         .to(ribTailR, {
-          scaleX: 1.08,
-          scaleY: 1.24,
-          rotation: -10,
-          duration: 0.62,
-          ease: "power1.inOut"
-        }, 2.62)
-        .to(ribTailR, {
-          x: 28,
-          y: 26,
-          scaleY: 1.32,
-          rotation: -14,
-          opacity: 0,
-          duration: 0.44,
-          ease: "power1.in"
-        }, 3.24)
-        .to(ribLoopR, {
-          scaleX: 0.42,
-          scaleY: 0.72,
-          rotation: 8,
-          duration: 0.60,
-          ease: "power1.inOut"
-        }, 2.65)
-        .to(ribLoopR, {
-          scaleX: 0.12,
-          scaleY: 0.42,
-          opacity: 0,
-          duration: 0.34,
-          ease: "power1.in"
-        }, 3.22)
-
-        // Pan gauche tiré dans la foulée + boucle gauche qui rentre dans le nœud
-        .to(ribTailL, {
-          scaleX: 1.08,
-          scaleY: 1.24,
-          rotation: 10,
-          duration: 0.62,
-          ease: "power1.inOut"
-        }, 2.80)
-        .to(ribTailL, {
-          x: -28,
-          y: 26,
-          scaleY: 1.32,
-          rotation: 14,
-          opacity: 0,
-          duration: 0.44,
-          ease: "power1.in"
-        }, 3.42)
-        .to(ribLoopL, {
-          scaleX: 0.42,
-          scaleY: 0.72,
+          scaleX: 1.04,
+          scaleY: 1.38,
           rotation: -8,
-          duration: 0.60,
+          duration: 0.68,
           ease: "power1.inOut"
-        }, 2.83)
-        .to(ribLoopL, {
-          scaleX: 0.12,
-          scaleY: 0.42,
+        }, 2.58)
+        .to(ribTailR, {
+          x: 34,
+          y: 42,
+          scaleY: 1.44,
+          rotation: -12,
           opacity: 0,
-          duration: 0.34,
+          duration: 0.42,
           ease: "power1.in"
-        }, 3.40)
+        }, 3.26)
+        .to(ribLoopR, {
+          scaleX: 0.10,
+          scaleY: 0.56,
+          rotation: 6,
+          duration: 0.68,
+          ease: "power1.inOut"
+        }, 2.58)
+        .to(ribLoopR, {
+          opacity: 0,
+          duration: 0.18,
+          ease: "sine.out"
+        }, 3.16)
 
-        // Le nœud central se relâche et s'aplatit au moment où les deux boucles achèvent de glisser
+        // Pan gauche tiré dans la foulée pendant que la boucle gauche rentre dans le nœud
+        .to(ribTailL, {
+          scaleX: 1.04,
+          scaleY: 1.38,
+          rotation: 8,
+          duration: 0.68,
+          ease: "power1.inOut"
+        }, 2.86)
+        .to(ribTailL, {
+          x: -34,
+          y: 42,
+          scaleY: 1.44,
+          rotation: 12,
+          opacity: 0,
+          duration: 0.42,
+          ease: "power1.in"
+        }, 3.54)
+        .to(ribLoopL, {
+          scaleX: 0.10,
+          scaleY: 0.56,
+          rotation: -6,
+          duration: 0.68,
+          ease: "power1.inOut"
+        }, 2.86)
+        .to(ribLoopL, {
+          opacity: 0,
+          duration: 0.18,
+          ease: "sine.out"
+        }, 3.44)
+
+        // Le nœud central se relâche et s'aplatit une fois les deux boucles sorties
         .to(ribKnot, {
-          scaleX: 1.18,
-          scaleY: 0.48,
-          y: 6,
+          scaleX: 1.45,
+          scaleY: 0.25,
+          y: 4,
           opacity: 0,
-          duration: 0.48,
+          duration: 0.42,
           ease: "sine.inOut"
-        }, 3.36)
+        }, 3.46)
 
-        // Puis les deux rubans latéraux glissent doucement hors du voile de soie
-        .to(ribBandL, {
-          x: -210,
-          y: 16,
-          rotation: -4,
-          opacity: 0,
-          duration: 0.85,
-          ease: "sine.inOut"
-        }, 3.55)
+        // Les rubans latéraux se détendent en douceur sans laisser de coupure pendant que les boucles rentrent dans le nœud
         .to(ribBandR, {
-          x: 210,
-          y: 16,
-          rotation: 4,
           opacity: 0,
-          duration: 0.85,
+          y: 8,
+          duration: 0.45,
           ease: "sine.inOut"
-        }, 3.55)
+        }, 2.60)
+        .to(ribBandL, {
+          opacity: 0,
+          y: 8,
+          duration: 0.45,
+          ease: "sine.inOut"
+        }, 2.86)
 
-        // 4. Les deux pans du voile d'organza de soie s'écartent avec souplesse pour dévoiler le faire-part
+        // 4. Les deux pans du voile d'organza de soie s'écartent avec souplesse pour dévoiler la carte ginkgo
         .to(foldTL, {
           xPercent: -95,
           rotateY: 16,
           scaleX: 0.86,
           opacity: 0,
-          duration: 1.35,
+          duration: 1.32,
           ease: "sine.inOut"
-        }, 4.05)
+        }, 4.02)
         .to(foldTR, {
           xPercent: 95,
           rotateY: -16,
           scaleX: 0.86,
           opacity: 0,
-          duration: 1.35,
+          duration: 1.32,
           ease: "sine.inOut"
-        }, 4.05)
+        }, 4.02)
 
-        // 5. Apparition délicate d'Emma & Steeve au cœur du cartouche
+        // 5. Apparition délicate d'Emma & Steeve au cœur du médaillon ginkgo
         .to(heroContent, {
           opacity: 1,
           y: 0,
           duration: 0.95,
           ease: "power2.out"
-        }, 4.25);
+        }, 4.22);
     }
 
     sealBtn.addEventListener("click", triggerOpen);

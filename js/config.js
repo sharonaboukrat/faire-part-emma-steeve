@@ -49,6 +49,7 @@ window.INVITATION = {
   mairieLocation: {
     title: "Cérémonie Civile",
     name: "Mairie d’Antibes",
+    time: "À 11h00",
     address: "Cours Masséna, 06600 Antibes",
     description: "Nous nous unirons civilement à la Mairie d’Antibes avant de vous retrouver en Provence pour la suite des festivités.",
     buttonLabel: "Adresse",
@@ -58,6 +59,7 @@ window.INVITATION = {
   location: {
     title: "Lieu de Réception",
     name: "Château de Nans",
+    time: "À 17h00",
     address: "Route de Sainte-Baume, 83860 Nans-les-Pins, Provence",
     description: "Au pied du massif de la Sainte-Baume, le Château de Nans nous accueillera au cœur de son domaine pour la cérémonie, le cocktail, le dîner et la soirée.",
     buttonLabel: "Adresse",

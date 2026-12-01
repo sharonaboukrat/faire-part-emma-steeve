@@ -186,8 +186,8 @@ body.is-locked {
   inset: 0;
   background-color: var(--paper-light);
   background-image: url("../assets/img/silk_wrap_nobow.jpg");
-  background-size: cover;
-  background-position: center;
+  background-size: 108% 110%;
+  background-position: center top;
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
@@ -259,8 +259,8 @@ body.is-locked {
   position: absolute;
   inset: 0;
   background-image: url("../assets/img/silk_bow_only.png");
-  background-size: cover;
-  background-position: center;
+  background-size: 108% 110%;
+  background-position: center top;
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
@@ -272,32 +272,32 @@ body.is-locked {
   background-image: url("../assets/img/silk_wrap.jpg");
 }
 .rib-piece--band-l {
-  clip-path: polygon(0 41%, 20% 43%, 18% 59%, 0 60%);
-  transform-origin: 0% 51%;
+  clip-path: polygon(0 46%, 16.5% 46%, 16.5% 56.5%, 0 56.5%);
+  transform-origin: 0% 51.5%;
 }
 .rib-piece--band-r {
-  clip-path: polygon(80% 43%, 100% 41%, 100% 60%, 82% 59%);
-  transform-origin: 100% 51%;
+  clip-path: polygon(83.5% 46%, 100% 46%, 100% 56.5%, 83.5% 56.5%);
+  transform-origin: 100% 51.5%;
 }
 .rib-piece--loop-l {
-  clip-path: polygon(15% 40%, 47% 47%, 47% 55%, 15% 56%);
-  transform-origin: 47% 51%;
+  clip-path: polygon(15% 43.5%, 46.8% 47%, 46.8% 55.5%, 15% 56%);
+  transform-origin: 46.8% 51.5%;
 }
 .rib-piece--loop-r {
-  clip-path: polygon(53% 47%, 86% 40%, 86% 56%, 53% 55%);
-  transform-origin: 53% 51%;
+  clip-path: polygon(53.2% 47%, 85% 43.5%, 85% 56%, 53.2% 55.5%);
+  transform-origin: 53.2% 51.5%;
 }
 .rib-piece--tail-l {
-  clip-path: polygon(41% 52%, 49% 53%, 28% 79%, 0% 80%, 0% 70%, 28% 55%);
-  transform-origin: 47% 52%;
+  clip-path: polygon(43% 52.5%, 48.5% 53%, 13% 81%, 7% 68%);
+  transform-origin: 46.5% 52.5%;
 }
 .rib-piece--tail-r {
-  clip-path: polygon(51% 53%, 59% 52%, 73% 55%, 100% 70%, 100% 82%, 72% 79%);
-  transform-origin: 53% 52%;
+  clip-path: polygon(51.5% 53%, 57% 52.5%, 94% 68%, 92% 81%);
+  transform-origin: 53.5% 52.5%;
 }
 .rib-piece--knot {
-  clip-path: ellipse(6.2% 4.4% at 50% 51%);
-  transform-origin: 50% 51%;
+  clip-path: ellipse(5.4% 4.0% at 50% 51.5%);
+  transform-origin: 50% 51.5%;
 }
 
 /* ==========================================================================
@@ -549,17 +549,21 @@ body.is-locked {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 45%, #f8f5f0 0%, #efeae2 65%, #e5dfd6 100%);
+  background-color: #f6f1ea;
+  background-image:
+    radial-gradient(ellipse at 50% 48%, rgba(252, 249, 244, 0.72) 0%, rgba(252, 249, 244, 0.25) 48%, transparent 78%),
+    url("../assets/img/ginkgo_hero_bg.jpg");
+  background-size: cover, 108% 110%;
+  background-position: center, center top;
   overflow: hidden;
 }
 
 .hero-cartouche {
   position: relative;
   width: 100%;
-  max-width: 316px;
-  min-height: 520px;
-  padding: 108px 36px 108px;
+  max-width: 294px;
+  min-height: 410px;
+  padding: 62px 30px 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -567,21 +571,24 @@ body.is-locked {
   z-index: 3;
 }
 
-.hero-cartouche__svg {
+.hero-cartouche__frame {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  border-radius: 148px 148px 148px 148px / 74px 74px 74px 74px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(253, 250, 245, 0.84) 0%, rgba(250, 245, 238, 0.56) 72%, rgba(246, 239, 230, 0.22) 100%);
+  border: 1px solid rgba(154, 118, 110, 0.34);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 253, 250, 0.45),
+    inset 0 0 0 7px rgba(176, 152, 140, 0.24),
+    0 18px 42px rgba(96, 76, 66, 0.08);
   pointer-events: none;
-  overflow: visible;
 }
 
-/* Le texte n'occupe que le cœur du cartouche (~45% de la hauteur),
-   laissant une grande respiration en haut et en bas comme à 12.4s */
+/* Le texte n'occupe que le cœur du médaillon ginkgo */
 .hero-content {
   position: relative;
   z-index: 4;
-  max-width: 215px;
+  max-width: 220px;
   margin: 0 auto;
   opacity: 0;
   transform: translateY(8px);
@@ -598,49 +605,49 @@ body.is-locked {
 
 .hero-name {
   font-family: var(--font-script);
-  font-size: 46px;
+  font-size: 48px;
   line-height: 1.02;
   letter-spacing: 0.01em;
-  color: var(--ink);
+  color: #362d29;
 }
 
 .hero-amp {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.25;
   margin: 3px 0 1px;
-  color: var(--ink-soft);
+  color: #936a62;
 }
 
 .hero-invite {
-  margin: 14px auto 14px;
-  max-width: 195px;
+  margin: 15px auto 14px;
+  max-width: 196px;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 13.5px;
   line-height: 1.48;
   letter-spacing: 0.02em;
-  color: var(--ink-soft);
+  color: #5c4e48;
 }
 
 .hero-date {
   margin: 2px 0 14px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 12.5px;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #8b625a;
 }
 
 .hero-venue {
   margin: 0 0 3px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 16.5px;
   letter-spacing: 0.04em;
-  color: var(--ink);
+  color: #362d29;
 }
 
 .hero-place {
@@ -649,7 +656,7 @@ body.is-locked {
   font-size: 9.8px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: #7c6d66;
 }
 
 /* ==========================================================================
@@ -874,12 +881,22 @@ body.is-locked {
 }
 
 .location-venue-script {
-  margin: 4px 0 8px;
+  margin: 4px 0 6px;
   font-family: var(--font-pinyon);
   font-weight: 400;
   font-size: 33px;
   line-height: 1.15;
   color: var(--ink);
+}
+
+.location-time {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8f6760;
 }
 
 .location-address {
