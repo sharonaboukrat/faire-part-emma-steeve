@@ -659,39 +659,40 @@
       };
     }
 
-    // Brosse de grattage réaliste (rayon modéré de 22px avec bords texturés,
-    // pour que l'invité gratte véritablement la zone qu'il touche sans auto-complétion précoce)
+    // Brosse de grattage équilibrée (juste milieu : 3 à 4 passages fluides suffisent
+    // sans s'effacer au premier effleurement ni devenir fastidieux)
     function scratchAt(pt) {
       if (isCleared) return;
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = 36;
+      ctx.lineWidth = 60;
       ctx.beginPath();
       if (lastPt) {
         ctx.moveTo(lastPt.x, lastPt.y);
         ctx.lineTo(pt.x, pt.y);
       } else {
-        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 30, 0, Math.PI * 2);
       }
       ctx.stroke();
       ctx.restore();
 
       lastPt = pt;
       strokeCount++;
-      if (strokeCount === 6 && hint) {
+      if (strokeCount === 4 && hint) {
         hint.classList.add("is-hidden");
       }
-      // On ne vérifie l'effacement complet qu'après un vrai grattage prolongé (> 82% de l'ovale)
-      if (strokeCount > 45 && strokeCount % 16 === 0) {
+      // Vérification régulière après quelques mouvements de grattage
+      if (strokeCount > 14 && strokeCount % 8 === 0) {
         checkCleared();
       }
     }
 
     function checkCleared() {
-      var rx = W * 0.36;
-      var ry = H * 0.36;
+      if (isCleared) return;
+      var rx = W * 0.34;
+      var ry = H * 0.34;
       var cx = W * 0.5;
       var cy = H * 0.5;
       var data = ctx.getImageData(0, 0, W, H).data;
@@ -708,10 +709,11 @@
           }
         }
       }
-      // Seulement quand 82% de l'intérieur de l'ovale a réellement été gratté par l'invité
-      if (total > 0 && clear / total > 0.82) {
+      // Juste milieu : dès que 50% du cœur de l'ovale est gratté, le voile restant se dissipe en douceur
+      if (total > 0 && clear / total > 0.50) {
         isCleared = true;
         canvas.classList.add("is-cleared");
+        if (hint) hint.classList.add("is-hidden");
       }
     }
 
@@ -728,6 +730,9 @@
       scratchAt(getPos(e));
     });
     window.addEventListener("pointerup", function () {
+      if (isDrawing && !isCleared && strokeCount > 10) {
+        checkCleared();
+      }
       isDrawing = false;
       lastPt = null;
     });
