@@ -10,8 +10,7 @@
   <title>Emma &amp; Steeve — 20.08.2027</title>
 
   <!-- Préchargement des matières nécessaires à l'animation d'ouverture -->
-  <link rel="preload" as="image" href="assets/img/ginkgo_a.jpg">
-  <link rel="preload" as="image" href="assets/img/ginkgo_b.jpg">
+  <link rel="preload" as="image" href="assets/img/ginkgo_env.jpg">
   <link rel="preload" as="image" href="assets/img/seal.png">
   <link rel="preload" as="image" href="assets/img/silk_wrap.jpg">
   <link rel="preload" as="image" href="assets/img/silk_wrap_nobow.jpg">
@@ -159,7 +158,7 @@
           </div>
         </div>
 
-        <!-- Couche supérieure : les 4 rabats de l'enveloppe en papier blanc ivoire gaufré + cachet de cire -->
+        <!-- Couche supérieure : les 4 rabats de l'enveloppe ginkgo ivoire perlé + cachet de cire central indépendant -->
         <div class="envelope-layer" id="envelopeLayer">
           <div class="env-flap env-flap--left" id="flapLeft">
             <div class="env-flap__surface"></div>
@@ -172,16 +171,16 @@
           </div>
           <div class="env-flap env-flap--top" id="flapTop">
             <div class="env-flap__surface"></div>
-            <!-- Ombre portée de la pointe du rabat sur l'enveloppe -->
             <div class="env-flap__shadow" id="flapTopShadow"></div>
-            <!-- Cachet de cire interactif E & S fixé directement sur la pointe du rabat supérieur -->
-            <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Toucher le cachet de cire pour ouvrir le faire-part">
-              <img class="wax-seal-btn__img" src="assets/img/seal.png" alt="">
-              <svg class="wax-seal-btn__monogram" viewBox="0 0 120 150" aria-hidden="true">
-                <use href="#monogram-es"/>
-              </svg>
-            </button>
           </div>
+
+          <!-- Cachet de cire interactif E & S indépendant des rabats (se détache proprement au centre) -->
+          <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Toucher le cachet de cire pour ouvrir le faire-part">
+            <img class="wax-seal-btn__img" src="assets/img/seal.png" alt="">
+            <svg class="wax-seal-btn__monogram" viewBox="0 0 120 150" aria-hidden="true">
+              <use href="#monogram-es"/>
+            </svg>
+          </button>
 
           <span class="touch-hint" id="touchHint">Toucher pour ouvrir</span>
         </div>
