@@ -1552,16 +1552,17 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   SECTION 9 — FIN DU FAIRE-PART (Monogramme E & S + refermer l'invitation)
+   SECTION 9 — FIN DU FAIRE-PART (Dégradé ivoire perlé & champagne rosé dans la DA de l'enveloppe)
    ========================================================================== */
 .closing-section {
   position: relative;
-  padding: 64px 28px 82px;
+  padding: 68px 28px 86px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 45%, #faf8f4 0%, #ede8df 75%, #e3ddd3 100%);
+    radial-gradient(ellipse at 50% 34%, rgba(255, 253, 249, 0.92) 0%, rgba(250, 244, 236, 0.55) 48%, transparent 80%),
+    linear-gradient(180deg, #e7d5cf 0%, #f1e6de 28%, #f8f2ea 64%, #efe4d9 100%);
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 .closing-inner {
