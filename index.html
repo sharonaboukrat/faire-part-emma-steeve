@@ -145,16 +145,10 @@
             <div class="silk-half silk-half--right" id="silkRight"></div>
           </div>
 
-          <!-- Dénouement photographique des boucles, du nœud et des pans sur la photo silk_wrap.jpg -->
+          <!-- Dénouement physique du ruban de satin (tracés Bézier + plis & reflets animés à 60fps) -->
           <div class="ribbon-layer" id="ribbonLayer">
-            <div class="rib-piece rib-piece--full"   id="ribFull"></div>
-            <div class="rib-piece rib-piece--band-l" id="ribBandL"></div>
-            <div class="rib-piece rib-piece--band-r" id="ribBandR"></div>
-            <div class="rib-piece rib-piece--tail-l" id="ribTailL"></div>
-            <div class="rib-piece rib-piece--tail-r" id="ribTailR"></div>
-            <div class="rib-piece rib-piece--loop-l" id="ribLoopL"></div>
-            <div class="rib-piece rib-piece--loop-r" id="ribLoopR"></div>
-            <div class="rib-piece rib-piece--knot"   id="ribKnot"></div>
+            <div class="rib-piece rib-piece--full" id="ribFull"></div>
+            <canvas class="ribbon-canvas" id="ribbonCanvas" width="720" height="1280" aria-hidden="true"></canvas>
           </div>
         </div>
 

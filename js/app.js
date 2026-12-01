@@ -301,13 +301,8 @@
     var envInterior = document.getElementById("envInterior");
     var innerWrap = document.getElementById("innerWrap");
     var ribFull = document.getElementById("ribFull");
-    var ribLoopL = document.getElementById("ribLoopL");
-    var ribLoopR = document.getElementById("ribLoopR");
-    var ribTailL = document.getElementById("ribTailL");
-    var ribTailR = document.getElementById("ribTailR");
-    var ribKnot = document.getElementById("ribKnot");
-    var ribBandL = document.getElementById("ribBandL");
-    var ribBandR = document.getElementById("ribBandR");
+    var ribCanvas = document.getElementById("ribbonCanvas");
+    var ribCtx = ribCanvas ? ribCanvas.getContext("2d") : null;
     var silkLeft = document.getElementById("silkLeft");
     var silkRight = document.getElementById("silkRight");
     var foldTL = document.getElementById("foldTL");
@@ -316,6 +311,309 @@
     var foldBR = document.getElementById("foldBR");
     var diamondHole = document.getElementById("diamondHole");
     var heroContent = document.getElementById("heroContent");
+
+    var ribState = {
+      pullR: 0,
+      loopR: 1,
+      knotLoose: 0,
+      loopL: 1,
+      unrollL: 0,
+      slideOut: 0,
+      alpha: 1
+    };
+
+    function bezierPt(p0, p1, p2, p3, t) {
+      var u = 1 - t;
+      var tt = t * t, uu = u * u;
+      var uuu = uu * u, ttt = tt * t;
+      return {
+        x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+        y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+      };
+    }
+
+    // Dessine un ruban de satin champagne souple le long d'une courbe de Bézier cubique (ombre, plis, reflets et lisières)
+    function drawSatinStrip(ctx, p0, p1, p2, p3, wStart, wEnd, opts) {
+      opts = opts || {};
+      var steps = opts.steps || 34;
+      var pts = [];
+      var leftPts = [];
+      var rightPts = [];
+      var i, t;
+      for (i = 0; i <= steps; i++) {
+        t = i / steps;
+        pts.push(bezierPt(p0, p1, p2, p3, t));
+      }
+      for (i = 0; i <= steps; i++) {
+        t = i / steps;
+        var prev = pts[Math.max(0, i - 1)];
+        var next = pts[Math.min(steps, i + 1)];
+        var dx = next.x - prev.x;
+        var dy = next.y - prev.y;
+        var len = Math.hypot(dx, dy) || 1;
+        var nx = -dy / len;
+        var ny = dx / len;
+        var w = (wStart + (wEnd - wStart) * t) * 0.5;
+        // Légère ondulation de pli satiné si demandée
+        if (opts.ripple) {
+          w *= (1 + 0.08 * Math.sin(t * Math.PI * 3 + opts.ripple));
+        }
+        leftPts.push({ x: pts[i].x + nx * w, y: pts[i].y + ny * w });
+        rightPts.push({ x: pts[i].x - nx * w, y: pts[i].y - ny * w });
+      }
+
+      function traceRibbonPath(ox, oy) {
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0].x + ox, leftPts[0].y + oy);
+        for (i = 1; i <= steps; i++) {
+          ctx.lineTo(leftPts[i].x + ox, leftPts[i].y + oy);
+        }
+        if (opts.notchedTip) {
+          var tipMid = pts[steps];
+          var prevMid = pts[steps - 2];
+          var tdx = tipMid.x - prevMid.x;
+          var tdy = tipMid.y - prevMid.y;
+          var tlen = Math.hypot(tdx, tdy) || 1;
+          ctx.lineTo(tipMid.x - (tdx / tlen) * 10 + ox, tipMid.y - (tdy / tlen) * 10 + oy);
+        }
+        for (i = steps; i >= 0; i--) {
+          ctx.lineTo(rightPts[i].x + ox, rightPts[i].y + oy);
+        }
+        ctx.closePath();
+      }
+
+      // 1. Ombre portée douce sur le voile d'organza
+      ctx.save();
+      ctx.globalAlpha *= (opts.shadowAlpha !== undefined ? opts.shadowAlpha : 0.22);
+      traceRibbonPath(opts.shadowX || 2, opts.shadowY || 8);
+      ctx.fillStyle = "rgba(104, 82, 62, 0.72)";
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Corps du ruban en satin champagne-ivoire avec dégradé de plis et reflets nacrés
+      ctx.save();
+      traceRibbonPath(0, 0);
+      var grad;
+      if (opts.gradVertical) {
+        grad = ctx.createLinearGradient(0, p0.y - wStart * 0.6, 0, p3.y + wEnd * 0.6);
+      } else {
+        grad = ctx.createLinearGradient(p0.x, p0.y, p3.x, p3.y);
+      }
+      var dark = opts.dark || "#cfc0a8";
+      var mid = opts.mid || "#efe5d5";
+      var light = opts.light || "#fbf6ec";
+      grad.addColorStop(0, opts.startDark ? dark : mid);
+      grad.addColorStop(0.28, light);
+      grad.addColorStop(0.55, mid);
+      grad.addColorStop(0.80, light);
+      grad.addColorStop(1, opts.endDark ? dark : mid);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // 3. Reflets soyeux multi-plis au cœur du satin (doux et réalistes, sans trait dur)
+      var sheenOffsets = [0.34, 0.56, 0.72];
+      var sheenAlphas = [0.16, 0.28, 0.14];
+      for (var sIdx = 0; sIdx < sheenOffsets.length; sIdx++) {
+        var f = sheenOffsets[sIdx];
+        ctx.beginPath();
+        for (i = 0; i <= steps; i++) {
+          var cx = leftPts[i].x * f + rightPts[i].x * (1 - f);
+          var cy = leftPts[i].y * f + rightPts[i].y * (1 - f);
+          if (i === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        }
+        ctx.strokeStyle = "rgba(255, 252, 246, " + sheenAlphas[sIdx] + ")";
+        ctx.lineWidth = Math.max(2, wStart * 0.14);
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+
+      // 4. Lisières tissées fines (bord lumineux haut / ombre douce bas)
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0].x, leftPts[0].y);
+      for (i = 1; i <= steps; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+      ctx.strokeStyle = "rgba(255, 252, 246, 0.72)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(rightPts[0].x, rightPts[0].y);
+      for (i = 1; i <= steps; i++) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      ctx.strokeStyle = "rgba(176, 152, 124, 0.44)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderRibbonFrame() {
+      if (!ribCtx || !ribCanvas) return;
+      var W = ribCanvas.width;
+      var H = ribCanvas.height;
+      ribCtx.clearRect(0, 0, W, H);
+      if (ribState.alpha <= 0.01) return;
+
+      ribCtx.save();
+      ribCtx.globalAlpha = ribState.alpha;
+
+      var cx = W * 0.5;
+      var cy = H * 0.495; // Exactement aligné sur le nœud de silk_wrap.jpg
+
+      var pullR = ribState.pullR;
+      var loopR = ribState.loopR;
+      var kLoose = ribState.knotLoose;
+      var loopL = ribState.loopL;
+      var unrollL = ribState.unrollL;
+      var slide = ribState.slideOut;
+
+      // Décalage latéral des deux moitiés quand tout se dénoue et glisse hors de la carte
+      var slideL = -slide * W * 0.68;
+      var slideR = slide * W * 0.68;
+      var droop = kLoose * 18 + slide * 36;
+      var wave = Math.sin(slide * Math.PI * 1.5) * 14;
+
+      // 1. BANDES LATÉRALES ENTOURANT LE FAIRE-PART (courbure douce vers l'extrémité, zéro angle vif)
+      var bandGapL = kLoose * 16 + slide * 36;
+      var bandGapR = kLoose * 16 + slide * 36;
+      var joinLX = cx - 10 - bandGapL + slideL;
+      var joinRX = cx + 10 + bandGapR + slideR;
+      var joinY = cy + droop;
+
+      drawSatinStrip(ribCtx,
+        { x: -16 + slideL, y: cy + droop * 0.55 + wave },
+        { x: W * 0.14 + slideL * 0.8, y: cy + droop * 0.7 - wave * 0.5 },
+        { x: joinLX - 28, y: joinY - 6 + kLoose * 4 },
+        { x: joinLX - 2, y: joinY + 10 },
+        64, 52, { gradVertical: true, startDark: false, endDark: true, shadowY: 6 }
+      );
+
+      drawSatinStrip(ribCtx,
+        { x: joinRX + 2, y: joinY + 10 },
+        { x: joinRX + 28, y: joinY - 6 + kLoose * 4 },
+        { x: W * 0.86 + slideR * 0.8, y: cy + droop * 0.7 + wave * 0.5 },
+        { x: W + 16 + slideR, y: cy + droop * 0.55 - wave },
+        52, 64, { gradVertical: true, startDark: true, endDark: false, shadowY: 6 }
+      );
+
+      // 2. EXTRÉMITÉ GAUCHE (tailL) — prolonge en courbe fluide la bande gauche
+      var tailLExt = unrollL * 32;
+      drawSatinStrip(ribCtx,
+        { x: joinLX + 4, y: joinY - 4 },
+        { x: joinLX - 42, y: joinY + 46 + unrollL * 14 },
+        { x: joinLX - 145 - tailLExt * 0.4, y: joinY + 130 + unrollL * 22 },
+        { x: joinLX - 245 - tailLExt, y: joinY + 215 + unrollL * 30 + slide * 32 },
+        52, 78, { notchedTip: true, startDark: true, ripple: 0.4 + slide * 2 }
+      );
+
+      // 3. EXTRÉMITÉ DROITE (tailR) — tirée délicatement dès l'étape 1, prolonge en courbe fluide la bande droite
+      var pullLen = pullR * 105;
+      drawSatinStrip(ribCtx,
+        { x: joinRX - 4, y: joinY - 4 },
+        { x: joinRX + 42 + pullR * 10, y: joinY + 46 + pullR * 24 },
+        { x: joinRX + 150 + pullLen * 0.45, y: joinY + 134 + pullLen * 0.52 },
+        { x: joinRX + 250 + pullLen, y: joinY + 220 + pullLen * 0.78 + slide * 32 },
+        52, 78, { notchedTip: true, startDark: true, ripple: 0.8 + pullR * 1.4 }
+      );
+
+      // 4. BOUCLE DROITE (loopR) — rétrécit progressivement en glissant à travers le nœud (étape 2)
+      if (loopR > 0.03) {
+        var rSpan = 228 * loopR;
+        var rArch = 48 * (0.4 + 0.6 * loopR);
+        var rTipY = cy + 4 + (1 - loopR) * 14 + droop * 0.5;
+        // Pli arrière de la boucle droite
+        drawSatinStrip(ribCtx,
+          { x: cx + 12, y: cy - 4 + droop * 0.4 },
+          { x: cx + rSpan * 0.45, y: cy - rArch },
+          { x: cx + rSpan * 0.92, y: cy - rArch * 0.75 },
+          { x: cx + rSpan, y: rTipY },
+          36, 72 * (0.55 + 0.45 * loopR),
+          { dark: "#c6b49a", mid: "#e3d6c2", light: "#efe6d7", startDark: true, endDark: true, shadowY: 5 }
+        );
+        // Pli avant lumineux de la boucle droite
+        drawSatinStrip(ribCtx,
+          { x: cx + rSpan, y: rTipY },
+          { x: cx + rSpan * 0.88, y: rTipY + 22 * loopR },
+          { x: cx + rSpan * 0.42, y: cy + 18 + droop * 0.4 },
+          { x: cx + 10, y: cy + 6 + droop * 0.4 },
+          72 * (0.55 + 0.45 * loopR), 34,
+          { startDark: false, endDark: true, shadowY: 7 }
+        );
+      }
+
+      // 5. BOUCLE GAUCHE (loopL) — s'aplatit et se déroule progressivement pour redevenir une bande de satin (étape 4)
+      if (loopL > 0.02) {
+        var lSpan = 228 * (0.35 + 0.65 * loopL) + unrollL * 35;
+        var lArch = 48 * Math.pow(1 - unrollL, 1.35);
+        var lStart = joinLX + 2;
+        var lTipX = lStart - lSpan;
+        var lTipY = cy + 4 + unrollL * 14 + droop * 0.5;
+        // Pli arrière de la boucle gauche (se fond progressivement quand la boucle devient bande plate)
+        if (lArch > 3) {
+          drawSatinStrip(ribCtx,
+            { x: lStart, y: cy - 4 + droop * 0.4 },
+            { x: lStart - lSpan * 0.45, y: cy - lArch },
+            { x: lStart - lSpan * 0.92, y: cy - lArch * 0.75 },
+            { x: lTipX, y: lTipY },
+            36, 70 * (0.65 + 0.35 * loopL),
+            { dark: "#c6b49a", mid: "#e3d6c2", light: "#efe6d7", startDark: true, endDark: true, shadowY: 5 }
+          );
+        }
+        // Bande avant qui se déplie en ruban souple
+        drawSatinStrip(ribCtx,
+          { x: lTipX, y: lTipY },
+          { x: lStart - lSpan * 0.65, y: lTipY + 12 * (1 - unrollL) },
+          { x: lStart - lSpan * 0.30, y: cy + 14 * (1 - unrollL) + droop * 0.65 },
+          { x: lStart, y: joinY },
+          64 * (0.72 + 0.28 * loopL), 48,
+          { startDark: false, endDark: true, shadowY: 7 }
+        );
+      }
+
+      // 6. CENTRE DU NŒUD (knot) — se desserre naturellement (s'élargit, s'aplatit, se relâche) à l'étape 3
+      var knotAlpha = Math.max(0, 1 - kLoose * 1.12);
+      if (knotAlpha > 0.02) {
+        ribCtx.save();
+        ribCtx.globalAlpha *= knotAlpha;
+        var kw = 30 + kLoose * 22;
+        var kh = 28 - kLoose * 10;
+        var ky = cy + droop * 0.45;
+        // Ombre sous le nœud
+        ribCtx.beginPath();
+        ribCtx.ellipse(cx + 2, ky + 7, kw * 0.95, kh * 0.92, 0, 0, Math.PI * 2);
+        ribCtx.fillStyle = "rgba(98, 76, 56, 0.24)";
+        ribCtx.fill();
+
+        // Volume du nœud en satin plissé
+        var kGrad = ribCtx.createLinearGradient(cx - kw, ky - kh, cx + kw, ky + kh);
+        kGrad.addColorStop(0, "#d5c6af");
+        kGrad.addColorStop(0.32, "#faf4e9");
+        kGrad.addColorStop(0.55, "#eadfce");
+        kGrad.addColorStop(0.78, "#f7f0e3");
+        kGrad.addColorStop(1, "#c9b69c");
+        ribCtx.beginPath();
+        ribCtx.roundRect(cx - kw, ky - kh, kw * 2, kh * 2, 16);
+        ribCtx.fillStyle = kGrad;
+        ribCtx.fill();
+
+        // Plis verticaux souples du nœud
+        ribCtx.strokeStyle = "rgba(164, 140, 112, 0.42)";
+        ribCtx.lineWidth = 1.6;
+        ribCtx.beginPath();
+        ribCtx.moveTo(cx - kw * 0.32, ky - kh * 0.85);
+        ribCtx.quadraticCurveTo(cx - kw * 0.18, ky, cx - kw * 0.28, ky + kh * 0.85);
+        ribCtx.moveTo(cx + kw * 0.28, ky - kh * 0.85);
+        ribCtx.quadraticCurveTo(cx + kw * 0.14, ky, cx + kw * 0.26, ky + kh * 0.85);
+        ribCtx.stroke();
+
+        ribCtx.strokeStyle = "rgba(255, 253, 248, 0.72)";
+        ribCtx.lineWidth = 1.4;
+        ribCtx.beginPath();
+        ribCtx.roundRect(cx - kw, ky - kh, kw * 2, kh * 2, 16);
+        ribCtx.stroke();
+        ribCtx.restore();
+      }
+
+      ribCtx.restore();
+    }
 
     if (window.gsap) {
       gsap.config({ force3D: true });
@@ -344,7 +642,16 @@
       if (!window.gsap) return;
       gsap.set([flapTop, flapBottom, flapLeft, flapRight], { clearProps: "all" });
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, opacity: 1 });
-      gsap.set([ribFull, ribLoopL, ribLoopR, ribTailL, ribTailR, ribKnot, ribBandL, ribBandR], { clearProps: "all" });
+      gsap.set(ribFull, { clearProps: "all" });
+      if (ribCanvas) gsap.set(ribCanvas, { opacity: 0 });
+      ribState.pullR = 0;
+      ribState.loopR = 1;
+      ribState.knotLoose = 0;
+      ribState.loopL = 1;
+      ribState.unrollL = 0;
+      ribState.slideOut = 0;
+      ribState.alpha = 1;
+      renderRibbonFrame();
       gsap.set([silkLeft, silkRight, foldTL, foldTR, foldBL, foldBR], { clearProps: "all" });
       gsap.set(envInterior, { opacity: 0 });
       gsap.set(innerWrap, { scale: 0.98, opacity: 1 });
@@ -353,11 +660,13 @@
       if (hint) gsap.set(hint, { opacity: 0.92 });
     }
 
-    // Position initiale propre pour GSAP sur le cachet
+    // Position initiale propre pour GSAP sur le cachet et pré-rendu du ruban
     if (window.gsap) {
       gsap.set(sealBtn, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
       gsap.set(innerWrap, { scale: 0.98 });
+      if (ribCanvas) gsap.set(ribCanvas, { opacity: 0 });
     }
+    renderRibbonFrame();
 
     function triggerOpen() {
       if (isOpening || isOpened) return;
@@ -378,6 +687,7 @@
 
       openTimeline = gsap.timeline({
         defaults: { ease: "sine.inOut", force3D: true },
+        onUpdate: renderRibbonFrame,
         onComplete: function () {
           isOpened = true;
           isOpening = false;
@@ -455,107 +765,67 @@
           ease: "power2.out"
         }, 1.15)
 
-        // 3. Dénouement réaliste : prise en main du ruban, traction sur les pans, boucles qui se défont dans le nœud, puis rubans qui glissent
+        // 3. Dénouement physique complet du ruban de satin (6 étapes continues à 60fps sur Canvas)
+        // Transition fluide de la photo vers le ruban de satin déformable
+        .to(ribCanvas, {
+          opacity: 1,
+          duration: 0.24,
+          ease: "sine.inOut"
+        }, 2.38)
         .to(ribFull, {
           opacity: 0,
-          duration: 0.16,
+          duration: 0.24,
           ease: "sine.inOut"
-        }, 2.44)
-        // Légère prise en main tactile du nœud
-        .to([ribKnot, ribLoopL, ribLoopR, ribTailL, ribTailR], {
-          scale: 1.02,
-          duration: 0.16,
-          ease: "sine.out"
-        }, 2.48)
-        // Traction sur le pan droit (ancré dans le nœud, s'allonge sans jamais se détacher) + boucle droite qui se déploie et rentre dans le nœud
-        .to(ribTailR, {
-          scaleX: 1.05,
-          scaleY: 1.48,
-          rotation: -9,
-          skewX: 4,
-          duration: 0.66,
-          ease: "power1.inOut"
-        }, 2.60)
-        .to(ribTailR, {
-          scaleY: 1.62,
-          rotation: -13,
-          opacity: 0,
-          duration: 0.36,
-          ease: "power1.in"
-        }, 3.26)
-        .to(ribLoopR, {
-          scaleX: 0.12,
-          scaleY: 0.52,
-          rotateY: 55,
-          skewY: 10,
-          rotation: 6,
-          duration: 0.66,
-          ease: "power1.inOut"
-        }, 2.60)
-        .to(ribLoopR, {
-          opacity: 0,
-          duration: 0.16,
-          ease: "sine.out"
-        }, 3.14)
+        }, 2.40)
 
-        // Traction sur le pan gauche dans la foulée + boucle gauche qui rentre dans le nœud
-        .to(ribTailL, {
-          scaleX: 1.05,
-          scaleY: 1.48,
-          rotation: 9,
-          skewX: -4,
-          duration: 0.66,
-          ease: "power1.inOut"
-        }, 2.86)
-        .to(ribTailL, {
-          scaleY: 1.62,
-          rotation: 13,
-          opacity: 0,
-          duration: 0.36,
-          ease: "power1.in"
-        }, 3.52)
-        .to(ribLoopL, {
-          scaleX: 0.12,
-          scaleY: 0.52,
-          rotateY: -55,
-          skewY: -10,
-          rotation: -6,
-          duration: 0.66,
-          ease: "power1.inOut"
-        }, 2.86)
-        .to(ribLoopL, {
-          opacity: 0,
-          duration: 0.16,
-          ease: "sine.out"
-        }, 3.40)
-
-        // Le nœud central se relâche et s'aplatit une fois les deux boucles sorties
-        .to(ribKnot, {
-          scaleX: 1.42,
-          scaleY: 0.24,
-          y: 4,
-          opacity: 0,
-          duration: 0.42,
-          ease: "sine.inOut"
-        }, 3.44)
-
-        // Les rubans latéraux se détendent dès le début du dénouement (aucun morceau flottant sur les bords)
-        .to(ribBandR, {
-          x: 24,
-          y: 6,
-          opacity: 0,
-          duration: 0.40,
-          ease: "sine.inOut"
+        // Étape 1 : l'extrémité droite du ruban est délicatement tirée vers le bas
+        .to(ribState, {
+          pullR: 1,
+          duration: 0.72,
+          ease: "power1.inOut",
+          onUpdate: renderRibbonFrame
         }, 2.58)
-        .to(ribBandL, {
-          x: -24,
-          y: 6,
-          opacity: 0,
-          duration: 0.40,
-          ease: "sine.inOut"
-        }, 2.84)
 
-        // 4. Les deux pans du voile d'organza de soie s'écartent avec souplesse pour dévoiler la carte ginkgo
+        // Étape 2 : la boucle droite rétrécit progressivement tandis que le ruban glisse à travers le nœud
+        .to(ribState, {
+          loopR: 0,
+          duration: 0.78,
+          ease: "power1.inOut",
+          onUpdate: renderRibbonFrame
+        }, 2.66)
+
+        // Étape 3 : le centre du nœud se desserre naturellement
+        .to(ribState, {
+          knotLoose: 1,
+          duration: 0.65,
+          ease: "sine.inOut",
+          onUpdate: renderRibbonFrame
+        }, 3.28)
+
+        // Étape 4 : la boucle gauche se déplie progressivement en redevenant une bande de satin
+        .to(ribState, {
+          unrollL: 1,
+          loopL: 0,
+          duration: 0.72,
+          ease: "sine.inOut",
+          onUpdate: renderRibbonFrame
+        }, 3.42)
+
+        // Étape 5 : les deux extrémités et bandes glissent de chaque côté du faire-part
+        .to(ribState, {
+          slideOut: 1,
+          duration: 0.88,
+          ease: "power1.inOut",
+          onUpdate: renderRibbonFrame
+        }, 3.92)
+        .to(ribState, {
+          alpha: 0,
+          duration: 0.26,
+          ease: "sine.out",
+          onUpdate: renderRibbonFrame
+        }, 4.55)
+
+        // Étape 6 : le papier et le voile d'organza se libèrent et s'ouvrent délicatement
         .to(foldTL, {
           xPercent: -95,
           rotateY: 16,
@@ -563,7 +833,7 @@
           opacity: 0,
           duration: 1.32,
           ease: "sine.inOut"
-        }, 4.02)
+        }, 4.46)
         .to(foldTR, {
           xPercent: 95,
           rotateY: -16,
@@ -571,15 +841,15 @@
           opacity: 0,
           duration: 1.32,
           ease: "sine.inOut"
-        }, 4.02)
+        }, 4.46)
 
-        // 5. Apparition délicate d'Emma & Steeve au cœur du médaillon ginkgo
+        // Apparition délicate d'Emma & Steeve au cœur du médaillon ginkgo
         .to(heroContent, {
           opacity: 1,
           y: 0,
           duration: 0.95,
           ease: "power2.out"
-        }, 4.22);
+        }, 4.68);
     }
 
     sealBtn.addEventListener("click", triggerOpen);
@@ -974,7 +1244,7 @@
     } else if (sp.get("step")) {
       var btn = document.getElementById("waxSealBtn");
       if (btn) btn.click();
-      if (openTimeline) openTimeline.pause(parseFloat(sp.get("step")));
+      if (openTimeline) openTimeline.pause(parseFloat(sp.get("step")), false);
       document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-inview"); });
     } else {
       // Sur navigateur headless ou sans scroll, déclencher le premier niveau visible
