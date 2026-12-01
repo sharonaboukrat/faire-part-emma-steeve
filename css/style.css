@@ -660,19 +660,19 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   SECTION 2 — COMPTE À REBOURS (Bandeau bleu ardoise + plaque ivoire moulurée)
+   SECTION 2 — COMPTE À REBOURS (Fond rose taupe du sceau + plaque ivoire moulurée)
    ========================================================================== */
 .countdown-band {
   position: relative;
   padding: 34px 28px 32px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.12), transparent 65%),
-    linear-gradient(180deg, #6b707e 0%, #5f6472 55%, #555a68 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.16), transparent 65%),
+    linear-gradient(180deg, #c49a94 0%, #b78c86 55%, #aa7e78 100%);
   color: var(--ivory);
   box-shadow:
-    inset 0 2px 5px rgba(25, 22, 30, 0.28),
-    inset 0 -2px 5px rgba(25, 22, 30, 0.28);
+    inset 0 2px 6px rgba(74, 48, 44, 0.16),
+    inset 0 -2px 6px rgba(74, 48, 44, 0.18);
 }
 
 .countdown-title {
@@ -1345,16 +1345,16 @@ body.is-locked {
 }
 
 /* ==========================================================================
-   SECTION 8 — RSVP (Fond bleu nuit ardoise profond + enveloppe ivoire ornée)
+   SECTION 8 — RSVP (Fond rose taupe du sceau + enveloppe ivoire ornée)
    ========================================================================== */
 .rsvp-section {
   position: relative;
   padding: 62px 28px 68px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 15%, #2b3e5b 0%, #213049 55%, #182438 100%);
+    radial-gradient(ellipse at 50% 15%, #c89f99 0%, #b98e88 55%, #a87d77 100%);
   color: var(--ivory);
-  box-shadow: inset 0 6px 18px rgba(8, 12, 20, 0.55);
+  box-shadow: inset 0 6px 18px rgba(74, 48, 44, 0.22);
 }
 
 .rsvp-pearl-strip {
@@ -1365,7 +1365,7 @@ body.is-locked {
   background-size: cover;
   background-position: center;
   position: relative;
-  box-shadow: 0 4px 12px rgba(8, 12, 20, 0.4);
+  box-shadow: 0 4px 12px rgba(74, 48, 44, 0.22);
 }
 
 .rsvp-title {
@@ -1375,7 +1375,7 @@ body.is-locked {
   font-size: 31px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f8f5f0;
+  color: #fcf9f5;
 }
 
 .rsvp-subtitle {
@@ -1384,7 +1384,7 @@ body.is-locked {
   font-weight: 400;
   font-size: 29px;
   line-height: 1.15;
-  color: #ebe6de;
+  color: #faf5ee;
 }
 
 .rsvp-lead {
@@ -1393,7 +1393,7 @@ body.is-locked {
   font-family: var(--font-display);
   font-size: 13px;
   line-height: 1.55;
-  color: rgba(248, 245, 240, 0.86);
+  color: rgba(252, 249, 245, 0.94);
 }
 
 .rsvp-deadline {
@@ -1402,7 +1402,7 @@ body.is-locked {
   font-style: italic;
   font-size: 12.5px;
   letter-spacing: 0.04em;
-  color: rgba(248, 245, 240, 0.78);
+  color: rgba(252, 249, 245, 0.88);
 }
 
 .rsvp-mini-envelope {
@@ -1413,8 +1413,8 @@ body.is-locked {
   background: linear-gradient(165deg, #faf7f2 0%, #eae4db 60%, #ddd6cc 100%);
   border-radius: 3px;
   box-shadow:
-    0 16px 32px rgba(7, 11, 20, 0.55),
-    0 2px 6px rgba(7, 11, 20, 0.4);
+    0 16px 32px rgba(74, 48, 44, 0.28),
+    0 2px 6px rgba(74, 48, 44, 0.18);
   cursor: pointer;
   transition: transform 0.35s ease;
 }
@@ -1435,7 +1435,7 @@ body.is-locked {
   font-size: 9.5px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: rgba(248, 245, 240, 0.72);
+  color: rgba(252, 249, 245, 0.9);
   cursor: pointer;
 }
 
@@ -1449,7 +1449,7 @@ body.is-locked {
   color: var(--ink);
   border-radius: 3px;
   box-shadow:
-    0 20px 44px rgba(6, 10, 18, 0.6),
+    0 20px 44px rgba(74, 48, 44, 0.3),
     inset 0 0 0 1px rgba(255, 255, 255, 0.8);
   position: relative;
 }
