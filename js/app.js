@@ -455,95 +455,105 @@
           ease: "power2.out"
         }, 1.15)
 
-        // 3. Dénouement réaliste : on tire sur les fils du nœud, chaque boucle rentre dans le nœud puis le nœud se défait
+        // 3. Dénouement réaliste : prise en main du ruban, traction sur les pans, boucles qui se défont dans le nœud, puis rubans qui glissent
         .to(ribFull, {
           opacity: 0,
-          duration: 0.18,
+          duration: 0.16,
           ease: "sine.inOut"
-        }, 2.46)
-        // Pan droit tiré vers le bas/droite (ancré au nœud, s'allonge nettement) pendant que la boucle droite rentre dans le nœud
+        }, 2.44)
+        // Légère prise en main tactile du nœud
+        .to([ribKnot, ribLoopL, ribLoopR, ribTailL, ribTailR], {
+          scale: 1.02,
+          duration: 0.16,
+          ease: "sine.out"
+        }, 2.48)
+        // Traction sur le pan droit (ancré dans le nœud, s'allonge sans jamais se détacher) + boucle droite qui se déploie et rentre dans le nœud
         .to(ribTailR, {
-          scaleX: 1.04,
-          scaleY: 1.38,
-          rotation: -8,
-          duration: 0.68,
+          scaleX: 1.05,
+          scaleY: 1.48,
+          rotation: -9,
+          skewX: 4,
+          duration: 0.66,
           ease: "power1.inOut"
-        }, 2.58)
+        }, 2.60)
         .to(ribTailR, {
-          x: 34,
-          y: 42,
-          scaleY: 1.44,
-          rotation: -12,
+          scaleY: 1.62,
+          rotation: -13,
           opacity: 0,
-          duration: 0.42,
+          duration: 0.36,
           ease: "power1.in"
         }, 3.26)
         .to(ribLoopR, {
-          scaleX: 0.10,
-          scaleY: 0.56,
+          scaleX: 0.12,
+          scaleY: 0.52,
+          rotateY: 55,
+          skewY: 10,
           rotation: 6,
-          duration: 0.68,
+          duration: 0.66,
           ease: "power1.inOut"
-        }, 2.58)
+        }, 2.60)
         .to(ribLoopR, {
           opacity: 0,
-          duration: 0.18,
+          duration: 0.16,
           ease: "sine.out"
-        }, 3.16)
+        }, 3.14)
 
-        // Pan gauche tiré dans la foulée pendant que la boucle gauche rentre dans le nœud
+        // Traction sur le pan gauche dans la foulée + boucle gauche qui rentre dans le nœud
         .to(ribTailL, {
-          scaleX: 1.04,
-          scaleY: 1.38,
-          rotation: 8,
-          duration: 0.68,
+          scaleX: 1.05,
+          scaleY: 1.48,
+          rotation: 9,
+          skewX: -4,
+          duration: 0.66,
           ease: "power1.inOut"
         }, 2.86)
         .to(ribTailL, {
-          x: -34,
-          y: 42,
-          scaleY: 1.44,
-          rotation: 12,
+          scaleY: 1.62,
+          rotation: 13,
           opacity: 0,
-          duration: 0.42,
+          duration: 0.36,
           ease: "power1.in"
-        }, 3.54)
+        }, 3.52)
         .to(ribLoopL, {
-          scaleX: 0.10,
-          scaleY: 0.56,
+          scaleX: 0.12,
+          scaleY: 0.52,
+          rotateY: -55,
+          skewY: -10,
           rotation: -6,
-          duration: 0.68,
+          duration: 0.66,
           ease: "power1.inOut"
         }, 2.86)
         .to(ribLoopL, {
           opacity: 0,
-          duration: 0.18,
+          duration: 0.16,
           ease: "sine.out"
-        }, 3.44)
+        }, 3.40)
 
         // Le nœud central se relâche et s'aplatit une fois les deux boucles sorties
         .to(ribKnot, {
-          scaleX: 1.45,
-          scaleY: 0.25,
+          scaleX: 1.42,
+          scaleY: 0.24,
           y: 4,
           opacity: 0,
           duration: 0.42,
           ease: "sine.inOut"
-        }, 3.46)
+        }, 3.44)
 
-        // Les rubans latéraux se détendent en douceur sans laisser de coupure pendant que les boucles rentrent dans le nœud
+        // Les rubans latéraux se détendent dès le début du dénouement (aucun morceau flottant sur les bords)
         .to(ribBandR, {
+          x: 24,
+          y: 6,
           opacity: 0,
-          y: 8,
-          duration: 0.45,
+          duration: 0.40,
           ease: "sine.inOut"
-        }, 2.60)
+        }, 2.58)
         .to(ribBandL, {
+          x: -24,
+          y: 6,
           opacity: 0,
-          y: 8,
-          duration: 0.45,
+          duration: 0.40,
           ease: "sine.inOut"
-        }, 2.86)
+        }, 2.84)
 
         // 4. Les deux pans du voile d'organza de soie s'écartent avec souplesse pour dévoiler la carte ginkgo
         .to(foldTL, {
